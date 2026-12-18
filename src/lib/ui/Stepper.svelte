@@ -8,6 +8,7 @@
     max = Infinity,
     onchange,
     tone = 'plain',
+    compact = false,
   }: {
     label: string;
     value: number;
@@ -15,10 +16,12 @@
     max?: number;
     onchange: (next: number) => void;
     tone?: 'plain' | 'warn';
+    /** Label above the controls, for narrow grids. */
+    compact?: boolean;
   } = $props();
 </script>
 
-<div class="stepper" class:warn={tone === 'warn' && value > 0} role="group" aria-label={label}>
+<div class="stepper" class:compact class:warn={tone === 'warn' && value > 0} role="group" aria-label={label}>
   <span class="label">{label}</span>
   <button type="button" aria-label="Decrease {label}" disabled={value <= min} onclick={() => onchange(value - 1)}>
     <Icon name="minus" size={18} />
@@ -67,6 +70,18 @@
     text-align: center;
     font-size: var(--text-lg);
     font-weight: 800;
+  }
+  .compact {
+    grid-template-columns: var(--tap) 1fr var(--tap);
+    grid-template-rows: auto var(--tap);
+  }
+  .compact .label {
+    grid-column: 1 / -1;
+    padding: var(--space-1) var(--space-2) 0;
+    font-size: var(--text-xs);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
   .warn {
     border-color: var(--crimson);

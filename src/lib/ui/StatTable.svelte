@@ -44,8 +44,8 @@
   }
   .row {
     display: grid;
-    grid-template-columns: repeat(12, minmax(26px, 1fr));
-    min-width: 330px;
+    grid-template-columns: repeat(12, minmax(24px, 1fr));
+    min-width: 296px;
     padding: 0 var(--space-1);
   }
   .row span {

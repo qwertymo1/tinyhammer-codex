@@ -6,6 +6,7 @@
   import TabBar from './lib/ui/TabBar.svelte';
   import Codex from './routes/codex/Codex.svelte';
   import Muster from './routes/muster/Muster.svelte';
+  import Battle from './routes/battle/Battle.svelte';
 
   let route: Route = $state(parseRoute(location.hash));
 
@@ -28,6 +29,8 @@
         <Codex path={route.path} />
       {:else if route.tab === 'muster'}
         <Muster path={route.path} />
+      {:else if route.tab === 'battle'}
+        <Battle path={route.path} />
       {:else}
         <Header title={TITLES[route.tab]} />
         <p class="pending">{TITLES[route.tab]} is being built.</p>

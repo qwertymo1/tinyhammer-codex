@@ -1,0 +1,166 @@
+<script lang="ts">
+  import { adjustSp, adjustWarp, advancePhase, battleOrder, type GameState } from '../../lib/domain/battle';
+  import { href } from '../../lib/router';
+  import { deleteGame } from '../../lib/storage/stores.svelte';
+  import Badge from '../../lib/ui/Badge.svelte';
+  import Header from '../../lib/ui/Header.svelte';
+  import Icon from '../../lib/ui/Icon.svelte';
+  import Sheet from '../../lib/ui/Sheet.svelte';
+  import Stepper from '../../lib/ui/Stepper.svelte';
+  import { codex, findGame, go, save } from './game.svelte';
+  import PhaseBar from './PhaseBar.svelte';
+  import ScorePanel from './ScorePanel.svelte';
+  import UnitCard from './UnitCard.svelte';
+
+  let { gameId }: { gameId: string } = $props();
+  const game = $derived(findGame(gameId));
+  const order = $derived(game ? battleOrder(game, codex) : []);
+  const unitOf = (uid: string) => game?.army.units.find((u) => u.uid === uid);
+
+  let scoring = $state(false);
+  let confirmEnd = $state(false);
+  let notes: string[] = $state([]);
+  let toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const change = (g: GameState) => save(g);
+
+  function next() {
+    if (!game) return;
+    const r = advancePhase(game, codex);
+    save(r.game);
+    notes = r.notes;
+    clearTimeout(toastTimer);
+    if (notes.length) toastTimer = setTimeout(() => (notes = []), 5000);
+    window.scrollTo({ top: 0 });
+  }
+</script>
+
+{#snippet actions()}
+  <button type="button" class="btn btn-quiet" aria-label="End game" onclick={() => (confirmEnd = true)}>
+    <Icon name="trash" />
+  </button>
+{/snippet}
+
+<Header title={game?.army.name ?? 'Game not found'} back={href('battle')} actions={game ? actions : undefined} />
+
+{#if game}
+  <PhaseBar turn={game.turn} phase={game.phase} onnext={next} />
+
+  <div class="resources">
+    <Stepper compact label="Strat. Pts" value={game.sp} onchange={(v) => change(adjustSp(game, v - game.sp))} />
+    <Stepper compact label="Warp" value={game.warp} onchange={(v) => change(adjustWarp(game, v - game.warp))} />
+    <button type="button" class="vp" onclick={() => (scoring = true)}>
+      <span class="vp-label">VP</span>
+      <span class="vp-value" data-testid="vp">{game.vp}</span>
+    </button>
+  </div>
+  {#if game.spSpent}<p class="spent">{game.spSpent} Stratagem {game.spSpent === 1 ? 'Point' : 'Points'} spent</p>{/if}
+
+  <p class="legend">
+    Gold values are changed by markers or the GM. Broken and Suppressed make SR and CR worse (4+ becomes 5+).
+    <Badge />
+  </p>
+
+  <div class="units">
+    {#each order as r (r.uid)}
+      {@const u = unitOf(r.uid)}
+      {#if u}<UnitCard {game} unit={u} order={r.order} onchange={change} />{/if}
+    {/each}
+  </div>
+
+  {#if notes.length}
+    <div class="toast" role="status" aria-live="polite" data-testid="toast">
+      {#each notes as n, i (i)}<p>{n}</p>{/each}
+    </div>
+  {/if}
+
+  <Sheet open={scoring} title="Victory points" onclose={() => (scoring = false)}>
+    <ScorePanel {game} onchange={change} />
+  </Sheet>
+
+  <Sheet open={confirmEnd} title="End game" onclose={() => (confirmEnd = false)}>
+    <p class="confirm">Delete this game? The army in Muster is not affected.</p>
+    <div class="confirm-actions">
+      <button
+        type="button"
+        class="btn btn-primary"
+        onclick={() => {
+          deleteGame(game.id);
+          confirmEnd = false;
+          go();
+        }}>Delete game</button
+      >
+      <button type="button" class="btn btn-quiet" onclick={() => (confirmEnd = false)}>Keep playing</button>
+    </div>
+  </Sheet>
+{:else}
+  <p class="missing">This game is not on this phone. <a href={href('battle')}>All games</a></p>
+{/if}
+
+<style>
+  .resources {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.8fr;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) 0;
+  }
+  .vp {
+    display: grid;
+    place-content: center;
+    gap: 0;
+    border: 1px solid var(--gold-dim);
+    border-radius: var(--radius);
+    background: var(--iron-2);
+    color: var(--gold);
+  }
+  .vp-label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .vp-value {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .spent {
+    padding: var(--space-1) var(--space-4) 0;
+    color: var(--bone-faint);
+    font-size: var(--text-xs);
+  }
+  .legend {
+    padding: var(--space-3) var(--space-4);
+    color: var(--bone-faint);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+  .units {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .toast {
+    position: fixed;
+    right: var(--space-3);
+    bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-3));
+    left: var(--space-3);
+    z-index: 30;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--gold-dim);
+    border-radius: var(--radius);
+    background: var(--iron-3);
+    box-shadow: var(--shadow-sheet);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .confirm {
+    margin-bottom: var(--space-4);
+  }
+  .confirm-actions {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .missing {
+    padding: var(--space-5) var(--space-4);
+    color: var(--bone-muted);
+  }
+</style>

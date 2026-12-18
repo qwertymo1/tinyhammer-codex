@@ -1,4 +1,5 @@
-import type { Codex, Stats } from '../data/types';
+import type { Codex, ScoringButton, Stats } from '../data/types';
+import { scoreButton } from './rules';
 import { resolveSheet, uuid, type Army, type ArmyUnit } from './army';
 import { PHASES, phaseById, type PhaseId } from './phases';
 
@@ -188,4 +189,47 @@ export function advancePhase(g: GameState, codex: Codex): { game: GameState; not
     return { game: { ...g, phase: next, sp: g.sp + 1, warp: g.warp + warp }, notes };
   }
   return { game: { ...g, phase: next }, notes: [] };
+}
+
+/** A unit's Priority die result (1-10), or null to clear it. */
+export function setPriority(g: GameState, uid: string, value: number | null): GameState {
+  const st = g.units[uid];
+  if (!st) return g;
+  return withUnit(g, uid, { ...st, priority: value === null ? null : Math.min(10, Math.max(1, Math.round(value))) });
+}
+
+/** Plus gains a Stratagem Point; minus spends one (counted in spSpent). Never below 0. */
+export function adjustSp(g: GameState, delta: number): GameState {
+  if (delta < 0) return g.sp > 0 ? { ...g, sp: g.sp - 1, spSpent: g.spSpent + 1 } : g;
+  return { ...g, sp: g.sp + delta };
+}
+
+export function adjustWarp(g: GameState, delta: number): GameState {
+  return { ...g, warp: Math.max(0, g.warp + delta) };
+}
+
+/** Scores one press of a mission button (dice kinds take the rolled value) into the VP total and log. */
+export function score(g: GameState, btn: ScoringButton, dice?: number): GameState {
+  const pts = scoreButton(btn, g.turn, dice);
+  return { ...g, vp: g.vp + pts, vpLog: [...g.vpLog, { turn: g.turn, label: btn.label, pts }] };
+}
+
+export function undoScore(g: GameState): GameState {
+  const last = g.vpLog.at(-1);
+  return last ? { ...g, vp: g.vp - last.pts, vpLog: g.vpLog.slice(0, -1) } : g;
+}
+
+/**
+ * Units in activation order for the current phase: by stat + Priority in the phase's direction,
+ * then living units without a Priority, then destroyed units. Phases without a stat keep army order.
+ */
+export function battleOrder(g: GameState, codex: Codex): { uid: string; order: number | null }[] {
+  const phase = phaseById(g.phase);
+  const rows = g.army.units
+    .filter((u) => g.units[u.uid])
+    .map((u, i) => ({ uid: u.uid, i, st: g.units[u.uid], order: orderValue(u, g.units[u.uid], g.phase, codex) }));
+  const dir = phase.order === 'desc' ? -1 : 1;
+  const rank = (r: (typeof rows)[number]) => (r.st.destroyed ? 2 : r.order === null ? 1 : 0);
+  rows.sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? dir * (a.order! - b.order!) : 0) || a.i - b.i);
+  return rows.map(({ uid, order }) => ({ uid, order }));
 }

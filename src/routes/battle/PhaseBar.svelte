@@ -9,8 +9,8 @@
 
 <div class="bar">
   <button type="button" class="where" aria-expanded={open} onclick={() => (open = !open)}>
-    <span class="turn">Turn {turn}</span>
     <span class="phase">{p.name} Phase</span>
+    <span class="turn">Turn {turn} · tap for details</span>
   </button>
   <button type="button" class="btn btn-primary next" onclick={onnext}>Next phase</button>
 </div>
@@ -43,11 +43,8 @@
     text-align: left;
   }
   .turn {
-    color: var(--gold);
-    font-size: var(--text-xs);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--bone-muted);
+    font-size: var(--text-sm);
   }
   .phase {
     overflow: hidden;

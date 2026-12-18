@@ -27,7 +27,7 @@
     display: contents;
   }
   .chip {
-    min-height: 32px;
+    min-height: var(--tap);
     padding: 2px 10px;
     border: 1px solid var(--iron-line);
     border-radius: 999px;

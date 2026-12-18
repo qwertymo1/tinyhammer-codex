@@ -100,17 +100,21 @@
     font-size: var(--text-sm);
   }
   .grid-wrap {
-    overflow-x: auto;
-    padding: 0 var(--space-4) var(--space-4);
+    /* Own scroll box on both axes so the S and T headers stay pinned while scrolling. */
+    max-height: calc(100dvh - var(--header-h) - var(--tabbar-h) - var(--safe-top) - var(--safe-bottom));
+    overflow: auto;
+    margin: 0 var(--space-4) var(--space-4);
+    overscroll-behavior: contain;
   }
   .grid {
-    border-collapse: collapse;
-    font-size: var(--text-xs);
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
   }
   th,
   td {
-    min-width: 34px;
-    height: 34px;
+    min-width: var(--tap);
+    height: var(--tap);
     padding: 0;
     border: 1px solid var(--iron-line);
     text-align: center;
@@ -123,6 +127,7 @@
   }
   thead th {
     top: 0;
+    z-index: 1;
   }
   tbody th {
     left: 0;
@@ -130,8 +135,8 @@
   }
   .corner {
     left: 0;
-    z-index: 2;
-    font-size: 0.625rem;
+    z-index: 3;
+    font-size: var(--text-xs);
   }
   th.on {
     background: var(--gold);
@@ -139,11 +144,11 @@
   }
   td button {
     width: 100%;
-    height: 34px;
+    height: var(--tap);
     border: 0;
     background: none;
     color: var(--bone-muted);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     font-weight: 700;
   }
   .on-row td,

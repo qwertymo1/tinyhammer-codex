@@ -20,7 +20,6 @@
   let scoring = $state(false);
   let confirmEnd = $state(false);
   let notes: string[] = $state([]);
-  let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
   const change = (g: GameState) => save(g);
 
@@ -29,8 +28,6 @@
     const r = advancePhase(game, codex);
     save(r.game);
     notes = r.notes;
-    clearTimeout(toastTimer);
-    if (notes.length) toastTimer = setTimeout(() => (notes = []), 5000);
     window.scrollTo({ top: 0 });
   }
 </script>
@@ -45,6 +42,13 @@
 
 {#if game}
   <PhaseBar turn={game.turn} phase={game.phase} onnext={next} />
+
+  {#if notes.length}
+    <div class="notes" role="status" aria-live="polite" data-testid="phase-notes">
+      <div>{#each notes as n, i (i)}<p>{n}</p>{/each}</div>
+      <button type="button" class="btn btn-quiet" aria-label="Dismiss" onclick={() => (notes = [])}><Icon name="close" size={20} /></button>
+    </div>
+  {/if}
 
   <div class="resources">
     <Stepper compact label="Strat. Pts" value={game.sp} onchange={(v) => change(adjustSp(game, v - game.sp))} />
@@ -68,11 +72,6 @@
     {/each}
   </div>
 
-  {#if notes.length}
-    <div class="toast" role="status" aria-live="polite" data-testid="toast">
-      {#each notes as n, i (i)}<p>{n}</p>{/each}
-    </div>
-  {/if}
 
   <Sheet open={scoring} title="Victory points" onclose={() => (scoring = false)}>
     <ScorePanel {game} onchange={change} />
@@ -138,19 +137,22 @@
     display: grid;
     gap: var(--space-3);
   }
-  .toast {
-    position: fixed;
-    right: var(--space-3);
-    bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-3));
-    left: var(--space-3);
-    z-index: 30;
-    padding: var(--space-3) var(--space-4);
+  .notes {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: var(--space-3) var(--space-4) 0;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
     border: 1px solid var(--gold-dim);
     border-radius: var(--radius);
     background: var(--iron-3);
-    box-shadow: var(--shadow-sheet);
     font-size: var(--text-sm);
     font-weight: 700;
+    line-height: 1.5;
+  }
+  .notes > div {
+    padding-top: var(--space-2);
   }
   .confirm {
     margin-bottom: var(--space-4);

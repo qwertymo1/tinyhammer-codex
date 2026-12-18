@@ -31,7 +31,7 @@
     display: inline-flex;
     align-items: center;
     flex: none;
-    min-height: 36px;
+    min-height: var(--tap);
     padding: 0 var(--space-3);
     border: 1px solid var(--iron-line);
     border-radius: 999px;

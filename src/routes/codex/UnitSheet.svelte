@@ -207,7 +207,7 @@
   .plain {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: var(--tap);
     padding: 0 var(--space-3);
     border-radius: var(--radius);
     font-size: var(--text-sm);
@@ -288,7 +288,7 @@
     text-transform: uppercase;
   }
   .faction {
-    color: var(--gold-dim);
+    color: var(--gold);
   }
   .inset {
     margin: 0 calc(-1 * var(--space-4));

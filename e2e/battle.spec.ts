@@ -18,7 +18,7 @@ test('track a game: priority, order, Stratagem Points, Broken and wounds', async
   await expect(sp).toHaveText('0');
   await page.getByRole('button', { name: 'Next phase' }).click();
   await expect(sp).toHaveText('1');
-  await expect(page.getByTestId('toast')).toContainText('+1 Stratagem Point');
+  await expect(page.getByTestId('phase-notes')).toContainText('+1 Stratagem Point');
   await expect(card.getByTestId('order')).toHaveText('13');
 
   await card.getByRole('button', { name: 'Increase Broken' }).click();

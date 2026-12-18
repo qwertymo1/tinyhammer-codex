@@ -102,7 +102,9 @@
         {expanded ? 'Hide' : 'Show'}
       </button>
     {:else if game.phase !== 'priority'}
-      <button type="button" class="btn btn-quiet small" onclick={() => (choosingPriority = !choosingPriority)}>Priority</button>
+      <button type="button" class="btn small set-priority" aria-expanded={choosingPriority} onclick={() => (choosingPriority = !choosingPriority)}>
+        <Icon name="dice" size={18} />Set priority
+      </button>
     {/if}
   </header>
 
@@ -223,20 +225,21 @@
     min-width: 0;
   }
   h2 {
-    overflow: hidden;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 700;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-family: var(--font-ui);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
   }
   .meta {
     color: var(--bone-muted);
     font-size: var(--text-sm);
   }
   .small {
-    min-height: 40px;
+    flex: none;
+    min-height: var(--tap);
     padding: 0 var(--space-3);
+    font-size: var(--text-sm);
   }
   .badges {
     display: flex;
@@ -311,7 +314,7 @@
     gap: var(--space-2);
   }
   .flag {
-    min-height: 40px;
+    min-height: var(--tap);
     padding: 0 var(--space-3);
     border: 1px solid var(--iron-line);
     border-radius: 999px;

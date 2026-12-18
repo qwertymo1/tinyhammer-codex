@@ -62,6 +62,18 @@
     <p class="empty">Nothing in the Codex matches “{codexUi.query.trim()}”. Try one word, such as a weapon or rule name.</p>
   {/if}
 {:else}
+  <h2 class="section-title">At the table</h2>
+  <ul class="rows quick">
+    <li><a href={href('codex', 'wound-chart')}>Wound Chart<span class="row-meta">S × T</span></a></li>
+    <li>
+      <a href={href('codex', 'units')}>Units by role<span class="row-meta">{Object.keys(codex.units).length}</span></a>
+    </li>
+    <li><a href={href('codex', 'weapons')}>Weapons<span class="row-meta">{codex.weapons.length}</span></a></li>
+    <li>
+      <a href={href('codex', 'stratagems')}>Stratagems<span class="row-meta">{codex.stratagems.length}</span></a>
+    </li>
+  </ul>
+
   <h2 class="section-title">Rules</h2>
   <ul class="rows">
     {#each chapters() as ch (ch.file)}
@@ -76,18 +88,6 @@
     {#each glossaryKinds as g (g.kind)}
       <li><a href={href('codex', 'glossary', g.kind)}>{g.title}<span class="row-meta">{g.count}</span></a></li>
     {/each}
-    <li>
-      <a href={href('codex', 'stratagems')}>Stratagems<span class="row-meta">{codex.stratagems.length}</span></a>
-    </li>
-    <li><a href={href('codex', 'wound-chart')}>Wound Chart<span class="row-meta">S × T</span></a></li>
-  </ul>
-
-  <h2 class="section-title">Legiones Astartes</h2>
-  <ul class="rows">
-    <li>
-      <a href={href('codex', 'units')}>Units by role<span class="row-meta">{Object.keys(codex.units).length}</span></a>
-    </li>
-    <li><a href={href('codex', 'weapons')}>Weapons<span class="row-meta">{codex.weapons.length}</span></a></li>
   </ul>
 
   <h2 class="section-title">Open questions</h2>
@@ -99,6 +99,14 @@
 {/if}
 
 <style>
+  /* The table-side lookups sit between hairline parchment rules. */
+  .quick {
+    border-top: 1px solid var(--parchment-line);
+    border-bottom: 1px solid var(--parchment-line);
+  }
+  .quick > li:last-child > a {
+    border-bottom: 0;
+  }
   .search {
     position: sticky;
     top: calc(var(--header-h) + var(--safe-top));

@@ -59,11 +59,9 @@
   }
   .head span {
     padding: var(--space-2) 0 var(--space-1);
-    color: var(--bone-faint);
-    font-size: 0.6875rem;
+    color: var(--bone-muted);
+    font-size: var(--text-xs);
     font-weight: 800;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
   }
   .name {
     display: flex;

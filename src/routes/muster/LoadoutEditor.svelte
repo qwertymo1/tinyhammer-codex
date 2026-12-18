@@ -158,7 +158,7 @@
     font-weight: 500;
   }
   .small {
-    min-height: 40px;
+    min-height: var(--tap);
     padding: 0 var(--space-3);
   }
   .icon {
@@ -187,7 +187,7 @@
     color: var(--ink-gold);
   }
   .guide summary {
-    min-height: 32px;
+    min-height: var(--tap);
     color: var(--ink-gold);
     font-size: var(--text-sm);
     font-weight: 800;

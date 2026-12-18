@@ -162,8 +162,8 @@
     gap: 2px;
   }
   .cell span {
-    color: var(--bone-faint);
-    font-size: 0.6875rem;
+    color: var(--bone-muted);
+    font-size: var(--text-xs);
     font-weight: 800;
     letter-spacing: 0.04em;
     text-align: center;

@@ -385,7 +385,7 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    min-height: 32px;
+    min-height: var(--tap);
     color: var(--gold);
     font-weight: 800;
     cursor: pointer;
@@ -408,7 +408,7 @@
     gap: var(--space-2);
   }
   .chip {
-    min-height: 40px;
+    min-height: var(--tap);
     padding: 0 var(--space-3);
     border: 1px solid var(--iron-line);
     border-radius: var(--radius);
@@ -435,8 +435,8 @@
     gap: 2px;
   }
   .cell span {
-    color: var(--bone-faint);
-    font-size: 0.6875rem;
+    color: var(--bone-muted);
+    font-size: var(--text-xs);
     font-weight: 800;
     letter-spacing: 0.04em;
     text-align: center;

@@ -2,10 +2,28 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { VitePWA } from 'vite-plugin-pwa';
+import type { Plugin } from 'vite';
+import { readDataDir } from './src/lib/data/readFiles';
+import { validateCodex } from './src/lib/data/validate';
+
+/** Fails the build (and so the deploy) when any data file is broken, naming the file and field. */
+function validateData(): Plugin {
+  return {
+    name: 'validate-data',
+    buildStart() {
+      const { errors } = validateCodex(readDataDir(import.meta.dirname));
+      if (errors.length) this.error('Data files have errors:\n' + errors.join('\n'));
+    },
+  };
+}
 
 export default defineConfig({
   base: '/tinyhammer-codex/',
+  define: {
+    __APP_VERSION__: JSON.stringify((process.env.GIT_SHA ?? 'dev').slice(0, 7)),
+  },
   plugins: [
+    validateData(),
     svelte(),
     VitePWA({
       registerType: 'autoUpdate',

@@ -1,0 +1,155 @@
+export type Role = 'HQ' | 'CMD' | 'BTL' | 'SPC' | 'ADV';
+
+/** sr/cr/sv are D10 target numbers (4 means 4+). a is the attack modifier (+1 -> 1). m/adv in inches. */
+export interface Stats {
+  m: number;
+  adv: number;
+  sr: number;
+  cr: number;
+  sv: number;
+  a: number;
+  s: number;
+  t: number;
+  w: number;
+  ld: number;
+  cmd: number;
+  int: number;
+}
+
+export const STAT_KEYS: (keyof Stats)[] = ['m', 'adv', 'sr', 'cr', 'sv', 'a', 's', 't', 'w', 'ld', 'cmd', 'int'];
+
+export interface ModelProfile extends Stats {
+  name: string;
+  min: number;
+  max: number;
+  pts: number;
+  base?: string;
+  variantOf?: string;
+}
+
+export interface Item {
+  name: string;
+  count: number;
+}
+
+export interface Upgrade {
+  id: string;
+  name: string;
+  text: string;
+  cost: number;
+  per: 'model' | 'unit';
+  appliesTo?: string[];
+  mastery?: number;
+}
+
+export interface Ability {
+  name: string;
+  text: string;
+  appliesTo?: string[];
+}
+
+export interface OptionLine {
+  text: string;
+  appliesTo?: string[];
+  costNote?: string;
+}
+
+export interface Datasheet {
+  id: string;
+  name: string;
+  role: Role;
+  os: number;
+  limit?: number;
+  models: ModelProfile[];
+  composition: string;
+  equipment: Record<string, Item[]>;
+  options: OptionLine[];
+  upgrades: Upgrade[];
+  abilities: Ability[];
+  keywords: string[];
+  factionKeywords: string[];
+  lists: Record<string, string[]>;
+  dedicatedTransports?: string[];
+  unclear?: string[];
+}
+
+export type WeaponType = 'Melee' | 'Pistol' | 'Grenade' | 'Rifle' | 'Heavy' | 'Ordnance';
+
+export interface WeaponProfile {
+  name: string;
+  range: string;
+  attacks: string;
+  type: WeaponType;
+  hit: number;
+  ap: number;
+  s: string;
+  d: string;
+  abilities: string[];
+}
+
+/** A weapon has one profile, or several when the sheet says "choose one of the profiles below". */
+export interface Weapon {
+  id: string;
+  name: string;
+  aliases?: string[];
+  cost: number | null;
+  tlCost?: number | null;
+  note?: string;
+  profiles: WeaponProfile[];
+}
+
+export interface GlossaryEntry {
+  id: string;
+  name: string;
+  kind: 'weapon-rule' | 'usr' | 'weapon-type' | 'unit-type' | 'term';
+  text: string;
+  match: string[];
+}
+
+export interface Stratagem {
+  id: string;
+  name: string;
+  cost: number;
+  who: string;
+  when: string;
+  what: string;
+  limit: string;
+}
+
+export interface ScoringButton {
+  id: string;
+  label: string;
+  kind: 'fixed' | 'turnMinus1' | 'dice';
+  value?: number;
+  dice?: string;
+  zeroOnTurn1?: boolean;
+  endOfGame?: boolean;
+}
+
+export interface Mission {
+  id: string;
+  name: string;
+  summary: string;
+  scoring: ScoringButton[];
+}
+
+export interface RulesSection {
+  id: string;
+  chapter: string;
+  title: string;
+  body: string;
+}
+
+export interface Codex {
+  units: Record<string, Datasheet>;
+  weapons: Weapon[];
+  glossary: GlossaryEntry[];
+  stratagems: Stratagem[];
+  missions: Record<string, Mission>;
+  woundChart: (number | null)[][];
+  rules: RulesSection[];
+  questions: string;
+}
+
+/** Raw text of every data file, keyed by repo-relative path like `data/units/x.json`. */
+export type RawFiles = Record<string, string>;

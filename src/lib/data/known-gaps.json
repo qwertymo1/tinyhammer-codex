@@ -1,0 +1,15 @@
+{
+  "unresolved": [
+    { "name": "Close Combat Weapon", "reason": "Apothecary default gear; no profile on the weapons sheet." },
+    { "name": "Omega Twin Plasma Cannon", "reason": "Sicaran turret option; no profile on the weapons sheet." },
+    { "name": "Relic Shield", "reason": "Shield wargear, not a weapon; no rules text on the sheets." },
+    { "name": "Siege Shield", "reason": "Shield wargear, not a weapon (see the unit's upgrades)." },
+    { "name": "Storm Shield", "reason": "Shield wargear, not a weapon (see the unit's upgrades)." },
+    { "name": "Litany of Hate", "reason": "Chaplain War Prayer, not a weapon (see the unit's abilities)." },
+    { "name": "Litany of Fire", "reason": "Chaplain War Prayer, not a weapon (see the unit's abilities)." },
+    { "name": "Litany of Resolution", "reason": "Chaplain War Prayer, not a weapon (see the unit's abilities)." },
+    { "name": "Battle Standard", "reason": "Chapter Standard, not a weapon (see the unit's upgrades)." },
+    { "name": "Company Standard", "reason": "Chapter Standard, not a weapon (see the unit's upgrades)." },
+    { "name": "Standard of War", "reason": "Chapter Standard, not a weapon (see the unit's upgrades)." }
+  ]
+}

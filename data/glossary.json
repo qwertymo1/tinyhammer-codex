@@ -584,5 +584,14 @@
     "match": [
       "suppression"
     ]
+  },
+  {
+    "id": "deep-strike",
+    "name": "Deep Strike",
+    "kind": "term",
+    "text": "Units arriving from Strategic Reserves via Deep Strike may be placed anywhere on the table wholly within 12” of a friendly unit, and more than 4” away from any enemy models.",
+    "match": [
+      "deep strike"
+    ]
   }
 ]

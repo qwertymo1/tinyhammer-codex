@@ -1,0 +1,191 @@
+{
+  "id": "indomitus-terminators",
+  "name": "Indomitus Terminators",
+  "role": "SPC",
+  "os": 3,
+  "models": [
+    {
+      "name": "Terminators",
+      "min": 2,
+      "max": 5,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 5,
+      "w": 3,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 37,
+      "base": "30mm"
+    },
+    {
+      "name": "Sergeant",
+      "min": 1,
+      "max": 1,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 5,
+      "w": 3,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 39,
+      "base": "30mm"
+    }
+  ],
+  "composition": "2 Terminators; 1 Sergeant",
+  "equipment": {
+    "Terminators": [
+      {
+        "name": "Lightning Claws",
+        "count": 2
+      }
+    ],
+    "Sergeant": [
+      {
+        "name": "Lightning Claws",
+        "count": 2
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 3 additional Terminators"
+    },
+    {
+      "text": "Any model may exchange 1 Lightning Claw with either: 1 option from the Melee Weapons list, or 1 option from the Shields list"
+    },
+    {
+      "text": "Any model may exchange 1 Lightning Claw with 1 option from the Melee Weapons list"
+    },
+    {
+      "text": "The entire unit may exchange their 2 Lightning Claws with: 1 Power Fist, 1 Storm Bolter, to instead have the following options below:"
+    },
+    {
+      "text": "Any model may exchange their 1 Power Fist with 1 option from the Melee Weapons list"
+    },
+    {
+      "text": "Any model may exchange their 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Special Weapons list"
+    },
+    {
+      "text": "Any model equipped with 1 Storm Bolter or 1 Combi-Bolter may choose to take: 1 Chainblades",
+      "costNote": "1"
+    },
+    {
+      "text": "For every 3 models in the unit, 1 Terminator may exchange their 1 Storm Bolter with 1 option from the Heavy Weapons list"
+    },
+    {
+      "text": "For every 5 models in the unit, 1 Terminator that did not take an option from the Heavy Weapons list may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness"
+    },
+    {
+      "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness"
+    },
+    {
+      "text": "Any model may choose to take: 1 Targeter",
+      "costNote": "5/ea"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "relic-shield",
+      "name": "Relic Shield",
+      "text": "This model improves it's T and W each by 1",
+      "cost": 7,
+      "per": "model"
+    },
+    {
+      "id": "siege-shield",
+      "name": "Siege Shield",
+      "text": "This model reduces it's Adv by 1, improves it's AV by 1, and may re-roll it's Armor Save",
+      "cost": 6,
+      "per": "model"
+    },
+    {
+      "id": "storm-shield",
+      "name": "Storm Shield",
+      "text": "All enemy attacks against this model reduce their AP and Strength by 2 each",
+      "cost": 6,
+      "per": "model"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Crux Terminatus",
+      "text": "Any failed Armor Save roll of 1 may be re-rolled"
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+    },
+    {
+      "name": "Teleport Homer",
+      "text": "During the Reinforcement Phase, if this unit is still in reserves then it may send down it's Teleport Homer anywhere on the battlefield more than 12” away from any enemy models; during any following Reinforcement Phase, if this unit arrives via Deep Strike, improve it’s Reinforce Value roll by 2, and it may choose to set up wholly within 6” of the Teleport Homer, as long as they are more than 1” away from any enemy units"
+    },
+    {
+      "name": "Targeter",
+      "text": "In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2"
+    }
+  ],
+  "keywords": [
+    "Infantry",
+    "Small",
+    "Terminator"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Melee Weapons": [
+      "Chainaxe",
+      "Chainfist",
+      "Chainmaul",
+      "Chainsword",
+      "Lightning Claw",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Thunder Hammer"
+    ],
+    "Shields": [
+      "Relic Shield",
+      "Siege Shield",
+      "Storm Shield"
+    ],
+    "Special Weapons": [
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Storm Bolter",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ],
+    "Heavy Weapons": [
+      "Assault Cannon",
+      "Grav-Cannon w/ Grav-Amp",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Multimelta",
+      "Plasma Cannon",
+      "Reaper Autocannon"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "mk-vii-aquila-marines",
+  "name": "Mk VII Aquila Marines",
+  "role": "BTL",
+  "os": 3,
+  "models": [
+    {
+      "name": "Mk VII Aquila Marines",
+      "min": 4,
+      "max": 9,
+      "m": 4,
+      "adv": 2,
+      "sr": 5,
+      "cr": 5,
+      "sv": 3,
+      "a": 0,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 6,
+      "cmd": 5,
+      "int": 5,
+      "pts": 15,
+      "base": "25mm"
+    },
+    {
+      "name": "Sergeant",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 5,
+      "cr": 5,
+      "sv": 3,
+      "a": 1,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 6,
+      "cmd": 5,
+      "int": 5,
+      "pts": 16,
+      "base": "25mm"
+    }
+  ],
+  "composition": "4 Mk VII Aquila Marines; 1 Sergeant",
+  "equipment": {
+    "Mk VII Aquila Marines": [
+      {
+        "name": "Boltgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ],
+    "Sergeant": [
+      {
+        "name": "Boltgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "For every 5 models in the unit, up to 1 Tactical Astartes may be upgraded in any combination to one of the following:"
+    },
+    {
+      "text": "This model exchanges it's 1 Boltgun with 1 option from the Heavy Weapons list"
+    },
+    {
+      "text": "This model exchanges it's 1 Boltgun with 1 option from the Special Weapons list"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    },
+    {
+      "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Combat Squad",
+      "text": "Before deployment, this unit may choose to split into 2 separate squads; select up to half of the models in this unit to be deployed as it’s own unique squad"
+    }
+  ],
+  "keywords": [
+    "Infantry",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Heavy Weapons": [
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Missile Launcher",
+      "Multi-Melta",
+      "Plasma Cannon",
+      "Volkite Caliver"
+    ],
+    "Special Weapons": [
+      "Disintegrator",
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Storm Bolter",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ],
+    "Sergeant Weapons": [
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
+      "Lightning Claw",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Storm Bolter",
+      "Thunder Hammer"
+    ],
+    "Sergeants Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ]
+  },
+  "dedicatedTransports": [
+    "drop-pod",
+    "razorback-apc",
+    "rhino-apc"
+  ]
+}

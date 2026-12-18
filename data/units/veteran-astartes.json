@@ -1,0 +1,176 @@
+{
+  "id": "veteran-astartes",
+  "name": "Veteran Astartes",
+  "role": "ADV",
+  "os": 6,
+  "models": [
+    {
+      "name": "Veteran Astartes",
+      "min": 3,
+      "max": 10,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 3,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 25,
+      "base": "25mm"
+    }
+  ],
+  "composition": "3 Veteran Astartes",
+  "equipment": {
+    "Veteran Astartes": [
+      {
+        "name": "Boltgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Honored Chainsword",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 7 additional Veteran Astartes"
+    },
+    {
+      "text": "The entire unit mat take Specialist Ammunition",
+      "costNote": "2/ea"
+    },
+    {
+      "text": "Any model equipped with 1 Storm Bolter or 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades"
+    },
+    {
+      "text": "Any model may choose to exchange their 1 Bolt Pistol with 1 option from the Veteran Pistols list"
+    },
+    {
+      "text": "Any model may choose to exchange their 1 Honored Chainsword with 1 option from the Veteran Weapons list"
+    },
+    {
+      "text": "Any model may choose to exchange either their 1 Bolt Pistol, 1 Honored Chainsword, or their 1 Boltgun for 1 of the following: 1 Siege Shield;  1 Storm Shield"
+    },
+    {
+      "text": "Any model may choose to exchange their 1 Boltgun with 1 option from the Veteran Weapons list"
+    },
+    {
+      "text": "For every 2 models in the unit, up to 1 model may exchange either their 1 Chainsword or their 1 Boltgun with 1 option from the Special Weapons list"
+    },
+    {
+      "text": "For every 2 models in the unit, up to 1 model may exchange their 1 Chainsword and 1 Boltgun with 1 option from the Heavy Weapons list"
+    },
+    {
+      "text": "For every 2 models in the unit, up to 1 model may exchange their 1 Chainsword and 1 Boltgun with 1 option from the Melee Weapons list"
+    },
+    {
+      "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino"
+    },
+    {
+      "text": "If this unit does not take any option from the Special Weapons or Heavy Weapons lists, the entire unit may choose to take Jump Packs"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Combat Squad",
+      "text": "Before deployment, this unit may choose to split into 2 separate squads; select up to half of the models in this unit to be deployed as it’s own unique squad"
+    },
+    {
+      "name": "Jump Pack",
+      "text": "This unit gains Jump Pack and improves it’s Adv by 4”"
+    },
+    {
+      "name": "Storm Shield",
+      "text": "All enemy attacks against this model reduce their AP and Strength by 2 each"
+    }
+  ],
+  "keywords": [
+    "Infantry",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Melee Weapons": [
+      "Elmininator Warhammer",
+      "Eviscerator Chainsword",
+      "Executioner Chainaxe"
+    ],
+    "Special Weapons": [
+      "Boltgun",
+      "Bolter Carbine",
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Storm Bolter",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ],
+    "Heavy Weapons": [
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Missile Launcher",
+      "Multimelta",
+      "Plasma Cannon",
+      "Volkite Caliver"
+    ],
+    "Veteran Weapons": [
+      "Honored Chainaxe",
+      "Honored Chainmaul",
+      "Honored Chainsword",
+      "Lightning Claw",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Thunder Hammer"
+    ],
+    "Veteran Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Heavy Bolt Pistol",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ]
+  },
+  "dedicatedTransports": [
+    "drop-pod",
+    "razorback-apc",
+    "rhino-apc"
+  ]
+}

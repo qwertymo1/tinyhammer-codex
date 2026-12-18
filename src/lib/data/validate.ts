@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import type { Codex, Datasheet, GlossaryEntry, Mission, RawFiles, RulesSection, Stratagem, Weapon } from './types';
+import type { Codex, Datasheet, GlossaryEntry, Mission, RawFiles, RulesSection, Stratagem, Weapon } from './types.ts';
 import {
   DatasheetSchema,
   GlossarySchema,
@@ -7,7 +7,7 @@ import {
   StratagemsSchema,
   WeaponSchema,
   WoundChartSchema,
-} from './schemas';
+} from './schemas.ts';
 
 type Rule = { pattern: RegExp; schema: z.ZodType | null };
 

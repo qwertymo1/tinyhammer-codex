@@ -17,3 +17,7 @@ the question from this list.
 6. **Weapon abilities with no definition:** Melta, Splash, Precision, Unwieldy, Ammo and Psychic (on force weapons) appear on weapon profiles but are not defined anywhere in the rules. What do they do?
 
 7. **Twin-linked costs:** the weapons sheet has a TL cost column, and also a note saying "Twin-Linking costs 1.5x (rounding down); Twin is x2 shots, x2 cost". The app uses the TL column where there is one and 1.5x otherwise. Is that right, and how do "Twin" weapons (Twin Flamer, Twin Heavy Flamer) differ from twin-linked ones?
+
+8. **What is the AV column on the Astartes Bikers sheet?** Both the Bikers and their Sergeant show AV 3. No rule mentions AV.
+
+9. **Missing profiles:** "Close Combat Weapon" (Apothecary), "Omega Twin Plasma Cannon" (Sicaran turret option) and "Relic Shield" (Terminator shields list) have no profile or rules text. What are their stats and costs?

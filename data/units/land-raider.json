@@ -1,0 +1,115 @@
+{
+  "id": "land-raider",
+  "name": "Land Raider",
+  "role": "ADV",
+  "os": 5,
+  "models": [
+    {
+      "name": "Land Raider",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 4,
+      "sr": 4,
+      "cr": 6,
+      "sv": 2,
+      "a": 2,
+      "s": 10,
+      "t": 10,
+      "w": 10,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 245
+    }
+  ],
+  "composition": "1 Land Raider",
+  "equipment": {
+    "Land Raider": [
+      {
+        "name": "Armored Hull",
+        "count": 1
+      },
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      },
+      {
+        "name": "Twin-Linked Lascannon",
+        "count": 2
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may choose to take any of the following: 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Multimelta; 1 Storm Bolter"
+    },
+    {
+      "text": "This model may exchange it’s 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list"
+    },
+    {
+      "text": "This model may exchange it’s 2 Twin-Linked Lascannon with 1 option from the Heavy Vehicle Sponsons list"
+    },
+    {
+      "text": "This model may choose to take Extra Armor"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "extra-armor",
+      "name": "Extra Armor",
+      "text": "This model gains Resilient",
+      "cost": 35,
+      "per": "unit"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Relentless",
+      "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1."
+    },
+    {
+      "name": "Blessing of the Omnissiah",
+      "text": "This model regains 1 previously lost Wound during the Resolution Phase"
+    },
+    {
+      "name": "Power of the Machine Spirit",
+      "text": "Pick a single weapon this model is equipped with each Shooting phase; that weapon improves it's Hit results and Wound results each by 1 for the remainder of the turn"
+    },
+    {
+      "name": "Sacred Armor",
+      "text": "Reduce the AP and Strength of all shooting attacks against this model by 1"
+    },
+    {
+      "name": "Transport",
+      "text": "This model may transport Infantry models with a Transport Capacity of 10"
+    }
+  ],
+  "keywords": [
+    "Large",
+    "Tank",
+    "Transport",
+    "Vehicle"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Heavy Weapons": [
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Missile Launcher",
+      "Multi-Melta",
+      "Plasma Cannon",
+      "Volkite Caliver"
+    ]
+  }
+}

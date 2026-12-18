@@ -30,6 +30,8 @@ breaks a file, the build fails, the live app stays as it was, and the failed run
 | Stratagems | `data/stratagems.json` |
 | Wound chart (row = Strength 1–20, column = Toughness 1–20, `null` = cannot wound) | `data/wound-chart.json` |
 | Mission and its scoring buttons | `data/missions/dawn-of-war.json` |
+| Unit datasheets (stats, gear, options, upgrades, abilities, lists) | `data/units/<unit>.json` |
+| Weapon profiles and costs (`aliases` = other spellings used on sheets) | `data/weapons.json` |
 | Questions for the GM | `data/questions.md` |
 
 Rule pages are Markdown: `# ` is the chapter title and each `## ` heading becomes its own

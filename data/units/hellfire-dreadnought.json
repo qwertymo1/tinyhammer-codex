@@ -1,0 +1,102 @@
+{
+  "id": "hellfire-dreadnought",
+  "name": "Hellfire Dreadnought",
+  "role": "ADV",
+  "os": 1,
+  "models": [
+    {
+      "name": "Hellfire Dreadnought",
+      "min": 1,
+      "max": 2,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 0,
+      "s": 8,
+      "t": 8,
+      "w": 6,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 115,
+      "base": "50mm"
+    }
+  ],
+  "composition": "1 Hellfire Dreadnought",
+  "equipment": {
+    "Hellfire Dreadnought": [
+      {
+        "name": "Armored Hull",
+        "count": 1
+      },
+      {
+        "name": "Armored Mass",
+        "count": 1
+      },
+      {
+        "name": "Dreadnought Assault Cannon",
+        "count": 1
+      },
+      {
+        "name": "Hellfire Missile Launcher",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 1 additional Hellfire Dreadnought"
+    },
+    {
+      "text": "Any model may exchange any of their 1 Dreadnought Assault Cannon and/or 1 Hellfire Missile Launcher with 1 option each from the Hellfire Weapons list"
+    },
+    {
+      "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+      "costNote": "15/ea"
+    },
+    {
+      "text": "Any model may choose to take: 1 Targeter",
+      "costNote": "10/ea"
+    },
+    {
+      "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Targeter",
+      "text": "In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2"
+    }
+  ],
+  "keywords": [
+    "Large",
+    "Vehicle",
+    "Walker"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Hellfire Weapons": [
+      "Dreadnought Assault Cannon",
+      "Dreadnought Multimelta",
+      "Flamestorm Cannon",
+      "Grav-cannon w/ Grav-Amp",
+      "Hellfire Missile Launcher",
+      "Hurricane Bolter",
+      "Plasma Cannon",
+      "Twin-Linked Autocannon",
+      "Twin-Linked Heavy Bolter",
+      "Twin-Linked Lascannon",
+      "Twin-Linked Missile Launcher"
+    ]
+  }
+}

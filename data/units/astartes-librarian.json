@@ -1,0 +1,364 @@
+{
+  "id": "astartes-librarian",
+  "name": "Astartes Librarian",
+  "role": "HQ",
+  "os": 2,
+  "models": [
+    {
+      "name": "Astartes Librarian",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 2,
+      "s": 5,
+      "t": 4,
+      "w": 3,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 45,
+      "base": "25mm"
+    },
+    {
+      "name": "Cataphractii Librarian",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 1,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 6,
+      "w": 4,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 73,
+      "base": "30mm",
+      "variantOf": "Astartes Librarian"
+    },
+    {
+      "name": "Indomitus Librarian",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 5,
+      "w": 4,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 66,
+      "base": "30mm",
+      "variantOf": "Astartes Librarian"
+    },
+    {
+      "name": "Tartaros Librarian",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 5,
+      "w": 4,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 73,
+      "base": "30mm",
+      "variantOf": "Astartes Librarian"
+    }
+  ],
+  "composition": "1 Astartes Librarian",
+  "equipment": {
+    "Astartes Librarian": [
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Force Sword",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ],
+    "Cataphractii Librarian": [
+      {
+        "name": "Force Sword",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Indomitus Librarian": [
+      {
+        "name": "Force Sword",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Tartaros Librarian": [
+      {
+        "name": "Force Sword",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Librarian, Indomitus Librarian, Tartaros Librarian",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Force Sword with 1 option from the Librarian Weapons list",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from either the Librarian Pistols or Librarian Weapons list",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "text": "This model may choose to take a Jump Pack",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "text": "This model may take up to 1 option from the Special Issue Equipment list",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "text": "This model may exchange their 1 Force Sword with 1 option from the Librarian Weapons list",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    },
+    {
+      "text": "This model may exchange their 1 Storm Bolter with 1 option from Librarian Weapons list",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ],
+      "costNote": "x2"
+    },
+    {
+      "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ],
+      "costNote": "1"
+    },
+    {
+      "text": "This model may take up to 1 option from the Special Issue Equipment list",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "psyker-mastery-level-2",
+      "name": "Psyker Mastery Level 2",
+      "text": "This model may upgrade itself to Psyker Mastery Level 2",
+      "cost": 17,
+      "per": "unit",
+      "mastery": 2,
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "id": "psyker-mastery-level-3",
+      "name": "Psyker Mastery Level 3",
+      "text": "This model may instead upgrade itself to Psyker Mastery Level 3",
+      "cost": 40,
+      "per": "unit",
+      "mastery": 3,
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "id": "psyker-mastery-level-2-terminator",
+      "name": "Psyker Mastery Level 2",
+      "text": "This model may upgrade itself to Psyker Mastery Level 2",
+      "cost": 22,
+      "per": "unit",
+      "mastery": 2,
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    },
+    {
+      "id": "psyker-mastery-level-3-terminator",
+      "name": "Psyker Mastery Level 3",
+      "text": "This model may instead upgrade itself to Psyker Mastery Level 3",
+      "cost": 50,
+      "per": "unit",
+      "mastery": 3,
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    },
+    {
+      "id": "jump-pack",
+      "name": "Jump Pack",
+      "text": "This unit gains Jump Pack and improves it’s Adv by 4”",
+      "cost": 8,
+      "per": "unit",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "name": "Psyker Mastery Level 1",
+      "text": "This model automatically knows Smite as well as 1 additional power from the Librarian Powers list for each Psyker Mastery Level",
+      "appliesTo": [
+        "Astartes Librarian"
+      ]
+    },
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    },
+    {
+      "name": "Relentless",
+      "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1.",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    },
+    {
+      "name": "Crux Terminatus",
+      "text": "Any failed Armor Save roll of 1 may be re-rolled",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    },
+    {
+      "name": "Psyker Mastery Level 1",
+      "text": "This model automatically knows Smite as well as 1 additional power from the Librarian Powers list for each Psyker Mastery Level",
+      "appliesTo": [
+        "Cataphractii Librarian",
+        "Indomitus Librarian",
+        "Tartaros Librarian"
+      ]
+    }
+  ],
+  "keywords": [
+    "Character",
+    "Infantry",
+    "Psyker",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Librarian Weapons": [
+      "Force Axe",
+      "Force Stave",
+      "Force Sword"
+    ],
+    "Librarian Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Heavy Bolt Pistol",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ],
+    "Librarian Powers": []
+  },
+  "unclear": [
+    "The \"Librarian Powers\" list is empty on the source sheet."
+  ]
+}

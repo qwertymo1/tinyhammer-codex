@@ -1,0 +1,157 @@
+{
+  "id": "astartes-bikers",
+  "name": "Astartes Bikers",
+  "role": "SPC",
+  "os": 3,
+  "models": [
+    {
+      "name": "Bikers",
+      "min": 2,
+      "max": 5,
+      "m": 5,
+      "adv": 5,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 1,
+      "s": 5,
+      "t": 6,
+      "w": 3,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 31
+    },
+    {
+      "name": "Sergeant",
+      "min": 1,
+      "max": 1,
+      "m": 5,
+      "adv": 5,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 2,
+      "s": 5,
+      "t": 6,
+      "w": 3,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 33
+    }
+  ],
+  "composition": "2 Bikers; 1 Sergeant",
+  "equipment": {
+    "Bikers": [
+      {
+        "name": "Armored Mass",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Twin-Linked Boltgun",
+        "count": 1
+      }
+    ],
+    "Sergeant": [
+      {
+        "name": "Armored Mass",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Twin-Linked Boltgun",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 3 additional Bikers"
+    },
+    {
+      "text": "Any model may exchange their 1 Bolt Pistol with one of the following: 1 Boltgun; 1 Chainaxe; 1 Chainmaul; 1 Chainsword"
+    },
+    {
+      "text": "For every 3 models in the unit, 1 Biker may exchange their 1 Bolt Pistol with 1 option from the Special Weapons list"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Jink",
+      "text": "If this unit Advances, gains Hard to Hit against enemy Shooting attacks."
+    },
+    {
+      "name": "Swift",
+      "text": "May Declare a Charge at the end of the Movement Phase if it did not Advance and is not engaged; alternatively, may Charge after Advancing by rolling 1 less die for Charge range."
+    },
+    {
+      "name": "Thunderous Charge",
+      "text": "On a successful Charge, roll 1D6–3; immediately make that many normal close combat attacks at +2 S."
+    }
+  ],
+  "keywords": [
+    "Small",
+    "Vehicle"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Special Weapons": [
+      "Bolter Carbine",
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Storm Bolter",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ],
+    "Sergeant Weapons": [
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Thunder Hammer"
+    ],
+    "Sergeants Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ]
+  },
+  "unclear": [
+    "The sheet has an AV column (Bikers 3, Sergeant 3) that the rules never define."
+  ]
+}

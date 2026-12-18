@@ -1,0 +1,80 @@
+{
+  "id": "rhino-apc",
+  "name": "Rhino APC",
+  "role": "BTL",
+  "os": 2,
+  "models": [
+    {
+      "name": "Rhino APC",
+      "min": 1,
+      "max": 1,
+      "m": 5,
+      "adv": 5,
+      "sr": 5,
+      "cr": 6,
+      "sv": 3,
+      "a": 0,
+      "s": 8,
+      "t": 8,
+      "w": 6,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 55,
+      "base": "70x50"
+    }
+  ],
+  "composition": "1 Rhino APC",
+  "equipment": {
+    "Rhino APC": [
+      {
+        "name": "Armored Hull",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may exchange it's 1 Storm Bolter with 1 of the following: 1 Combi-Bolter, 1 Havoc Launcher"
+    },
+    {
+      "text": "This model may choose to take: 1 Hunter-Killer Missile"
+    },
+    {
+      "text": "This model may choose to take Extra Armor"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "extra-armor",
+      "name": "Extra Armor",
+      "text": "This model gains Resilient",
+      "cost": 20,
+      "per": "unit"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Transport",
+      "text": "This model may transport Infantry models with a Transport Capacity of 10, and up to 1 attached Character or Independent Character"
+    }
+  ],
+  "keywords": [
+    "Large",
+    "Transport",
+    "Vehicle"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {}
+}

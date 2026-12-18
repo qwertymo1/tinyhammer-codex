@@ -1,0 +1,456 @@
+{
+  "id": "astartes-techmarine",
+  "name": "Astartes Techmarine",
+  "role": "HQ",
+  "os": 1,
+  "models": [
+    {
+      "name": "Astartes Techmarine",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 2,
+      "s": 5,
+      "t": 4,
+      "w": 3,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 38,
+      "base": "25mm"
+    },
+    {
+      "name": "Cataphractii Techmarine",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 1,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 6,
+      "w": 4,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 66,
+      "base": "30mm",
+      "variantOf": "Astartes Techmarine"
+    },
+    {
+      "name": "Indomitus Techmarine",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 5,
+      "w": 4,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 59,
+      "base": "30mm",
+      "variantOf": "Astartes Techmarine"
+    },
+    {
+      "name": "Tartaros Techmarine",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 5,
+      "w": 4,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 66,
+      "base": "30mm",
+      "variantOf": "Astartes Techmarine"
+    },
+    {
+      "name": "Servitor",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 6,
+      "cr": 6,
+      "sv": 6,
+      "a": 0,
+      "s": 3,
+      "t": 4,
+      "w": 1,
+      "ld": 1,
+      "cmd": 1,
+      "int": 1,
+      "pts": 6,
+      "base": "20mm",
+      "variantOf": "Astartes Techmarine"
+    },
+    {
+      "name": "Tarantula Sentry Turrets",
+      "min": 0,
+      "max": 1,
+      "m": 0,
+      "adv": 0,
+      "sr": 5,
+      "cr": 6,
+      "sv": 4,
+      "a": 0,
+      "s": 4,
+      "t": 6,
+      "w": 2,
+      "ld": 4,
+      "cmd": 4,
+      "int": 4,
+      "pts": 20,
+      "base": "30mm",
+      "variantOf": "Astartes Techmarine"
+    }
+  ],
+  "composition": "1 Astartes Techmarine",
+  "equipment": {
+    "Astartes Techmarine": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Cataphractii Techmarine": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Indomitus Techmarine": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Tartaros Techmarine": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Servitor": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Tarantula Sentry Turrets": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Techmarine, Indomitus Techmarine, Tartaros Techmarine",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "This unit may include up to 5 additional Servitors",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "This unit may include up to 3 Tarantula Sentry Turrets",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "The Astartes Techmarine may exchange it’s 1 Bolt Pistol with 1 option from the Techmarine Pistols list",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "The Astartes Techmarine may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "This model may take up to 1 option from the Special Issue Equipment list",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    },
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Techmarine, Indomitus Techmarine, Tartaros Techmarine",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "text": "This unit may include up to 5 additional Servitors",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "text": "This unit may include up to 3 Tarantula Sentry Turrets",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "text": "The Astartes Techmarine may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "text": "This model may take up to 1 option from the Special Issue Equipment list",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "artificer-armor",
+      "name": "Artificer Armor",
+      "text": "The Astartes Techmarine may upgrade to Artificer Armor and improve it’s ASv to 2+",
+      "cost": 15,
+      "per": "model",
+      "appliesTo": [
+        "Astartes Techmarine"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Astartes Techmarine",
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Blessed Repairs",
+      "text": "In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+      "appliesTo": [
+        "Astartes Techmarine",
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Bolster Defenses",
+      "text": "While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+      "appliesTo": [
+        "Astartes Techmarine",
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "name": "Relentless",
+      "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1.",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "name": "Blessed Repairs",
+      "text": "In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "name": "Bolster Defenses",
+      "text": "While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "name": "Crux Terminatus",
+      "text": "Any failed Armor Save roll of 1 may be re-rolled",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+      "appliesTo": [
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine"
+      ]
+    },
+    {
+      "name": "Insignificant",
+      "text": "These models do not count as casualties for the purposes of generating Rattled tokens",
+      "appliesTo": [
+        "Servitor"
+      ]
+    },
+    {
+      "name": "Mindlock",
+      "text": "All Servitors taken with this unit are deployed as their own seperate unit; if there is not a Techmarine attached to this unit, then this unit may not activate during a turn and have OS 0; these models may only have a Techmarine attach to them",
+      "appliesTo": [
+        "Servitor"
+      ]
+    },
+    {
+      "name": "Slaved Targeters",
+      "text": "This model may only fire at the Primary target of the Techmarine",
+      "appliesTo": [
+        "Servitor"
+      ]
+    },
+    {
+      "name": "Drop Deployment",
+      "text": "All Tarantula Sentry Turrets taken with this unit are deployed as their own separate unit and start the game in reserves; during any Reinforment Phase after Game Turn 1, they automatically arrive via Deep Strike within 6” of any friendly Techmarine on the board; if there is no friendly Techmarine on the board, then they instead arrive within 6” of the player’s Deployment Zone",
+      "appliesTo": [
+        "Astartes Techmarine",
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Programmed",
+      "text": "This unit automatically removes all Rattled and Suppressed tokens accumulated during a turn and never tests for these conditions; this unit has OS 0 and it cannot be improved by any means; no model may ever attach to this unit; this unit is Immobile",
+      "appliesTo": [
+        "Astartes Techmarine",
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Suppression",
+      "text": "The primary target of this unit’s Shooting action generates 1D3 Suppression tokens",
+      "appliesTo": [
+        "Astartes Techmarine",
+        "Cataphractii Techmarine",
+        "Indomitus Techmarine",
+        "Tartaros Techmarine",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    }
+  ],
+  "keywords": [
+    "Character",
+    "Infantry",
+    "Small",
+    "Vehicle"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Heavy Weapons": [
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Missile Launcher",
+      "Multi-Melta",
+      "Plasma Cannon",
+      "Volkite Caliver"
+    ]
+  }
+}

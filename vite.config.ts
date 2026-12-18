@@ -3,8 +3,8 @@ import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
-import { readDataDir } from './src/lib/data/readFiles';
-import { validateCodex } from './src/lib/data/validate';
+import { readDataDir } from './src/lib/data/readFiles.ts';
+import { validateCodex } from './src/lib/data/validate.ts';
 
 /** Fails the build (and so the deploy) when any data file is broken, naming the file and field. */
 function validateData(): Plugin {

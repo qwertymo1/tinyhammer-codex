@@ -1,0 +1,85 @@
+{
+  "id": "predator-destructor",
+  "name": "Predator Destructor",
+  "role": "ADV",
+  "os": 2,
+  "models": [
+    {
+      "name": "Predator Destructor",
+      "min": 1,
+      "max": 2,
+      "m": 5,
+      "adv": 5,
+      "sr": 4,
+      "cr": 6,
+      "sv": 3,
+      "a": 1,
+      "s": 8,
+      "t": 9,
+      "w": 7,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 104,
+      "base": "80x60"
+    }
+  ],
+  "composition": "1 Predator Destructor",
+  "equipment": {
+    "Predator Destructor": [
+      {
+        "name": "Armored Hull",
+        "count": 1
+      },
+      {
+        "name": "Predator Autocannon",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 1 additional Predator Destructor"
+    },
+    {
+      "text": "Any model may take up to 2 of the following in any combination (including duplicates): 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter"
+    },
+    {
+      "text": "Any model may exchange their 1 Predator Autocannon with 1 option from the Destructor Turrets list"
+    },
+    {
+      "text": "Any model may take 1 of the following: Extra Armor; 1 option from the Light Vehicle Sponsons list"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "extra-armor",
+      "name": "Extra Armor",
+      "text": "This model gains Resilient",
+      "cost": 25,
+      "per": "model"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    }
+  ],
+  "keywords": [
+    "Large",
+    "Tank",
+    "Vehicle"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Destructor Turrets": [
+      "Flamestorm Cannon",
+      "Twin Assault Cannon",
+      "Volkite Macro-Saker"
+    ]
+  }
+}

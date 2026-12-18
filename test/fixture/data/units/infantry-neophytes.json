@@ -1,0 +1,145 @@
+{
+  "id": "infantry-neophytes",
+  "name": "Infantry Neophytes",
+  "role": "BTL",
+  "os": 4,
+  "models": [
+    {
+      "name": "Infantry Neophyte",
+      "min": 4,
+      "max": 9,
+      "m": 4,
+      "adv": 4,
+      "sr": 5,
+      "cr": 5,
+      "sv": 5,
+      "a": 0,
+      "s": 4,
+      "t": 4,
+      "w": 1,
+      "ld": 6,
+      "cmd": 5,
+      "int": 5,
+      "pts": 9,
+      "base": "20mm"
+    },
+    {
+      "name": "Sergeant",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 4,
+      "sr": 4,
+      "cr": 4,
+      "sv": 5,
+      "a": 1,
+      "s": 4,
+      "t": 4,
+      "w": 1,
+      "ld": 6,
+      "cmd": 5,
+      "int": 5,
+      "pts": 11,
+      "base": "20mm"
+    }
+  ],
+  "composition": "4 Infantry Neophytes; 1 Sergeant",
+  "equipment": {
+    "Infantry Neophyte": [
+      {
+        "name": "Astartes Shotgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      }
+    ],
+    "Sergeant": [
+      {
+        "name": "Astartes Shotgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 5 additional Infantry Neophytes"
+    },
+    {
+      "text": "Every Infantry Neophyte in the unit may exchange their 1 Astartes Shotgun with 1 of the following: 1 Boltgun; 1 Bolter Carbine; 1 Chainaxe; 1 Chainmaul; 1 Chainsword"
+    },
+    {
+      "text": "Any model equipped with 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades"
+    },
+    {
+      "text": "The Sergeant may exchange it’s 1 Astartes Shotgun with 1 option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may exchange it’s 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    },
+    {
+      "text": "For every 5 models in the unit, 1 Infantry Neophyte may exchange their 1 Astartes Shotgun, 1 Boltgun, or 1 Bolt Carbine with 1 option from the Neophyte Weapons list"
+    },
+    {
+      "text": "This unit may take the following as a Dedicated Transport: 1 Land Speeder Storm"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    }
+  ],
+  "keywords": [
+    "Infantry",
+    "Neophyte",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Sergeant Weapons": [
+      "Boltgun",
+      "Bolter Carbine",
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
+      "Power Axe",
+      "Power Maul",
+      "Power Sword"
+    ],
+    "Sergeants Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ],
+    "Neophyte Weapons": [
+      "Flamer",
+      "Grenade Launcher",
+      "Heavy Bolter",
+      "Plasma Gun",
+      "Melta Gun",
+      "Missile Launcher",
+      "Scout Sniper Rifle",
+      "Volkite Charger"
+    ]
+  }
+}

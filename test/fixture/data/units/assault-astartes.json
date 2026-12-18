@@ -1,0 +1,183 @@
+{
+  "id": "assault-astartes",
+  "name": "Assault Astartes",
+  "role": "SPC",
+  "os": 4,
+  "models": [
+    {
+      "name": "Assault Astartes",
+      "min": 4,
+      "max": 9,
+      "m": 4,
+      "adv": 6,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 1,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 20,
+      "base": "25mm"
+    },
+    {
+      "name": "Sergeant",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 6,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 2,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 22,
+      "base": "25mm"
+    }
+  ],
+  "composition": "4 Assault Astartes; 1 Sergeant",
+  "equipment": {
+    "Assault Astartes": [
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Chainsword",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ],
+    "Sergeant": [
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Chainsword",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "Any model in the unit may exchange their 1 Chainsword with 1 of the following: 1 Boltgun; 1 Chainaxe"
+    },
+    {
+      "text": "For every 5 models in the unit, 1 Assault Astartes may exchange their 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list"
+    },
+    {
+      "text": "For every 5 models in the unit, 1 Assault Astartes may be upgraded in any combination to one of the following:"
+    },
+    {
+      "text": "This model exchanges it's 1 Chainsword with 1 option from the Special Weapons list"
+    },
+    {
+      "text": "This model exchanges it's 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list"
+    },
+    {
+      "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Chainsword with 1 option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may instead choose to exchange their 1 Chainsword and 1 Combat Knife with: 2 Lightning Claws"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Jump Pack",
+      "text": "If entire unit has Jump Packs, can Fly when Advancing or Charging; +1D6 to Charge distance; usually grants Hammer of Wrath."
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+    },
+    {
+      "name": "Hammer of Wrath",
+      "text": "On a turn this unit Declares a charge, improve this model's A and S each by 2 and gains Blast on all melee attacks"
+    }
+  ],
+  "keywords": [
+    "Infantry",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Melee Weapons": [
+      "Elmininator Warhammer",
+      "Eviscerator Chainsword",
+      "Executioner Chainaxe"
+    ],
+    "Special Weapons": [
+      "Bolter Carbine",
+      "Boltgun",
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Storm Bolter",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ],
+    "Sergeant Weapons": [
+      "Lightning Claw",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Thunder Hammer"
+    ],
+    "Sergeants Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ]
+  }
+}

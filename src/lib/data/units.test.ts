@@ -1,24 +1,28 @@
 import { describe, expect, it } from 'vitest';
+import { FIXTURE_ROOT } from './fixture';
 import { readDataDir } from './readFiles';
 import { buildCodex } from './validate';
 import { resolveWeapon } from './weapons';
 import headerPts from './header-pts.json';
 import knownGaps from './known-gaps.json';
 
+// Reference checks run on the live data (a broken weapon name should fail the build); the counts
+// and header totals were conversion checks and run on the frozen copy so rules edits never fail CI.
 const codex = buildCodex(readDataDir());
 const units = Object.values(codex.units);
+const frozen = Object.values(buildCodex(readDataDir(FIXTURE_ROOT)).units);
 const gaps = new Set(knownGaps.unresolved.map((g) => g.name.toLowerCase()));
 const resolvesOne = (name: string) => !!resolveWeapon(name, codex.weapons) || gaps.has(name.toLowerCase());
 // A list entry "A & B" is one choice that gives both weapons.
 const resolves = (name: string) => name.split(' & ').every(resolvesOne);
 
 describe('Astartes datasheets', () => {
-  it('loads all 36 sheets', () => {
-    expect(units).toHaveLength(36);
+  it('converted all 36 sheets (frozen copy)', () => {
+    expect(frozen).toHaveLength(36);
   });
 
-  it('matches every sheet header points total at minimum size', () => {
-    const mismatches = units
+  it('matches every sheet header points total at minimum size (frozen copy)', () => {
+    const mismatches = frozen
       .map((u) => {
         const min = u.models.filter((m) => !m.variantOf).reduce((sum, m) => sum + m.min * m.pts, 0);
         return { id: u.id, min, header: (headerPts as Record<string, number>)[u.id] };

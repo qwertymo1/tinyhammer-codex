@@ -150,6 +150,8 @@
           oncontextmenu={(e) => {
             e.preventDefault();
             up();
+            // Android fires contextmenu on a long press too: heal only if the hold timer has not already.
+            if (longPressed) return;
             longPressed = true;
             onchange(setWound(game, unit.uid, i, st.wounds[i] + 1, codex));
           }}

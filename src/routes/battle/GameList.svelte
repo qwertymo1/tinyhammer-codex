@@ -10,8 +10,6 @@
 
 <Header title="Battle" />
 
-{#if games.error}<p class="storage">{games.error}</p>{/if}
-
 {#if list.length}
   <h2 class="section-title">Games on this phone</h2>
   <ul class="rows">
@@ -41,14 +39,6 @@
 </div>
 
 <style>
-  .storage {
-    margin: var(--space-3) var(--space-4) 0;
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--crimson);
-    border-radius: var(--radius);
-    color: var(--crimson-text);
-    font-size: var(--text-sm);
-  }
   h2.section-title {
     margin: 0;
   }

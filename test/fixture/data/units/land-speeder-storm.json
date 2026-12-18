@@ -1,0 +1,99 @@
+{
+  "id": "land-speeder-storm",
+  "name": "Land Speeder Storm",
+  "role": "SPC",
+  "os": 1,
+  "models": [
+    {
+      "name": "Land Speeder Storm",
+      "min": 1,
+      "max": 1,
+      "m": 6,
+      "adv": 6,
+      "sr": 5,
+      "cr": 6,
+      "sv": 3,
+      "a": 0,
+      "s": 6,
+      "t": 7,
+      "w": 4,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 45,
+      "base": "70x50"
+    }
+  ],
+  "composition": "1 Land Speeder Storm",
+  "equipment": {
+    "Land Speeder Storm": [
+      {
+        "name": "Armored Hull",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may exchange it’s 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Land Speeder Weapons list"
+    },
+    {
+      "text": "This model may take 1 of the following: 1 Missile Launcher; 1 option from the Land Speeder Weapons list; 1 Twin-Linked option from the Land Speeder Weapons list"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Deep Strike",
+      "text": "Units arriving from Strategic Reserves via Deep Strike may be placed anywhere on the table wholly within 12” of a friendly unit, and more than 4” away from any enemy models."
+    },
+    {
+      "name": "Jink",
+      "text": "If this unit Advances, gains Hard to Hit against enemy Shooting attacks."
+    },
+    {
+      "name": "Hard To Hit",
+      "text": "Enemy shooting attacks against this model suffer a -1 to Hit"
+    },
+    {
+      "name": "Open-Topped",
+      "text": "Embarked models inside may fire out from this model"
+    },
+    {
+      "name": "Scout Deployment",
+      "text": "After deployment but before the first game turn begins, this unit may choose to redeploy anywhere within 8” of it’s original position"
+    },
+    {
+      "name": "Transport",
+      "text": "This model may transport Infantry models with a Transport Capacity of 5, and up to 1 attached Character or Independent Character; if the unit being transported consists entirely of Neophyte models, this model instead has a Transport Capacity of 10"
+    }
+  ],
+  "keywords": [
+    "Fly",
+    "Large",
+    "Scout",
+    "Transport",
+    "Vehicle"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Land Speeder Weapons": [
+      "Assault Cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Multimelta",
+      "Plasma Cannon"
+    ]
+  }
+}

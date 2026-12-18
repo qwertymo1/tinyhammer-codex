@@ -65,9 +65,14 @@ export function addUnit(army: Army, sheet: Datasheet): Army {
   return { ...army, units: [...army.units, newUnit(sheet)], updatedAt: Date.now() };
 }
 
+/**
+ * The unit's current datasheet, or its saved snapshot when the sheet was removed or no longer has one of
+ * the unit's model profiles (a data edit renamed it), so points, stats and wounds stay as built.
+ */
 export function resolveSheet(unit: ArmyUnit, codex: Codex): { sheet: Datasheet; missing: boolean } {
   const current = codex.units[unit.sheetId];
-  return current ? { sheet: current, missing: false } : { sheet: unit.sheetSnapshot, missing: true };
+  const fits = current && unit.groups.every((g) => current.models.some((m) => m.name === g.profile));
+  return fits ? { sheet: current, missing: false } : { sheet: unit.sheetSnapshot, missing: true };
 }
 
 /** Moves n models out of a group into a new group with the same loadout (to give them different gear). */

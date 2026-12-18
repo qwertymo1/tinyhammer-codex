@@ -10,7 +10,6 @@
   let code = $state('');
   let message = $state('');
   let error = $state('');
-  const storageError = $derived(armies.error ?? games.error);
 
   function say(ok: string) {
     message = ok;
@@ -61,8 +60,6 @@
 </script>
 
 <Header title="Settings" />
-
-{#if storageError}<p class="storage" role="alert">{storageError}</p>{/if}
 
 <div class="page">
   <section aria-labelledby="import-h">
@@ -117,14 +114,6 @@
 </div>
 
 <style>
-  .storage {
-    margin: var(--space-3) var(--space-4) 0;
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--crimson);
-    border-radius: var(--radius);
-    color: var(--crimson-text);
-    font-size: var(--text-sm);
-  }
   .page {
     display: grid;
     gap: var(--space-5);

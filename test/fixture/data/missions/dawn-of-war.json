@@ -1,0 +1,15 @@
+{
+  "id": "dawn-of-war",
+  "name": "Dawn of War",
+  "summary": "Complex Mission. Any point size. Standard 36\" x 36\" table. Relic in the centre, Critical Locations in the unoccupied corners (6\" from each edge), Strategic Points in the occupied corners (10\" from each edge). Mission Ruse: Battleline units score +1 VP for holding objectives. Critical Locations and the Relic are worth 0 VP on turn 1.",
+  "scoring": [
+    { "id": "relic", "label": "Relic held", "kind": "turnMinus1", "zeroOnTurn1": true },
+    { "id": "critical-location", "label": "Critical Location held", "kind": "dice", "dice": "1D6", "zeroOnTurn1": true },
+    { "id": "strategic-point", "label": "Strategic Point held", "kind": "fixed", "value": 1 },
+    { "id": "mission-ruse", "label": "Battleline holding (Ruse)", "kind": "fixed", "value": 1 },
+    { "id": "first-blood", "label": "First Blood", "kind": "dice", "dice": "1D3" },
+    { "id": "kill-point", "label": "Kill Point", "kind": "fixed", "value": 1 },
+    { "id": "designated-target", "label": "Designated Target (HQ/CMD)", "kind": "dice", "dice": "1D3", "endOfGame": true },
+    { "id": "tactical-restraint", "label": "Tactical Restraint (per unspent SP)", "kind": "fixed", "value": 1, "endOfGame": true }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "id": "astartes-apothecary",
+  "name": "Astartes Apothecary",
+  "role": "HQ",
+  "os": 0,
+  "models": [
+    {
+      "name": "Astartes Apothecary",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 2,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 36,
+      "base": "25mm"
+    },
+    {
+      "name": "Cataphractii Apothecary",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 1,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 6,
+      "w": 3,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 65,
+      "base": "30mm",
+      "variantOf": "Astartes Apothecary"
+    },
+    {
+      "name": "Indomitus Apothecary",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 5,
+      "w": 3,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 57,
+      "base": "30mm",
+      "variantOf": "Astartes Apothecary"
+    },
+    {
+      "name": "Tartaros Apothecary",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 2,
+      "s": 6,
+      "t": 5,
+      "w": 3,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 64,
+      "base": "30mm",
+      "variantOf": "Astartes Apothecary"
+    },
+    {
+      "name": "Medi-Thrall",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 6,
+      "cr": 6,
+      "sv": 6,
+      "a": 0,
+      "s": 3,
+      "t": 4,
+      "w": 1,
+      "ld": 1,
+      "cmd": 1,
+      "int": 1,
+      "pts": 10,
+      "base": "20mm",
+      "variantOf": "Astartes Apothecary"
+    }
+  ],
+  "composition": "1 Astartes Apothecary",
+  "equipment": {
+    "Astartes Apothecary": [
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      },
+      {
+        "name": "Narthecium Gauntlet",
+        "count": 1
+      }
+    ],
+    "Cataphractii Apothecary": [
+      {
+        "name": "Narthecium Gauntlet",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Indomitus Apothecary": [
+      {
+        "name": "Narthecium Gauntlet",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Tartaros Apothecary": [
+      {
+        "name": "Narthecium Gauntlet",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Medi-Thrall": [
+      {
+        "name": "Close Combat Weapon",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Apothecary, Indomitus Apothecary, Tartaros Apothecary",
+      "appliesTo": [
+        "Astartes Apothecary"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Apothecary Weapons list",
+      "appliesTo": [
+        "Astartes Apothecary"
+      ]
+    },
+    {
+      "text": "This model may choose to take a Jump Pack",
+      "appliesTo": [
+        "Astartes Apothecary"
+      ]
+    },
+    {
+      "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Weapons list",
+      "appliesTo": [
+        "Cataphractii Apothecary",
+        "Indomitus Apothecary",
+        "Tartaros Apothecary"
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "jump-pack",
+      "name": "Jump Pack",
+      "text": "This unit gains Jump Pack and improves it’s Adv by 4”",
+      "cost": 6,
+      "per": "unit",
+      "appliesTo": [
+        "Astartes Apothecary"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Astartes Apothecary"
+      ]
+    },
+    {
+      "name": "Narthecium",
+      "text": "During the Leader phase, this model may choose to activate this ability; the attached unit regains 1D3 previously lost wounds, which may return up to a single model lost as a casualty to the unit; this model may not make attacks in the following Shooting phase or Combat phase this turn; additionally, this unit has Feel No Pain 10+",
+      "appliesTo": [
+        "Astartes Apothecary"
+      ]
+    },
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Cataphractii Apothecary",
+        "Indomitus Apothecary",
+        "Tartaros Apothecary"
+      ]
+    },
+    {
+      "name": "Relentless",
+      "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1.",
+      "appliesTo": [
+        "Cataphractii Apothecary",
+        "Indomitus Apothecary",
+        "Tartaros Apothecary"
+      ]
+    },
+    {
+      "name": "Crux Terminatus",
+      "text": "Any failed Armor Save roll of 1 may be re-rolled",
+      "appliesTo": [
+        "Cataphractii Apothecary",
+        "Indomitus Apothecary",
+        "Tartaros Apothecary"
+      ]
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+      "appliesTo": [
+        "Cataphractii Apothecary",
+        "Indomitus Apothecary",
+        "Tartaros Apothecary"
+      ]
+    },
+    {
+      "name": "Narthecium",
+      "text": "During the Leader phase, this model may choose to activate this ability; the attached unit regains 1D3 previously lost wounds, which may return up to a single model lost as a casualty to the unit; this model may not make attacks in the following Shooting phase or Combat phase this turn; additionally, this unit has Feel No Pain 10+",
+      "appliesTo": [
+        "Cataphractii Apothecary",
+        "Indomitus Apothecary",
+        "Tartaros Apothecary"
+      ]
+    },
+    {
+      "name": "Medical Assistant",
+      "text": "This model must always be attatched to the Apothecary in this unit, and does not prevent the Apothecary from joining other units; this model may only be chosen to make saves against enemy attacks if the attack would target the Apothecary, in which case the attack must always be taken on this model; any time an Apothecary in this unit makes a roll for it's Narthecium ability, this model may choose to either improve the result of that roll by 1, or may add Advantage to that roll; if the unit includes 2 Medi-Thralls, then both effects are applied instead of any model choosing.",
+      "appliesTo": [
+        "Medi-Thrall"
+      ]
+    }
+  ],
+  "keywords": [
+    "Character",
+    "Infantry",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Apothecary Weapons": [
+      "Boltgun",
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
+      "Grav-pistol",
+      "Hand Flamer",
+      "Heavy Bolt Pistol",
+      "Inferno Pistol",
+      "Lightning Claw",
+      "Plasma Pistol",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Storm Bolter",
+      "Thunder Hammer",
+      "Volkite Serpenta"
+    ],
+    "Terminator Weapons": [
+      "Chainaxe",
+      "Chainfist",
+      "Chainmaul",
+      "Chainsword",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Thunder Hammer"
+    ]
+  }
+}

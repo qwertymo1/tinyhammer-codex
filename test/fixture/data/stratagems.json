@@ -1,0 +1,56 @@
+[
+  {
+    "id": "insane-bravery",
+    "name": "Insane Bravery",
+    "cost": 1,
+    "who": "Broken or Suppressed unit",
+    "when": "Its step of the Leader Phase",
+    "what": "Immediately regroups and does not act as Broken/Suppressed this turn. Does not remove remaining Suppression tokens; still tests in Resolution Phase as appropriate.",
+    "limit": "1 unit/turn"
+  },
+  {
+    "id": "raise-flag",
+    "name": "Raise Flag",
+    "cost": 2,
+    "who": "Unit within 1” of an Objective",
+    "when": "Its step of the Leader Phase",
+    "what": "Places a Flag token on the Objective if it remains within 1” until the end of the Resolution Phase.",
+    "limit": "1/unit/turn"
+  },
+  {
+    "id": "firefight",
+    "name": "Firefight",
+    "cost": 1,
+    "who": "Unit targeted by enemy Shooting",
+    "when": "Reaction (Shooting Phase)",
+    "what": "Immediately after the enemy Shooting action, ignores own Priority and makes a Shooting action wholly against that enemy unit. Cannot act again this Shooting Phase.",
+    "limit": "1/unit/turn"
+  },
+  {
+    "id": "overwatch",
+    "name": "Overwatch",
+    "cost": 2,
+    "who": "Unit declared target of a Charge",
+    "when": "Reaction (Charge Phase)",
+    "what": "Immediately makes a Shooting action against the charging unit at -1 to Hit and -1 to Wound.",
+    "limit": "1/unit/turn"
+  },
+  {
+    "id": "heroic-charge",
+    "name": "Heroic Charge",
+    "cost": 1,
+    "who": "Unit that failed Charge roll",
+    "when": "Reaction (Charge Phase)",
+    "what": "Re-rolls the Charge Distance roll.",
+    "limit": "1 unit/turn"
+  },
+  {
+    "id": "knifefight",
+    "name": "Knifefight",
+    "cost": 1,
+    "who": "Unit targeted by enemy Combat",
+    "when": "Reaction (Combat Phase)",
+    "what": "Immediately after the enemy Combat action, ignores own Priority and makes a Combat action wholly against that enemy unit. Cannot act again this Combat Phase.",
+    "limit": "1/unit/turn"
+  }
+]

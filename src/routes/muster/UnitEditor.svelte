@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { readNumber } from '../../lib/ui/format';
   import { STAT_KEYS, type Datasheet, type Role, type Stats } from '../../lib/data/types';
   import {
     addGroup,
@@ -63,7 +64,11 @@
   const LABEL: Record<keyof Stats, string> = {
     m: 'M', adv: 'Adv', sr: 'SR', cr: 'CR', sv: 'Sv', a: 'A', s: 'S', t: 'T', w: 'W', ld: 'Ld', cmd: 'Cmd', int: 'Int',
   };
-  const num = (e: Event) => Number((e.target as HTMLInputElement).value);
+  /** Applies a typed number to the custom sheet; empty or absurd input is ignored. */
+  function setNum(e: Event, apply: (s: Datasheet, v: number) => void) {
+    const v = readNumber((e.target as HTMLInputElement).value);
+    if (v !== null) patchSheet((s) => apply(s, v));
+  }
 </script>
 
 {#snippet actions()}
@@ -85,7 +90,7 @@
       {#if unit.pointsOverride !== null}<li class="gmline"><span>GM points override</span><span>{unit.pointsOverride}</span></li>{/if}
     </ul>
     {#if pts.unresolved.length}
-      <p class="note">No points cost in the rules for {pts.unresolved.join(', ')}; counted as 0. <Badge /></p>
+      <p class="note">No points cost found for {pts.unresolved.join(', ')} (missing from the rules, or renamed in the weapons list); counted as 0. <Badge /></p>
     {/if}
     {#if resolved?.missing}
       <p class="note"><Badge kind="warn" text="No longer in the codex" /> This unit uses the datasheet saved when it was added.</p>
@@ -113,13 +118,13 @@
           {/each}
         </div>
         <div class="grid3">
-          <label class="cell"><span>OS</span><input type="number" inputmode="numeric" value={sheet.os} onchange={(e) => patchSheet((s) => (s.os = num(e)))} /></label>
-          <label class="cell"><span>Pts / model</span><input type="number" inputmode="numeric" value={sheet.models[0].pts} onchange={(e) => patchSheet((s) => (s.models[0].pts = num(e)))} /></label>
-          <label class="cell"><span>Max models</span><input type="number" inputmode="numeric" value={sheet.models[0].max} onchange={(e) => patchSheet((s) => (s.models[0].max = Math.max(1, num(e))))} /></label>
+          <label class="cell"><span>OS</span><input type="number" inputmode="numeric" value={sheet.os} onchange={(e) => setNum(e, (s, v) => (s.os = v))} /></label>
+          <label class="cell"><span>Pts / model</span><input type="number" inputmode="numeric" value={sheet.models[0].pts} onchange={(e) => setNum(e, (s, v) => (s.models[0].pts = v))} /></label>
+          <label class="cell"><span>Max models</span><input type="number" inputmode="numeric" value={sheet.models[0].max} onchange={(e) => setNum(e, (s, v) => (s.models[0].max = Math.max(1, v)))} /></label>
         </div>
         <div class="stats">
           {#each STAT_KEYS as k (k)}
-            <label class="cell"><span>{LABEL[k]}</span><input type="number" inputmode="numeric" value={sheet.models[0][k]} onchange={(e) => patchSheet((s) => (s.models[0][k] = num(e)))} /></label>
+            <label class="cell"><span>{LABEL[k]}</span><input type="number" inputmode="numeric" value={sheet.models[0][k]} onchange={(e) => setNum(e, (s, v) => (s.models[0][k] = v))} /></label>
           {/each}
         </div>
       </div>

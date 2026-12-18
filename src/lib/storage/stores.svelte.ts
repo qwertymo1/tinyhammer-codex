@@ -1,17 +1,17 @@
 import type { Army } from '../domain/army';
 import type { GameState } from '../domain/battle';
 import { persisted } from './persist.svelte';
-import { parseArmies, parseGames } from './schemas';
+import { readArmies, readGames } from './schemas';
 
 export interface Settings {
   lastArmyId: string | null;
 }
 
-const parseSettings = (raw: unknown): Settings | null =>
-  raw && typeof raw === 'object' && 'lastArmyId' in raw ? (raw as Settings) : null;
+const parseSettings = (raw: unknown) =>
+  raw && typeof raw === 'object' && 'lastArmyId' in raw ? { value: raw as Settings } : null;
 
-export const armies = persisted<Army[]>('thc.armies', [], parseArmies);
-export const games = persisted<GameState[]>('thc.games', [], parseGames);
+export const armies = persisted<Army[]>('thc.armies', [], readArmies);
+export const games = persisted<GameState[]>('thc.games', [], readGames);
 export const settings = persisted<Settings>('thc.settings', { lastArmyId: null }, parseSettings);
 
 export function saveArmy(army: Army): void {

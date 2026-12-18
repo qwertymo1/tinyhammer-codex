@@ -1,5 +1,6 @@
 <script lang="ts">
   import { adjustSp, adjustWarp, advancePhase, battleOrder, type GameState } from '../../lib/domain/battle';
+  import { phaseById } from '../../lib/domain/phases';
   import { href } from '../../lib/router';
   import { deleteGame } from '../../lib/storage/stores.svelte';
   import Badge from '../../lib/ui/Badge.svelte';
@@ -21,13 +22,20 @@
   let confirmEnd = $state(false);
   let notes: string[] = $state([]);
 
-  const change = (g: GameState) => save(g);
+  /** The game as it was before the last Next phase, until anything else changes. */
+  let undo: GameState | null = $state(null);
+
+  const change = (g: GameState) => {
+    undo = null;
+    save(g);
+  };
 
   function next() {
     if (!game) return;
     const r = advancePhase(game, codex);
+    undo = game;
     save(r.game);
-    notes = r.notes;
+    notes = r.notes.length ? r.notes : [`${phaseById(r.game.phase).name} Phase.`];
     window.scrollTo({ top: 0 });
   }
 </script>
@@ -46,7 +54,20 @@
   {#if notes.length}
     <div class="notes" role="status" aria-live="polite" data-testid="phase-notes">
       <div>{#each notes as n, i (i)}<p>{n}</p>{/each}</div>
-      <button type="button" class="btn btn-quiet" aria-label="Dismiss" onclick={() => (notes = [])}><Icon name="close" size={20} /></button>
+      <div class="note-actions">
+        {#if undo}
+          <button
+            type="button"
+            class="btn btn-quiet"
+            onclick={() => {
+              if (undo) save(undo);
+              undo = null;
+              notes = [];
+            }}>Undo</button
+          >
+        {/if}
+        <button type="button" class="btn btn-quiet" aria-label="Dismiss" onclick={() => ((notes = []), (undo = null))}><Icon name="close" size={20} /></button>
+      </div>
     </div>
   {/if}
 
@@ -151,8 +172,12 @@
     font-weight: 700;
     line-height: 1.5;
   }
-  .notes > div {
+  .notes > div:first-child {
     padding-top: var(--space-2);
+  }
+  .note-actions {
+    display: flex;
+    flex: none;
   }
   .confirm {
     margin-bottom: var(--space-4);

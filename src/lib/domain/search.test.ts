@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { buildIndex, search } from './search';
 
-const index = buildIndex(buildCodex(readDataDir()));
+const index = buildIndex(buildCodex(readDataDir(FIXTURE_ROOT)));
 
 describe('codex search', () => {
   it('finds the wound chart rule first', () => {

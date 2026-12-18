@@ -1,0 +1,318 @@
+{
+  "id": "astartes-chaplain",
+  "name": "Astartes Chaplain",
+  "role": "HQ",
+  "os": 1,
+  "models": [
+    {
+      "name": "Astartes Chaplain",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 3,
+      "s": 5,
+      "t": 4,
+      "w": 3,
+      "ld": 8,
+      "cmd": 7,
+      "int": 7,
+      "pts": 42,
+      "base": "25mm"
+    },
+    {
+      "name": "Cataphractii Chaplain",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 1,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 6,
+      "w": 4,
+      "ld": 8,
+      "cmd": 7,
+      "int": 7,
+      "pts": 70,
+      "base": "30mm",
+      "variantOf": "Astartes Chaplain"
+    },
+    {
+      "name": "Indomitus Chaplain",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 5,
+      "w": 4,
+      "ld": 8,
+      "cmd": 7,
+      "int": 7,
+      "pts": 63,
+      "base": "30mm",
+      "variantOf": "Astartes Chaplain"
+    },
+    {
+      "name": "Tartaros Chaplain",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 5,
+      "w": 4,
+      "ld": 8,
+      "cmd": 7,
+      "int": 7,
+      "pts": 70,
+      "base": "30mm",
+      "variantOf": "Astartes Chaplain"
+    }
+  ],
+  "composition": "1 Astartes Chaplain",
+  "equipment": {
+    "Astartes Chaplain": [
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Crozius Arcanum",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ],
+    "Cataphractii Chaplain": [
+      {
+        "name": "Crozius Arcanum",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Indomitus Chaplain": [
+      {
+        "name": "Crozius Arcanum",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Tartaros Chaplain": [
+      {
+        "name": "Crozius Arcanum",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Chaplain, Indomitus Chaplain, Tartaros Chaplain",
+      "appliesTo": [
+        "Astartes Chaplain"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Chaplain Weapons list",
+      "appliesTo": [
+        "Astartes Chaplain"
+      ]
+    },
+    {
+      "text": "This model may choose to take a Jump Pack",
+      "appliesTo": [
+        "Astartes Chaplain"
+      ]
+    },
+    {
+      "text": "This model may take up to 1 option from the Special Issue Equipment list",
+      "appliesTo": [
+        "Astartes Chaplain"
+      ]
+    },
+    {
+      "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Weapons list",
+      "appliesTo": [
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    },
+    {
+      "text": "This model may take up to 1 option from the Special Issue Equipment list",
+      "appliesTo": [
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "jump-pack",
+      "name": "Jump Pack",
+      "text": "This unit gains Jump Pack and improves it’s Adv by 4”",
+      "cost": 8,
+      "per": "unit",
+      "appliesTo": [
+        "Astartes Chaplain"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Astartes Chaplain",
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    },
+    {
+      "name": "Rosarius",
+      "text": "All enemy attacks against this model reduce their Strength by 1",
+      "appliesTo": [
+        "Astartes Chaplain",
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    },
+    {
+      "name": "War Prayers",
+      "text": "In the Leader phase, this model may choose to chant a new War Prayer; roll 1D6, and on a 3+, replace this model's Litany of Faith with 1 different War Prayer for the remainder of this turn; at the beginning of the next turn, this model reverts back to having Litany of Faith",
+      "appliesTo": [
+        "Astartes Chaplain",
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    },
+    {
+      "name": "Relentless",
+      "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1.",
+      "appliesTo": [
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    },
+    {
+      "name": "Crux Terminatus",
+      "text": "Any failed Armor Save roll of 1 may be re-rolled",
+      "appliesTo": [
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+      "appliesTo": [
+        "Cataphractii Chaplain",
+        "Indomitus Chaplain",
+        "Tartaros Chaplain"
+      ]
+    },
+    {
+      "name": "Litany of Hate",
+      "text": "This model and it's attatched unit may re-roll any failed Hit result or Wound result of 1-3 for all melee attacks, and the unit gains Swift"
+    },
+    {
+      "name": "Litany of Faith",
+      "text": "This model and it's attatched unit have Feel No Pain 8+"
+    },
+    {
+      "name": "Litany of Fire",
+      "text": "This model and it's attatched unit may re-roll any failed Hit result or Wound result of 1-3 for all ranged attacks"
+    },
+    {
+      "name": "Litany of Resolution",
+      "text": "All friendly units within 4” of this model remove all Broken and Rattled tokens on them; additionally, this model and it's attatched unit are Fearless for the remainder of this turn"
+    }
+  ],
+  "keywords": [
+    "Character",
+    "Infantry",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Chaplain Weapons": [
+      "Boltgun",
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
+      "Grav-pistol",
+      "Hand Flamer",
+      "Heavy Bolt Pistol",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Thunder Hammer",
+      "Volkite Serpenta"
+    ],
+    "Terminator Weapons": [
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
+      "Grav-pistol",
+      "Hand Flamer",
+      "Heavy Bolt Pistol",
+      "Inferno Pistol",
+      "Lightning Claw",
+      "Plasma Pistol",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Storm Bolter",
+      "Thunder Hammer",
+      "Volkite Serpenta"
+    ],
+    "War Prayers": [
+      "Litany of Hate",
+      "Litany of Fire",
+      "Litany of Resolution"
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "tactical-astartes",
+  "name": "Tactical Astartes",
+  "role": "BTL",
+  "os": 5,
+  "models": [
+    {
+      "name": "Tactical Astartes",
+      "min": 4,
+      "max": 9,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 1,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 18,
+      "base": "25mm"
+    },
+    {
+      "name": "Sergeant",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 3,
+      "a": 2,
+      "s": 5,
+      "t": 4,
+      "w": 2,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 20,
+      "base": "25mm"
+    }
+  ],
+  "composition": "4 Tactical Astartes; 1 Sergeant",
+  "equipment": {
+    "Tactical Astartes": [
+      {
+        "name": "Boltgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ],
+    "Sergeant": [
+      {
+        "name": "Boltgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "Any model in the unit may exchange their 1 Boltgun with 1 of the following: 1 Chainaxe; 1 Chainmaul; 1 Chainsword"
+    },
+    {
+      "text": "Any model in the unit may exchange their 1 Boltgun and 1 Bolt Pistol with: 1 Volkite Charger and 1 Volkite Serpenta"
+    },
+    {
+      "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades"
+    },
+    {
+      "text": "For every 5 models in the unit, up to 2 Tactical Astartes may be upgraded in any combination to one of the following:"
+    },
+    {
+      "text": "This model exchanges it's 1 Boltgun with 1 option from the Heavy Weapons list"
+    },
+    {
+      "text": "This model exchanges it's 1 Boltgun with 1 option from the Special Weapons list"
+    },
+    {
+      "text": "This model exchanges it's 1 Boltgun and 1 Bolt Pistol with 1 option from the Melee Weapons list"
+    },
+    {
+      "text": "If this unit does not take any Heavy Weapons, then every model in the unit may choose to take: 1 Siege Shield"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may choose to exchange their 1 Bolt Pistol or 1 Volkite Serpenta with 1 option from the Sergeant Pistols list"
+    },
+    {
+      "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "siege-shield",
+      "name": "Siege Shield",
+      "text": "This model reduces it's Adv by 1, and may re-roll it's Armor Save",
+      "cost": 5,
+      "per": "model"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Combat Squad",
+      "text": "Before deployment, this unit may choose to split into 2 separate squads; select up to half of the models in this unit to be deployed as it’s own unique squad"
+    },
+    {
+      "name": "Servo-Skull",
+      "text": "(Single Use) After this unit ends their movement within 1” of an objective, the Sergeant may choose to drop their Servo-skull; this objective now counts as having a single OS 1 model overtop of the objective, until any enemy unit ends their movement within 1” of the objective which destroys the token; you may choose to denote an objective that has had this ability used on it by placing a Servo-skull token next to it"
+    }
+  ],
+  "keywords": [
+    "Infantry",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Heavy Weapons": [
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Missile Launcher",
+      "Multi-Melta",
+      "Plasma Cannon",
+      "Volkite Caliver"
+    ],
+    "Special Weapons": [
+      "Disintegrator",
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Storm Bolter",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ],
+    "Melee Weapons": [
+      "Elmininator Warhammer",
+      "Eviscerator Chainsword",
+      "Executioner Chainaxe"
+    ],
+    "Sergeant Weapons": [
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
+      "Lightning Claw",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Storm Bolter",
+      "Thunder Hammer"
+    ],
+    "Sergeants Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ]
+  },
+  "dedicatedTransports": [
+    "drop-pod",
+    "razorback-apc",
+    "rhino-apc"
+  ]
+}

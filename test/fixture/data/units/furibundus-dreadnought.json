@@ -1,0 +1,69 @@
+{
+  "id": "furibundus-dreadnought",
+  "name": "Furibundus Dreadnought",
+  "role": "SPC",
+  "os": 1,
+  "models": [
+    {
+      "name": "Furibundus Dreadnought",
+      "min": 1,
+      "max": 4,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 0,
+      "s": 7,
+      "t": 7,
+      "w": 4,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 64,
+      "base": "35mm"
+    }
+  ],
+  "composition": "1 Furibundus Dreadnought",
+  "equipment": {
+    "Furibundus Dreadnought": [
+      {
+        "name": "Combi-Bolter",
+        "count": 1
+      },
+      {
+        "name": "Dreadnought Power Fist",
+        "count": 1
+      },
+      {
+        "name": "Heavy Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 3 additional Furibundus Dreadnoughts"
+    },
+    {
+      "text": "Any model may exchange their 1 Heavy Bolter for one of the following: 1 Assault Cannon; 1 Dreadnought Power Fist and 1 Combi-Bolter; 1 Lascannon; 1 Missile Launcher"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    }
+  ],
+  "keywords": [
+    "Large",
+    "Vehicle",
+    "Walker"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {}
+}

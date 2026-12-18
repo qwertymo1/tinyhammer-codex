@@ -78,6 +78,27 @@ export const GameSchema = z.object({
   units: z.record(z.string(), UnitStateSchema),
 });
 
+/** Keeps every item that passes the schema; the rest are returned as rejected, with a note for the user. */
+function readList<T>(schema: z.ZodType, noun: [string, string]) {
+  return (raw: unknown): { value: T[]; rejected: unknown[]; note?: string } | null => {
+    if (!Array.isArray(raw)) return null;
+    const value: T[] = [];
+    const rejected: unknown[] = [];
+    for (const item of raw) {
+      const r = schema.safeParse(item);
+      if (r.success) value.push(r.data as T);
+      else rejected.push(item);
+    }
+    const n = rejected.length;
+    return n
+      ? { value, rejected, note: `${n} saved ${n === 1 ? noun[0] : noun[1]} could not be read and ${n === 1 ? 'was' : 'were'} set aside.` }
+      : { value, rejected };
+  };
+}
+
+export const readArmies = readList<Army>(ArmySchema, ['army', 'armies']);
+export const readGames = readList<GameState>(GameSchema, ['game', 'games']);
+
 export const parseArmies = (raw: unknown): Army[] | null => {
   const r = z.array(ArmySchema).safeParse(raw);
   return r.success ? (r.data as Army[]) : null;

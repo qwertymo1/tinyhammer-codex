@@ -1,0 +1,155 @@
+{
+  "id": "contemptor-dreadnought",
+  "name": "Contemptor Dreadnought",
+  "role": "ADV",
+  "os": 3,
+  "models": [
+    {
+      "name": "Contemptor Dreadnought",
+      "min": 1,
+      "max": 2,
+      "m": 5,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 1,
+      "s": 9,
+      "t": 9,
+      "w": 7,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 135,
+      "base": "50mm"
+    },
+    {
+      "name": "Venerable Dreadnought",
+      "min": 0,
+      "max": 1,
+      "m": 5,
+      "adv": 2,
+      "sr": 4,
+      "cr": 3,
+      "sv": 2,
+      "a": 2,
+      "s": 9,
+      "t": 9,
+      "w": 7,
+      "ld": 7,
+      "cmd": 7,
+      "int": 7,
+      "pts": 160,
+      "base": "50mm",
+      "variantOf": "Contemptor Dreadnought"
+    }
+  ],
+  "composition": "1 Contemptor Dreadnought",
+  "equipment": {
+    "Contemptor Dreadnought": [
+      {
+        "name": "Armored Mass",
+        "count": 1
+      },
+      {
+        "name": "Dreadnought Power Fist",
+        "count": 2
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 2
+      }
+    ],
+    "Venerable Dreadnought": [
+      {
+        "name": "Armored Mass",
+        "count": 1
+      },
+      {
+        "name": "Dreadnought Power Fist",
+        "count": 2
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 2
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 1 additional Contemptor Dreadnought"
+    },
+    {
+      "text": "If this unit contains only 1 Contemptor Dreadnought, it may be upgraded to: 1 Venerable Dreadnought"
+    },
+    {
+      "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Contemptor Weapons list"
+    },
+    {
+      "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger"
+    },
+    {
+      "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+      "costNote": "10/ea"
+    },
+    {
+      "text": "A Venerable Dreadnought may choose to take: 1 Standard of the Ancients",
+      "costNote": "30"
+    },
+    {
+      "text": "Any model may choose to take: 1 Targeter",
+      "costNote": "20/ea"
+    },
+    {
+      "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Atomantic Shielding",
+      "text": "Reduce the AP of any enemy shooting attacks that target this model by 1"
+    },
+    {
+      "name": "Siege Dreadnought",
+      "text": "If a model is equipped with 2 Dreadnought Power Fists, those attacks become Twin-Linked"
+    },
+    {
+      "name": "Standard of the Ancients",
+      "text": "Any friendly unit within 1” of this model, including itself, may roll 1 additional die and discard the lowest for their Priority"
+    },
+    {
+      "name": "Targeter",
+      "text": "In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2"
+    }
+  ],
+  "keywords": [
+    "Large",
+    "Vehicle",
+    "Walker"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Dreadnought Weapons": [
+      "Conversion Beamer",
+      "Dreadnought Multimelta",
+      "Dreadnought Plasma Cannon",
+      "Flamestorm Cannon",
+      "Grav-cannon w/ Grav-Amp",
+      "Kheres Assault Cannon",
+      "Snub-Nose Battle Cannon",
+      "Twin-Linked Autocannon",
+      "Twin-Linked Heavy Bolter",
+      "Twin-Linked Lascannon",
+      "Twin-Linked Missile Launcher",
+      "Twin-Linked Volkite Culverin"
+    ]
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "id": "astartes-warsmith",
+  "name": "Astartes Warsmith",
+  "role": "HQ",
+  "os": 3,
+  "models": [
+    {
+      "name": "Astartes Warsmith",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 3,
+      "sv": 3,
+      "a": 3,
+      "s": 5,
+      "t": 4,
+      "w": 4,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 65,
+      "base": "25mm"
+    },
+    {
+      "name": "Cataphractii Warsmith",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 1,
+      "sr": 4,
+      "cr": 3,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 6,
+      "w": 5,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 100,
+      "base": "30mm",
+      "variantOf": "Astartes Warsmith"
+    },
+    {
+      "name": "Indomitus Warsmith",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 2,
+      "sr": 4,
+      "cr": 3,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 5,
+      "w": 5,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 90,
+      "base": "30mm",
+      "variantOf": "Astartes Warsmith"
+    },
+    {
+      "name": "Tartaros Warsmith",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 3,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 5,
+      "w": 5,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 100,
+      "base": "30mm",
+      "variantOf": "Astartes Warsmith"
+    },
+    {
+      "name": "Servitor",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 6,
+      "cr": 6,
+      "sv": 6,
+      "a": 0,
+      "s": 3,
+      "t": 4,
+      "w": 1,
+      "ld": 1,
+      "cmd": 1,
+      "int": 1,
+      "pts": 6,
+      "base": "20mm",
+      "variantOf": "Astartes Warsmith"
+    },
+    {
+      "name": "Tarantula Sentry Turrets",
+      "min": 0,
+      "max": 1,
+      "m": 0,
+      "adv": 0,
+      "sr": 5,
+      "cr": 6,
+      "sv": 4,
+      "a": 0,
+      "s": 4,
+      "t": 6,
+      "w": 2,
+      "ld": 4,
+      "cmd": 4,
+      "int": 4,
+      "pts": 20,
+      "base": "30mm",
+      "variantOf": "Astartes Warsmith"
+    }
+  ],
+  "composition": "1 Astartes Warsmith",
+  "equipment": {
+    "Astartes Warsmith": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Cataphractii Warsmith": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Indomitus Warsmith": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Tartaros Warsmith": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Servitor": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ],
+    "Tarantula Sentry Turrets": [
+      {
+        "name": "Twin-Linked Heavy Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Warsmith, Indomitus Warsmith, Tartaros Warsmith",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    },
+    {
+      "text": "This unit may include up to 5 additional Servitors",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    },
+    {
+      "text": "This unit may include up to 3 Tarantula Sentry Turrets",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    },
+    {
+      "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    },
+    {
+      "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    },
+    {
+      "text": "The Astartes Warsmith may exchange it’s 1 Bolt Pistol with 1 option from the Warsmith Pistols list",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    },
+    {
+      "text": "The Astartes Warsmith may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ],
+      "costNote": "2"
+    },
+    {
+      "text": "This model may take up to 2 options from the Special Issue Equipment list",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    },
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Warsmith, Indomitus Warsmith, Tartaros Warsmith",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "text": "This unit may include up to 5 additional Servitors",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "text": "This unit may include up to 3 Tarantula Sentry Turrets",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "text": "The Astartes Warsmith may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ],
+      "costNote": "5"
+    },
+    {
+      "text": "This model may take up to 2 options from the Special Issue Equipment list",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "artificer-armor",
+      "name": "Artificer Armor",
+      "text": "The Astartes Warsmith may upgrade to Artificer Armor and improve it’s ASv to 2+",
+      "cost": 18,
+      "per": "model",
+      "appliesTo": [
+        "Astartes Warsmith"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Astartes Warsmith",
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Blessed Repairs",
+      "text": "In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+      "appliesTo": [
+        "Astartes Warsmith",
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Bolster Defenses",
+      "text": "While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+      "appliesTo": [
+        "Astartes Warsmith",
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Repair Canticles",
+      "text": "During the Resolution phase, any friendly Vehicle within 4” of this model rolls 1D10 and on a 2+, that model regains 1 previously lost Wound",
+      "appliesTo": [
+        "Astartes Warsmith",
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "name": "Relentless",
+      "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1.",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "name": "Blessed Repairs",
+      "text": "In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "name": "Bolster Defenses",
+      "text": "While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "name": "Crux Terminatus",
+      "text": "Any failed Armor Save roll of 1 may be re-rolled",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "name": "Repair Canticles",
+      "text": "During the Resolution phase, any friendly Vehicle within 4” of this model rolls 1D10 and on a 2+, that model regains 1 previously lost Wound",
+      "appliesTo": [
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith"
+      ]
+    },
+    {
+      "name": "Insignificant",
+      "text": "These models do not count as casualties for the purposes of generating Rattled tokens",
+      "appliesTo": [
+        "Servitor"
+      ]
+    },
+    {
+      "name": "Mindlock",
+      "text": "All Servitors taken with this unit are deployed as their own seperate unit; if there is not a Warsmith attached to this unit, then this unit may not activate during a turn and have OS 0; these models may only have a Warsmith attach to them",
+      "appliesTo": [
+        "Servitor"
+      ]
+    },
+    {
+      "name": "Slaved Targeters",
+      "text": "This model may only fire at the Primary target of the Warsmith",
+      "appliesTo": [
+        "Servitor"
+      ]
+    },
+    {
+      "name": "Drop Deployment",
+      "text": "All Tarantula Sentry Turrets taken with this unit are deployed as their own separate unit and start the game in reserves; during any Reinforment Phase after Game Turn 1, they automatically arrive via Deep Strike within 6” of any friendly Techmarine on the board; if there is no friendly Techmarine on the board, then they instead arrive within 6” of the player’s Deployment Zone",
+      "appliesTo": [
+        "Astartes Warsmith",
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Programmed",
+      "text": "This unit automatically removes all Rattled and Suppressed tokens accumulated during a turn and never tests for these conditions; this unit has OS 0 and it cannot be improved by any means; no model may ever attach to this unit; this unit is Immobile",
+      "appliesTo": [
+        "Astartes Warsmith",
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    },
+    {
+      "name": "Suppressing Fire",
+      "text": "The primary target of this unit’s Shooting action generates 1D3 Suppression tokens",
+      "appliesTo": [
+        "Astartes Warsmith",
+        "Cataphractii Warsmith",
+        "Indomitus Warsmith",
+        "Tartaros Warsmith",
+        "Servitor",
+        "Tarantula Sentry Turrets"
+      ]
+    }
+  ],
+  "keywords": [
+    "Independent Character",
+    "Infantry",
+    "Small",
+    "Vehicle"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Heavy Weapons": [
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Missile Launcher",
+      "Multi-Melta",
+      "Plasma Cannon",
+      "Volkite Caliver"
+    ]
+  },
+  "limit": 1
+}

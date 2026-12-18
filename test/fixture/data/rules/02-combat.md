@@ -1,0 +1,23 @@
+# Combat Resolution & Wound Chart
+
+## Obscuring
+
+A shot is obscured when a direct line between bases passes over another enemy unit (friendly units never obscure). Note: Game Turn.odt also mentions -1 to Hit per obscuring instance; Obscuring.odt specifies the size-based thresholds below:
+
+**Small Target:** At least 50% obscured by another Small unit = -1 to Hit; by Large/Extra Large = -2 to Hit.
+
+**Large Target:** At least 50% obscured by another Large or Extra Large unit = -1 to Hit.
+
+**Extra Large Target:** Obscured by another Extra Large unit = -1 to Hit.
+
+## Broken & Suppression
+
+**Broken (Rattled Tokens):** Gain 1 Rattled token when: a casualty model is removed; >50% of the unit is removed as casualties; a friendly unit within 3” is completely destroyed; or the unit began the turn Broken. After any enemy attack generating a token, take a Ld test (Rattled test) for at least half of accumulated tokens (rounded up) up to all of them (natural 1 always succeeds, natural 10 always fails). Each failure adds 1 Broken marker (-1 to SR, CR, and OS each). When Broken markers equal Ld, the unit is Shattered (can only Regroup; suffers 1 additional Broken marker’s penalties for the rest of the game). A Broken unit may Regroup in its Priority Phase (no voluntary activations until Resolution Phase, then removes all Broken tokens).
+
+**Suppression (Suppression Tokens):** When hit by a weapon/ability with Suppression, gain tokens equal to its Suppression value (default 1). After the attack, take a Cmd test for each accumulated token (natural 1 succeeds, natural 10 fails). Each failure adds 1 Suppressed marker (-1 to M, SR, and CR each). Automatically remove 1 Suppressed marker in the Resolution Phase (or all if the unit successfully Regrouped this turn).
+
+## Wound Chart (Strength vs. Toughness 1–20)
+
+Cross-reference attacking Strength (rows) against target Toughness (columns) to find the target number needed on 1D10 to wound. Every result past a 2 continues to be a 2.
+
+Use **Wound Chart** in the Codex to look up any Strength against any Toughness.

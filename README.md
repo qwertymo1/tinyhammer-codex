@@ -54,6 +54,10 @@ again.
 | Weapon profiles and costs (`aliases` = other spellings used on sheets) | `data/weapons.json` |
 | Questions for the GM | `data/questions.md` |
 
+Renaming a weapon: keep the old name in its `aliases` list, so armies already saved on phones
+still find it and keep their points. Renaming or removing a unit (or one of its model types) is
+safe: saved armies keep the version they were built with and show "No longer in the codex".
+
 Rule pages are Markdown: `# ` is the chapter title and each `## ` heading becomes its own
 searchable section.
 

@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { addUnit, newArmy } from '../domain/army';
-import { persisted, STORAGE_ERROR } from './persist.svelte';
+import { persisted, safeStorage, STORAGE_ERROR } from './persist.svelte';
 import { exportArmy, importArmy } from './share';
-import { parseArmies } from './schemas';
+import { parseArmies, readArmies, readGames } from './schemas';
 
-const codex = buildCodex(readDataDir());
+const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 
 class MemoryStorage {
   data = new Map<string, string>();
@@ -21,7 +22,7 @@ class MemoryStorage {
   }
 }
 
-const isNumber = (raw: unknown) => (typeof raw === 'number' ? raw : null);
+const isNumber = (raw: unknown) => (typeof raw === 'number' ? { value: raw } : null);
 
 describe('share codes', () => {
   const army = (() => {
@@ -102,6 +103,52 @@ describe('persisted', () => {
     s.setItem('k', '"not a number"');
     const p = persisted('k', 0, isNumber, s);
     expect(p.value).toBe(0);
-    expect(s.getItem('k.corrupt')).toBe('"not a number"');
+    expect(JSON.parse(s.getItem('k.corrupt')!).map((e: { item: unknown }) => e.item)).toEqual(['not a number']);
+    expect(p.notice).toBe('Saved data could not be read and was set aside.');
+  });
+
+  it('adds to the set-aside data instead of overwriting it', () => {
+    const s = new MemoryStorage();
+    s.setItem('k', '"first"');
+    persisted('k', 0, isNumber, s);
+    s.setItem('k', '"second"');
+    persisted('k', 0, isNumber, s);
+    expect(JSON.parse(s.getItem('k.corrupt')!).map((e: { item: unknown }) => e.item)).toEqual(['first', 'second']);
+  });
+
+  it('keeps the readable armies when one saved army cannot be read', () => {
+    const s = new MemoryStorage();
+    const good = addUnit(newArmy('Good'), codex.units['tactical-astartes']);
+    s.setItem('thc.armies', JSON.stringify([good, { schema: 2, name: 'From the future' }]));
+    const p = persisted('thc.armies', [], readArmies, s);
+    expect(p.value.map((a) => a.name)).toEqual(['Good']);
+    expect(p.notice).toBe('1 saved army could not be read and was set aside.');
+    expect(JSON.parse(s.getItem('thc.armies.corrupt')!)[0].item.name).toBe('From the future');
+  });
+
+  it('keeps the readable games when one saved game cannot be read', () => {
+    expect(readGames([{ phase: 'nonsense' }])).toEqual({
+      value: [],
+      rejected: [{ phase: 'nonsense' }],
+      note: '1 saved game could not be read and was set aside.',
+    });
+    expect(readGames('not a list')).toBeNull();
+  });
+
+  it('treats a browser that blocks storage like missing storage', () => {
+    const desc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() {
+        throw new Error('SecurityError');
+      },
+    });
+    try {
+      expect(safeStorage()).toBeUndefined();
+      expect(persisted('k', 1, isNumber).error).toBe(STORAGE_ERROR);
+    } finally {
+      if (desc) Object.defineProperty(globalThis, 'localStorage', desc);
+      else delete (globalThis as { localStorage?: unknown }).localStorage;
+    }
   });
 });

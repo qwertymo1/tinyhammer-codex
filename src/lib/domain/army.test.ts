@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import {
+  resolveSheet,
+  newUnit,
   addGroup,
   addItem,
   addUnit,
@@ -22,7 +25,7 @@ import {
 } from './army';
 import { unitPoints, weaponCost } from './points';
 
-const codex = buildCodex(readDataDir());
+const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const unitOf = (sheetId: string): ArmyUnit => addUnit(newArmy('T'), codex.units[sheetId]).units[0];
 
 describe('model groups', () => {
@@ -129,5 +132,21 @@ describe('army edits', () => {
     expect(copy.name).toBe('Ultras (copy)');
     expect(copy.units[0].uid).not.toBe(army.units[0].uid);
     expect(copy.units[1].dedicatedTo).toBe(copy.units[0].uid);
+  });
+});
+
+describe('resolveSheet after a data edit renames a profile', () => {
+  it('falls back to the saved snapshot so points and wounds stay right, and flags the unit', () => {
+    const unit = newUnit(codex.units['tactical-astartes']);
+    const before = unitPoints(unit, codex).total;
+    const edited = structuredClone(codex);
+    const sheet = edited.units['tactical-astartes'];
+    sheet.models[0].name = 'Battle Brother';
+    sheet.equipment['Battle Brother'] = sheet.equipment[unit.groups[0].profile];
+    delete sheet.equipment[unit.groups[0].profile];
+    const r = resolveSheet(unit, edited);
+    expect(r.missing).toBe(true);
+    expect(r.sheet.models.map((m) => m.name)).toContain(unit.groups[0].profile);
+    expect(unitPoints(unit, edited).total).toBe(before);
   });
 });

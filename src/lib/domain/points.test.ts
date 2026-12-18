@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { addUnit, changeProfile, newArmy, resolveSheet, splitGroup, swapItem, type ArmyUnit } from './army';
 import { armyPoints, unitPoints, weaponCost } from './points';
 
-const codex = buildCodex(readDataDir());
+const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const unitOf = (sheetId: string): ArmyUnit => {
   const army = addUnit(newArmy('Test'), codex.units[sheetId]);
   return army.units[0];

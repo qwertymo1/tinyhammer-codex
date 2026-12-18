@@ -7,6 +7,11 @@
   import Muster from './routes/muster/Muster.svelte';
   import Battle from './routes/battle/Battle.svelte';
   import Settings from './routes/settings/Settings.svelte';
+  import { armies, games, settings } from './lib/storage/stores.svelte';
+
+  const storageError = $derived(armies.error ?? games.error ?? settings.error);
+  const notices = $derived([armies.notice, games.notice].filter(Boolean));
+  let dismissed = $state(false);
 
   let route: Route = $state(parseRoute(location.hash));
 
@@ -21,6 +26,13 @@
 </script>
 
 <div class="shell">
+  {#if storageError}<p class="banner" role="alert">{storageError}</p>{/if}
+  {#if notices.length && !dismissed}
+    <p class="banner" role="alert">
+      {notices.join(' ')} A copy is kept on this phone; ask for help if it was important.
+      <button type="button" class="btn btn-quiet" onclick={() => (dismissed = true)}>OK</button>
+    </p>
+  {/if}
   {#key route.tab}
     <main>
       {#if route.tab === 'codex'}
@@ -41,6 +53,20 @@
   .shell {
     min-height: 100dvh;
     padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-5));
+  }
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--crimson);
+    background: var(--iron-2);
+    color: var(--crimson-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
   }
   main {
     max-width: 40rem;

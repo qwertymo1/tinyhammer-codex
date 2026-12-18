@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { addUnit, newArmy } from '../domain/army';
 import { newGame } from '../domain/battle';
 import { makeBackup, mergeBackup, readBackup } from './backup';
 
-const codex = buildCodex(readDataDir());
+const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const army = addUnit(newArmy('Ultras'), codex.units['tactical-astartes']);
 const game = newGame(army, codex, null);
 

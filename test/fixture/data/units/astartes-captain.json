@@ -1,0 +1,509 @@
+{
+  "id": "astartes-captain",
+  "name": "Astartes Captain",
+  "role": "HQ",
+  "os": 4,
+  "models": [
+    {
+      "name": "Astartes Captain",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 3,
+      "cr": 3,
+      "sv": 3,
+      "a": 3,
+      "s": 5,
+      "t": 4,
+      "w": 4,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 60,
+      "base": "25mm"
+    },
+    {
+      "name": "Cataphractii Captain",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 1,
+      "sr": 3,
+      "cr": 3,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 6,
+      "w": 5,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 95,
+      "base": "30mm",
+      "variantOf": "Astartes Captain"
+    },
+    {
+      "name": "Indomitus Captain",
+      "min": 0,
+      "max": 1,
+      "m": 3,
+      "adv": 2,
+      "sr": 3,
+      "cr": 3,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 5,
+      "w": 5,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 85,
+      "base": "30mm",
+      "variantOf": "Astartes Captain"
+    },
+    {
+      "name": "Tartaros Captain",
+      "min": 0,
+      "max": 1,
+      "m": 4,
+      "adv": 2,
+      "sr": 3,
+      "cr": 3,
+      "sv": 2,
+      "a": 3,
+      "s": 6,
+      "t": 5,
+      "w": 5,
+      "ld": 8,
+      "cmd": 8,
+      "int": 8,
+      "pts": 95,
+      "base": "30mm",
+      "variantOf": "Astartes Captain"
+    }
+  ],
+  "composition": "1 Astartes Captain",
+  "equipment": {
+    "Astartes Captain": [
+      {
+        "name": "Boltgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Chainsword",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      },
+      {
+        "name": "Frag Grenades",
+        "count": 1
+      },
+      {
+        "name": "Krak Grenades",
+        "count": 1
+      }
+    ],
+    "Cataphractii Captain": [
+      {
+        "name": "Power Fist",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Indomitus Captain": [
+      {
+        "name": "Power Fist",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ],
+    "Tartaros Captain": [
+      {
+        "name": "Power Fist",
+        "count": 1
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This model may be upgraded to 1 of the following: Cataphractii Captain, Indomitus Captain, Tartaros Captain",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Captain Weapons list",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Captain Weapons list",
+      "appliesTo": [
+        "Astartes Captain"
+      ],
+      "costNote": "x2"
+    },
+    {
+      "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Captain Pistols list",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may take up to 2 options from the Special Issue Equipment list",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ],
+      "costNote": "x2"
+    },
+    {
+      "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ],
+      "costNote": "x2"
+    },
+    {
+      "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ],
+      "costNote": "1"
+    },
+    {
+      "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ],
+      "costNote": "5"
+    },
+    {
+      "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "text": "This model may take up to 2 options from the Special Issue Equipment list",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "artificer-armor",
+      "name": "Artificer Armor",
+      "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+      "cost": 18,
+      "per": "model",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "id": "jump-pack",
+      "name": "Jump Pack",
+      "text": "This unit gains Jump Pack and improves it’s Adv by 4”",
+      "cost": 10,
+      "per": "unit",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "id": "storm-shield",
+      "name": "Storm Shield",
+      "text": "All enemy attacks against this model reduce their AP and Strength by 2 each",
+      "cost": 8,
+      "per": "unit",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "id": "storm-shield-cataphractii-captain",
+      "name": "Storm Shield",
+      "text": "All enemy attacks against this model reduce their AP and Strength by 2 each",
+      "cost": 10,
+      "per": "unit",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "name": "Honors of Battle",
+      "text": "Any friendly unit within 6” of this model may re-roll a Priority result of 1-3",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "name": "Iron Halo",
+      "text": "All enemy Hit rolls and Wounds rolls of 10+ against this model must be re-rolled",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "name": "Rites of War",
+      "text": "This unit may re-roll any Priority result",
+      "appliesTo": [
+        "Astartes Captain"
+      ]
+    },
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase.",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "name": "Relentless",
+      "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1.",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "name": "Crux Terminatus",
+      "text": "Any failed Armor Save roll of 1 may be re-rolled",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "name": "Deep Strike",
+      "text": "This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "name": "Honors of Battle",
+      "text": "Any friendly unit within 6” of this model may re-roll a Priority result of 1-3",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "name": "Iron Halo",
+      "text": "All enemy Hit rolls and Wounds rolls of 10+ against this model must be re-rolled",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    },
+    {
+      "name": "Rites of War",
+      "text": "This unit may re-roll any Priority result",
+      "appliesTo": [
+        "Cataphractii Captain",
+        "Indomitus Captain",
+        "Tartaros Captain"
+      ]
+    }
+  ],
+  "keywords": [
+    "Character",
+    "Infantry",
+    "Small"
+  ],
+  "factionKeywords": [
+    "Imperium",
+    "Astartes"
+  ],
+  "lists": {
+    "Melee Weapons": [
+      "Elmininator Warhammer",
+      "Eviscerator Chainsword",
+      "Executioner Chainaxe"
+    ],
+    "Special Weapons": [
+      "Bolter Carbine",
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Storm Bolter",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ],
+    "Heavy Weapons": [
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Missile Launcher",
+      "Multi-Melta",
+      "Plasma Cannon",
+      "Volkite Caliver"
+    ],
+    "Captain Weapons": [
+      "Chainaxe",
+      "Chainsword",
+      "Lightning Claw",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Storm Bolter",
+      "Thunder Hammer"
+    ],
+    "Captain Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Heavy Bolt Pistol",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ],
+    "Terminator Melee Weapons": [
+      "Chainaxe",
+      "Chainfist",
+      "Chainsword",
+      "Power Axe",
+      "Power Fist",
+      "Power Maul",
+      "Power Sword",
+      "Thunder Hammer"
+    ],
+    "Terminator Heavy Weapons": [
+      "Assault Cannon",
+      "Grav-Cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Lascannon",
+      "Multimelta",
+      "Plasma Cannon",
+      "Reaper Autocannon",
+      "Volkite Caliver"
+    ],
+    "Terminator Special Weapons": [
+      "Combi-Bolter",
+      "Flamer",
+      "Grav-gun",
+      "Meltagun",
+      "Plasma Blaster",
+      "Plasma Gun",
+      "Vengeance Launcher",
+      "Volkite Charger"
+    ]
+  },
+  "limit": 1
+}

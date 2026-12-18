@@ -33,8 +33,6 @@
 
 <Header title="Muster" />
 
-{#if armies.error}<p class="storage">{armies.error}</p>{/if}
-
 {#if list.length}
   <ul class="rows">
     {#each list as a (a.id)}
@@ -66,14 +64,6 @@
 </Sheet>
 
 <style>
-  .storage {
-    margin: var(--space-3) var(--space-4) 0;
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--crimson);
-    border-radius: var(--radius);
-    color: var(--crimson-text);
-    font-size: var(--text-sm);
-  }
   .name {
     display: grid;
     font-weight: 700;

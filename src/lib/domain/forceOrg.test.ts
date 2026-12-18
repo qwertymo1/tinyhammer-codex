@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { addUnit, newArmy, type Army } from './army';
 import { checkForceOrg, effectiveRole } from './forceOrg';
 
-const codex = buildCodex(readDataDir());
+const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const build = (...ids: string[]): Army => ids.reduce((a, id) => addUnit(a, codex.units[id]), newArmy('T'));
 const rules = (army: Army) => checkForceOrg(army, codex).map((w) => w.rule);
 

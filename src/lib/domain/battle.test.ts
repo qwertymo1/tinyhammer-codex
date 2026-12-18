@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { addUnit, customSheet, newArmy, type Army } from './army';
 import {
@@ -17,7 +18,7 @@ import {
 } from './battle';
 import { PHASES } from './phases';
 
-const codex = buildCodex(readDataDir());
+const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const armyOf = (...ids: string[]): Army => ids.reduce((a, id) => addUnit(a, codex.units[id]), newArmy('T'));
 const gameOf = (...ids: string[]) => newGame(armyOf(...ids), codex, null);
 const first = (g: GameState) => g.army.units[0];

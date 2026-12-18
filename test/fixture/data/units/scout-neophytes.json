@@ -1,0 +1,146 @@
+{
+  "id": "scout-neophytes",
+  "name": "Scout Neophytes",
+  "role": "SPC",
+  "os": 4,
+  "models": [
+    {
+      "name": "Scout Neophyte",
+      "min": 2,
+      "max": 9,
+      "m": 4,
+      "adv": 4,
+      "sr": 5,
+      "cr": 5,
+      "sv": 5,
+      "a": 0,
+      "s": 4,
+      "t": 4,
+      "w": 1,
+      "ld": 5,
+      "cmd": 5,
+      "int": 5,
+      "pts": 12,
+      "base": "20mm"
+    },
+    {
+      "name": "Sergeant",
+      "min": 1,
+      "max": 1,
+      "m": 4,
+      "adv": 4,
+      "sr": 4,
+      "cr": 4,
+      "sv": 5,
+      "a": 1,
+      "s": 4,
+      "t": 4,
+      "w": 1,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 15,
+      "base": "20mm"
+    }
+  ],
+  "composition": "2 Scout Neophyte; 1 Sergeant",
+  "equipment": {
+    "Scout Neophyte": [
+      {
+        "name": "Astartes Shotgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      }
+    ],
+    "Sergeant": [
+      {
+        "name": "Astartes Shotgun",
+        "count": 1
+      },
+      {
+        "name": "Bolt Pistol",
+        "count": 1
+      },
+      {
+        "name": "Combat Knife",
+        "count": 1
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "Every Scout Neophyte in the unit may exchange their 1 Astartes Shotgun with 1 of the following: 1 Boltgun; 1 Scout Sniper Rifle"
+    },
+    {
+      "text": "Any model equipped with 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades"
+    },
+    {
+      "text": "The Sergeant may exchange it’s 1 Astartes Shotgun with 1 option from the Sergeant Weapons list"
+    },
+    {
+      "text": "The Sergeant may exchange it’s 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    },
+    {
+      "text": "For every 5 models in the unit, 1 Scout Neophyte may exchange their 1 Astartes Shotgun, 1 Boltgun, or 1 Scout Sniper Rifle with 1 option from the Neophyte Weapons list"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Camocloaks",
+      "text": "Any time this unit benefits from cover, that cover also grants dense soft cover"
+    },
+    {
+      "name": "Scout Deployment",
+      "text": "After deployment but before the first game turn begins, this unit may choose to redeploy anywhere within 8” of it’s original position"
+    },
+    {
+      "name": "Stealth",
+      "text": "All enemy attacks against this unit suffer a -1 to Hit results"
+    }
+  ],
+  "keywords": [
+    "Infantry",
+    "Neophyte",
+    "Scout",
+    "Small",
+    "Stealth"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Sergeant Weapons": [
+      "Boltgun",
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
+      "Scout Sniper Rifle"
+    ],
+    "Sergeants Pistols": [
+      "Grav-pistol",
+      "Hand Flamer",
+      "Inferno Pistol",
+      "Plasma Pistol",
+      "Volkite Serpenta"
+    ],
+    "Neophyte Weapons": [
+      "Flamer",
+      "Plasma Gun",
+      "Melta Gun",
+      "Volkite Charger"
+    ]
+  }
+}

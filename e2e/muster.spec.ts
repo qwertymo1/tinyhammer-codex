@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { TACTICAL_PTS, TACTICAL_WITH_PLASMA } from './expected';
 
 async function addUnit(page: Page, name: RegExp) {
   await page.getByRole('link', { name: 'Add unit' }).click();
@@ -10,13 +11,13 @@ test('build an army with points, wargear swaps and force-org warnings', async ({
   await page.getByRole('button', { name: 'New army' }).click();
 
   await addUnit(page, /^Tactical Astartes/);
-  await expect(page.getByTestId('army-total')).toHaveText('92');
+  await expect(page.getByTestId('army-total')).toHaveText(TACTICAL_PTS);
 
   await page.getByRole('button', { name: 'Split off 1 model for different wargear' }).first().click();
   const lone = page.getByRole('region', { name: '1 × Tactical Astartes' });
   await lone.getByRole('button', { name: 'Swap Boltgun' }).click();
   await page.getByRole('dialog', { name: 'Swap Boltgun' }).getByRole('button', { name: /^Plasma Gun/ }).first().click();
-  await expect(page.getByTestId('army-total')).toHaveText('97');
+  await expect(page.getByTestId('army-total')).toHaveText(TACTICAL_WITH_PLASMA);
   await expect(lone.getByRole('button', { name: 'Plasma Gun', exact: true })).toBeVisible();
 
   await page.getByRole('link', { name: 'Back' }).click();
@@ -39,8 +40,8 @@ test('GM stat change is marked and can be reset', async ({ page }) => {
   await page.getByRole('spinbutton', { name: 'Unit points' }).fill('100');
   await page.getByRole('spinbutton', { name: 'Unit points' }).blur();
   await expect(page.getByTestId('army-total')).toHaveText('100');
-  await page.getByRole('button', { name: 'Reset to 92' }).click();
-  await expect(page.getByTestId('army-total')).toHaveText('92');
+  await page.getByRole('button', { name: `Reset to ${TACTICAL_PTS}` }).click();
+  await expect(page.getByTestId('army-total')).toHaveText(TACTICAL_PTS);
 });
 
 test('custom unit takes its own points', async ({ page }) => {

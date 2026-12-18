@@ -1,0 +1,2188 @@
+[
+  {
+    "id": "armored-hull",
+    "name": "Armored Hull",
+    "cost": 0,
+    "profiles": [
+      {
+        "name": "Armored Hull",
+        "range": "1”",
+        "attacks": "1D3+1",
+        "type": "Melee",
+        "hit": 0,
+        "ap": 0,
+        "s": "+0",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "armored-mass",
+    "name": "Armored Mass",
+    "cost": 0,
+    "profiles": [
+      {
+        "name": "Armored Mass",
+        "range": "1”",
+        "attacks": "2D3",
+        "type": "Melee",
+        "hit": -2,
+        "ap": 0,
+        "s": "+0",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "chainaxe",
+    "name": "Chainaxe",
+    "cost": 2,
+    "profiles": [
+      {
+        "name": "Chainaxe",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -2,
+        "s": "+2",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "chainblade",
+    "name": "Chainblade",
+    "cost": 0,
+    "profiles": [
+      {
+        "name": "Chainblade",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": -1,
+        "ap": -1,
+        "s": "-1",
+        "d": "1",
+        "abilities": [
+          "Holdout",
+          "Large Blast",
+          "Sustained 8+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chainfist",
+    "name": "Chainfist",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Chainfist",
+        "range": "1”",
+        "attacks": "1",
+        "type": "Melee",
+        "hit": -2,
+        "ap": -4,
+        "s": "+4",
+        "d": "2",
+        "abilities": [
+          "Anti-Large 2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chainmaul",
+    "name": "Chainmaul",
+    "cost": 2,
+    "profiles": [
+      {
+        "name": "Chainmaul",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 1,
+        "ap": 0,
+        "s": "+3",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "chainsword",
+    "name": "Chainsword",
+    "cost": 2,
+    "profiles": [
+      {
+        "name": "Chainsword",
+        "range": "1”",
+        "attacks": "4",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -1,
+        "s": "+0",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "combat-knife",
+    "name": "Combat Knife",
+    "cost": 0,
+    "profiles": [
+      {
+        "name": "Combat Knife",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -1,
+        "s": "+0",
+        "d": "1",
+        "abilities": [
+          "Holdout"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crozius-arcanum",
+    "name": "Crozius Arcanum",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Crozius Arcanum",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -3,
+        "s": "+1",
+        "d": "1",
+        "abilities": [
+          "Lethal 9+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreadnought-chainfist",
+    "name": "Dreadnought Chainfist",
+    "cost": 6,
+    "profiles": [
+      {
+        "name": "Dreadnought Chainfist",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -4,
+        "s": "+4",
+        "d": "2",
+        "abilities": [
+          "Anti-Large 2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreadnought-lightning-claw",
+    "name": "Dreadnought Lightning Claw",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Dreadnought Lightning Claw",
+        "range": "1”",
+        "attacks": "5",
+        "type": "Melee",
+        "hit": 2,
+        "ap": -2,
+        "s": "+2",
+        "d": "1",
+        "abilities": [
+          "Shred",
+          "Twin-Linked"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreadnought-power-fist",
+    "name": "Dreadnought Power Fist",
+    "cost": 6,
+    "profiles": [
+      {
+        "name": "Dreadnought Power Fist",
+        "range": "1”",
+        "attacks": "4",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -4,
+        "s": "+4",
+        "d": "2",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "eliminator-warhammer",
+    "name": "Eliminator Warhammer",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Eliminator Warhammer",
+        "range": "1”",
+        "attacks": "2",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -1,
+        "s": "+5",
+        "d": "2",
+        "abilities": [
+          "Holdout",
+          "Splash"
+        ]
+      }
+    ],
+    "aliases": [
+      "Elmininator Warhammer"
+    ]
+  },
+  {
+    "id": "eviscerator-chainsword",
+    "name": "Eviscerator Chainsword",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Eviscerator Chainsword",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -2,
+        "s": "+2",
+        "d": "2",
+        "abilities": [
+          "Holdout",
+          "Splash"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "executioner-chainaxe",
+    "name": "Executioner Chainaxe",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Executioner Chainaxe",
+        "range": "1”",
+        "attacks": "2",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -3,
+        "s": "+4",
+        "d": "2",
+        "abilities": [
+          "Holdout",
+          "Splash"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "force-axe",
+    "name": "Force Axe",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Force Axe",
+        "range": "1”",
+        "attacks": "2",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -6,
+        "s": "+2",
+        "d": "1",
+        "abilities": [
+          "Lethal 10+",
+          "Psychic (D1d3, Lethal 6+)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "force-stave",
+    "name": "Force Stave",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Force Stave",
+        "range": "1”",
+        "attacks": "2",
+        "type": "Melee",
+        "hit": 3,
+        "ap": -4,
+        "s": "+1",
+        "d": "1",
+        "abilities": [
+          "Lethal 10+",
+          "Psychic (D1d3, Lethal 6+)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "force-sword",
+    "name": "Force Sword",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Force Sword",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -5,
+        "s": "+0",
+        "d": "1",
+        "abilities": [
+          "Lethal 10+",
+          "Psychic (D1d3, Lethal 6+)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "honored-chainaxe",
+    "name": "Honored Chainaxe",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Honored Chainaxe",
+        "range": "1”",
+        "attacks": "4",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -2,
+        "s": "+2",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "honored-chainmaul",
+    "name": "Honored Chainmaul",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Honored Chainmaul",
+        "range": "1”",
+        "attacks": "4",
+        "type": "Melee",
+        "hit": 2,
+        "ap": 0,
+        "s": "+3",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "honored-chainsword",
+    "name": "Honored Chainsword",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Honored Chainsword",
+        "range": "1”",
+        "attacks": "5",
+        "type": "Melee",
+        "hit": 2,
+        "ap": -1,
+        "s": "+0",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "lightning-claw",
+    "name": "Lightning Claw",
+    "cost": 5,
+    "profiles": [
+      {
+        "name": "Lightning Claw",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 2,
+        "ap": -2,
+        "s": "+0",
+        "d": "1",
+        "abilities": [
+          "Shred",
+          "Twin-Linked"
+        ]
+      }
+    ],
+    "aliases": [
+      "Lightning Claws"
+    ]
+  },
+  {
+    "id": "narthecium-gauntlet",
+    "name": "Narthecium Gauntlet",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Narthecium Gauntlet",
+        "range": "1”",
+        "attacks": "1",
+        "type": "Melee",
+        "hit": -2,
+        "ap": -4,
+        "s": "+4",
+        "d": "1D3",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "omnissiahs-axe",
+    "name": "Omnissiah’s Axe",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Omnissiah’s Axe",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -2,
+        "s": "+0",
+        "d": "1",
+        "abilities": [
+          "Lethal (Vehicle) 8+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "power-axe",
+    "name": "Power Axe",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Power Axe",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -6,
+        "s": "+2",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "power-fist",
+    "name": "Power Fist",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Power Fist",
+        "range": "1”",
+        "attacks": "2",
+        "type": "Melee",
+        "hit": -2,
+        "ap": -4,
+        "s": "+4",
+        "d": "2",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "power-glaive",
+    "name": "Power Glaive",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Power Glaive",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 3,
+        "ap": -4,
+        "s": "+1",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "power-maul",
+    "name": "Power Maul",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Power Maul",
+        "range": "1”",
+        "attacks": "3",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -4,
+        "s": "+3",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "power-sword",
+    "name": "Power Sword",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Power Sword",
+        "range": "1”",
+        "attacks": "4",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -5,
+        "s": "+0",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "seismic-hammer",
+    "name": "Seismic Hammer",
+    "cost": 15,
+    "profiles": [
+      {
+        "name": "Seismic Hammer",
+        "range": "1”",
+        "attacks": "2",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -4,
+        "s": "+6",
+        "d": "1D3+2",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "servo-arm",
+    "name": "Servo Arm",
+    "cost": 5,
+    "profiles": [
+      {
+        "name": "Servo Arm",
+        "range": "1”",
+        "attacks": "1",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -1,
+        "s": "+3",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "servo-harness",
+    "name": "Servo Harness",
+    "cost": 20,
+    "profiles": [
+      {
+        "name": "Servo Harness",
+        "range": "1”",
+        "attacks": "1",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -1,
+        "s": "+3",
+        "d": "1",
+        "abilities": [
+          "Twin-Linked"
+        ]
+      },
+      {
+        "name": "Micro Torch",
+        "range": "4”",
+        "attacks": "4",
+        "type": "Pistol",
+        "hit": 2,
+        "ap": 0,
+        "s": "3",
+        "d": "1",
+        "abilities": [
+          "Ignores Cover",
+          "Twin-Linked"
+        ]
+      },
+      {
+        "name": "Plasma Cutter",
+        "range": "4”",
+        "attacks": "1",
+        "type": "Pistol",
+        "hit": 0,
+        "ap": -5,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Twin-Linked"
+        ]
+      }
+    ],
+    "note": "When firing this weapon, it makes an attack with each of the profiles below"
+  },
+  {
+    "id": "thunder-hammer",
+    "name": "Thunder Hammer",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Thunder Hammer",
+        "range": "1”",
+        "attacks": "1",
+        "type": "Melee",
+        "hit": 0,
+        "ap": -4,
+        "s": "+6",
+        "d": "2",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "vindicator-shield",
+    "name": "Vindicator Shield",
+    "cost": null,
+    "profiles": [
+      {
+        "name": "Vindicator Shield",
+        "range": "1”",
+        "attacks": "1D3",
+        "type": "Melee",
+        "hit": 1,
+        "ap": -1,
+        "s": "+3",
+        "d": "2",
+        "abilities": [
+          "Blast 1D3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arcus-twin-launcher",
+    "name": "Arcus Twin Launcher",
+    "cost": 35,
+    "profiles": [
+      {
+        "name": "Arcus Twin Launcher",
+        "range": "24”",
+        "attacks": "2D3*",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -2,
+        "s": "8",
+        "d": "1D3",
+        "abilities": [
+          "Barrage",
+          "Suppression"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "assault-cannon",
+    "name": "Assault Cannon",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Assault Cannon",
+        "range": "12”",
+        "attacks": "6",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": 0,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Burst",
+          "Lethal 10+"
+        ]
+      }
+    ],
+    "tlCost": 15
+  },
+  {
+    "id": "astartes-shotgun",
+    "name": "Astartes Shotgun",
+    "cost": 1,
+    "profiles": [
+      {
+        "name": "Astartes Shotgun",
+        "range": "10”",
+        "attacks": "1",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Large Blast",
+          "Rapid Fire"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "autocannon",
+    "name": "Autocannon",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Autocannon",
+        "range": "24”",
+        "attacks": "2",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -1,
+        "s": "10",
+        "d": "2",
+        "abilities": []
+      }
+    ],
+    "tlCost": 15
+  },
+  {
+    "id": "boltgun",
+    "name": "Boltgun",
+    "cost": 3,
+    "profiles": [
+      {
+        "name": "Boltgun",
+        "range": "12”",
+        "attacks": "2",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Explosive",
+          "Full Auto 1"
+        ]
+      }
+    ],
+    "tlCost": 4
+  },
+  {
+    "id": "bolter-carbine",
+    "name": "Bolter Carbine",
+    "cost": 3,
+    "profiles": [
+      {
+        "name": "Bolter Carbine",
+        "range": "8”",
+        "attacks": "3",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Explosive",
+          "Full Auto 1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bolt-pistol",
+    "name": "Bolt Pistol",
+    "cost": 2,
+    "profiles": [
+      {
+        "name": "Bolt Pistol",
+        "range": "8”",
+        "attacks": "1",
+        "type": "Pistol",
+        "hit": 0,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Explosive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "combi-bolter",
+    "name": "Combi-Bolter",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Combi-Bolter",
+        "range": "12”",
+        "attacks": "4",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Explosive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conversion-beamer",
+    "name": "Conversion Beamer",
+    "cost": 30,
+    "profiles": [
+      {
+        "name": "Short Range",
+        "range": "12”",
+        "attacks": "1",
+        "type": "Ordnance",
+        "hit": 0,
+        "ap": -3,
+        "s": "9",
+        "d": "1",
+        "abilities": [
+          "Holdout"
+        ]
+      },
+      {
+        "name": "Medium Range",
+        "range": "24”",
+        "attacks": "1",
+        "type": "Ordnance",
+        "hit": 0,
+        "ap": -6,
+        "s": "12",
+        "d": "2",
+        "abilities": [
+          "Holdout"
+        ]
+      },
+      {
+        "name": "Long Range",
+        "range": "36”",
+        "attacks": "1",
+        "type": "Ordnance",
+        "hit": 0,
+        "ap": -9,
+        "s": "15",
+        "d": "3",
+        "abilities": [
+          "Holdout"
+        ]
+      }
+    ],
+    "note": "When firing this weapon, choose one of the profiles below"
+  },
+  {
+    "id": "cyclone-missile-launcher",
+    "name": "Cyclone Missile Launcher",
+    "cost": 18,
+    "profiles": [
+      {
+        "name": "Frag",
+        "range": "12”",
+        "attacks": "5",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": 0,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Blast",
+          "Twin-Linked"
+        ]
+      },
+      {
+        "name": "Krak",
+        "range": "12”",
+        "attacks": "1",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -3,
+        "s": "7",
+        "d": "2",
+        "abilities": [
+          "Twin-Linked"
+        ]
+      }
+    ],
+    "note": "When firing this weapon, choose one of the profiles below"
+  },
+  {
+    "id": "deathwind-launcher",
+    "name": "Deathwind Launcher",
+    "cost": 14,
+    "profiles": [
+      {
+        "name": "Deathwind Launcher",
+        "range": "12”",
+        "attacks": "2D6*",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": 0,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Large Blast 1D6",
+          "Suppression 1D3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "demolisher-cannon",
+    "name": "Demolisher Cannon",
+    "cost": 28,
+    "profiles": [
+      {
+        "name": "Demolisher Cannon",
+        "range": "12”",
+        "attacks": "1",
+        "type": "Heavy",
+        "hit": 1,
+        "ap": -5,
+        "s": "12",
+        "d": "1D6*",
+        "abilities": [
+          "Splash"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "disintegrator",
+    "name": "Disintegrator",
+    "cost": 8,
+    "profiles": [
+      {
+        "name": "Disintegrator",
+        "range": "12”",
+        "attacks": "1",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -6,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Shred"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreadnought-assault-cannon",
+    "name": "Dreadnought Assault Cannon",
+    "cost": 12,
+    "profiles": [
+      {
+        "name": "Dreadnought Assault Cannon",
+        "range": "12”",
+        "attacks": "6",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Burst",
+          "Lethal 10+",
+          "Sustained 9+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreadnought-multimelta",
+    "name": "Dreadnought Multimelta",
+    "cost": 13,
+    "profiles": [
+      {
+        "name": "Dreadnought Multimelta",
+        "range": "12”",
+        "attacks": "1",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -7,
+        "s": "12",
+        "d": "2",
+        "abilities": [
+          "Melta 1D3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dreadnought-plasma-cannon",
+    "name": "Dreadnought Plasma Cannon",
+    "cost": 14,
+    "profiles": [
+      {
+        "name": "Dreadnought Plasma Cannon",
+        "range": "12”",
+        "attacks": "4",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -5,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Overcharge"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flamer",
+    "name": "Flamer",
+    "cost": 6,
+    "profiles": [
+      {
+        "name": "Flamer",
+        "range": "6”",
+        "attacks": "4",
+        "type": "Rifle",
+        "hit": 3,
+        "ap": 0,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Blast",
+          "Ignores Cover",
+          "Sustained 8+",
+          "Torrent"
+        ]
+      }
+    ],
+    "tlCost": 9
+  },
+  {
+    "id": "flamestorm-cannon",
+    "name": "Flamestorm Cannon",
+    "cost": 15,
+    "profiles": [
+      {
+        "name": "Flamestorm Cannon",
+        "range": "8”",
+        "attacks": "6",
+        "type": "Heavy",
+        "hit": 3,
+        "ap": -2,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Ignores Cover",
+          "Large Blast 1D3",
+          "Sustained 8+",
+          "Torrent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frag-grenades",
+    "name": "Frag Grenades",
+    "cost": 0,
+    "profiles": [
+      {
+        "name": "Frag Grenades",
+        "range": "4”",
+        "attacks": "4",
+        "type": "Grenade",
+        "hit": 0,
+        "ap": 0,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Blast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fragstorm-harness",
+    "name": "Fragstorm Harness",
+    "cost": 6,
+    "profiles": [
+      {
+        "name": "Fragstorm Harness",
+        "range": "12”",
+        "attacks": "1D6*",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Blast",
+          "Explosive",
+          "Suppression"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grav-cannon",
+    "name": "Grav-cannon",
+    "cost": 12,
+    "profiles": [
+      {
+        "name": "Grav-cannon",
+        "range": "10”",
+        "attacks": "3",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -4,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Anti-Vehicle",
+          "Devastating (SV>6+, 6+)",
+          "Graviton"
+        ]
+      }
+    ],
+    "tlCost": 18
+  },
+  {
+    "id": "grav-cannon-w-grav-amp",
+    "name": "Grav-cannon w/ Grav-Amp",
+    "cost": 16,
+    "profiles": [
+      {
+        "name": "Grav-cannon w/ Grav-Amp",
+        "range": "10”",
+        "attacks": "4",
+        "type": "Heavy",
+        "hit": 1,
+        "ap": -4,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Anti-Vehicle",
+          "Devastating (SV>6+, 6+)",
+          "Graviton"
+        ]
+      }
+    ],
+    "tlCost": 24,
+    "aliases": [
+      "Grav-cannon w/ Grav Amp"
+    ]
+  },
+  {
+    "id": "grav-gun",
+    "name": "Grav-gun",
+    "cost": 9,
+    "profiles": [
+      {
+        "name": "Grav-gun",
+        "range": "8”",
+        "attacks": "2",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -4,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Anti-Vehicle",
+          "Devastating (SV>6+, 6+)",
+          "Graviton"
+        ]
+      }
+    ],
+    "tlCost": 13
+  },
+  {
+    "id": "grav-pistol",
+    "name": "Grav-pistol",
+    "cost": 8,
+    "profiles": [
+      {
+        "name": "Grav-pistol",
+        "range": "6”",
+        "attacks": "1",
+        "type": "Pistol",
+        "hit": 0,
+        "ap": -4,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Anti-Vehicle",
+          "Devastating (SV>6+, 6+)",
+          "Graviton"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grenade-launcher",
+    "name": "Grenade Launcher",
+    "cost": 6,
+    "profiles": [
+      {
+        "name": "Grenade Launcher",
+        "range": "12”",
+        "attacks": "1D3",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -2,
+        "s": "7",
+        "d": "2",
+        "abilities": [
+          "Suppression"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hand-flamer",
+    "name": "Hand Flamer",
+    "cost": 5,
+    "profiles": [
+      {
+        "name": "Hand Flamer",
+        "range": "4”",
+        "attacks": "3",
+        "type": "Pistol",
+        "hit": 3,
+        "ap": 0,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Blast",
+          "Ignores Cover",
+          "Sustained 8+",
+          "Torrent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "havoc-launcher",
+    "name": "Havoc Launcher",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Havoc Launcher",
+        "range": "12”",
+        "attacks": "1D6**",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -1,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Blast",
+          "Explosive",
+          "Suppression"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heavy-bolter",
+    "name": "Heavy Bolter",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Heavy Bolter",
+        "range": "18”",
+        "attacks": "2",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -2,
+        "s": "6",
+        "d": "2",
+        "abilities": [
+          "Explosive",
+          "Full Auto 1",
+          "Splash"
+        ]
+      }
+    ],
+    "tlCost": 15
+  },
+  {
+    "id": "heavy-bolt-pistol",
+    "name": "Heavy Bolt Pistol",
+    "cost": 5,
+    "profiles": [
+      {
+        "name": "Heavy Bolt Pistol",
+        "range": "6”",
+        "attacks": "1",
+        "type": "Pistol",
+        "hit": 0,
+        "ap": -2,
+        "s": "6",
+        "d": "2",
+        "abilities": [
+          "Assault",
+          "Explosive",
+          "Splash"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heavy-flamer",
+    "name": "Heavy Flamer",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Heavy Flamer",
+        "range": "6”",
+        "attacks": "5",
+        "type": "Heavy",
+        "hit": 3,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Ignores Cover",
+          "Large Blast",
+          "Sustained 8+",
+          "Torrent"
+        ]
+      }
+    ],
+    "tlCost": 15
+  },
+  {
+    "id": "hellfire-missile-launcher",
+    "name": "Hellfire Missile Launcher",
+    "cost": 15,
+    "profiles": [
+      {
+        "name": "Hellfire Missile Launcher",
+        "range": "24”",
+        "attacks": "1D6**",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -2,
+        "s": "8",
+        "d": "1",
+        "abilities": [
+          "Explosive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "herakles-twin-autocannon",
+    "name": "Herakles Twin Autocannon",
+    "cost": 30,
+    "profiles": [
+      {
+        "name": "Herakles Twin Autocannon",
+        "range": "24”",
+        "attacks": "2D3*",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -1,
+        "s": "10",
+        "d": "1",
+        "abilities": [
+          "Rapid Fire 2",
+          "Sunder",
+          "Sustained 8+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hunter-killer-missile",
+    "name": "Hunter-Killer Missile",
+    "cost": 5,
+    "profiles": [
+      {
+        "name": "Hunter-Killer Missile",
+        "range": "30”",
+        "attacks": "1",
+        "type": "Heavy",
+        "hit": 1,
+        "ap": -3,
+        "s": "10",
+        "d": "1D3*",
+        "abilities": [
+          "Ammo (1)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hurricane-bolter",
+    "name": "Hurricane Bolter",
+    "cost": 15,
+    "profiles": [
+      {
+        "name": "Hurricane Bolter",
+        "range": "12”",
+        "attacks": "6",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Explosive",
+          "Full Auto 3",
+          "Twin-Linked"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inferno-pistol",
+    "name": "Inferno Pistol",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Inferno Pistol",
+        "range": "4”",
+        "attacks": "1",
+        "type": "Pistol",
+        "hit": 0,
+        "ap": -6,
+        "s": "10",
+        "d": "1D3+1",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "kheres-assault-cannon",
+    "name": "Kheres Assault Cannon",
+    "cost": 20,
+    "profiles": [
+      {
+        "name": "Kheres Assault Cannon",
+        "range": "12”",
+        "attacks": "7",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Burst",
+          "Lethal 9+",
+          "Sustained 9+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "krak-grenades",
+    "name": "Krak Grenades",
+    "cost": 0,
+    "profiles": [
+      {
+        "name": "Krak Grenades",
+        "range": "4”",
+        "attacks": "1D3",
+        "type": "Grenade",
+        "hit": 0,
+        "ap": -2,
+        "s": "7",
+        "d": "2",
+        "abilities": [
+          "Assault"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lascannon",
+    "name": "Lascannon",
+    "cost": 12,
+    "profiles": [
+      {
+        "name": "Lascannon",
+        "range": "30”",
+        "attacks": "1",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -5,
+        "s": "10",
+        "d": "2",
+        "abilities": []
+      }
+    ],
+    "tlCost": 18
+  },
+  {
+    "id": "magnamelta",
+    "name": "Magnamelta",
+    "cost": 30,
+    "profiles": [
+      {
+        "name": "Magnamelta",
+        "range": "18”",
+        "attacks": "1D3",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -6,
+        "s": "12",
+        "d": "3",
+        "abilities": [
+          "Melta 1D3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meltabomb",
+    "name": "Meltabomb",
+    "cost": 12,
+    "profiles": [
+      {
+        "name": "Meltabomb",
+        "range": "2”",
+        "attacks": "1",
+        "type": "Grenade",
+        "hit": 1,
+        "ap": -6,
+        "s": "11",
+        "d": "2D3",
+        "abilities": [
+          "Ammo (1)",
+          "Unwieldy (Small)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meltagun",
+    "name": "Meltagun",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Meltagun",
+        "range": "8”",
+        "attacks": "1",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -6,
+        "s": "10",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Melta 1D3"
+        ]
+      }
+    ],
+    "tlCost": 15,
+    "aliases": [
+      "Melta Gun"
+    ]
+  },
+  {
+    "id": "missile-launcher",
+    "name": "Missile Launcher",
+    "cost": 13,
+    "profiles": [
+      {
+        "name": "Frag",
+        "range": "24”",
+        "attacks": "5",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": 0,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Blast 1D3",
+          "Cluster 8+"
+        ]
+      },
+      {
+        "name": "Krak",
+        "range": "24”",
+        "attacks": "1",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -3,
+        "s": "9",
+        "d": "3",
+        "abilities": []
+      }
+    ],
+    "tlCost": 19,
+    "note": "When firing this weapon, choose one of the profiles below"
+  },
+  {
+    "id": "multimelta",
+    "name": "Multimelta",
+    "cost": 12,
+    "profiles": [
+      {
+        "name": "Multimelta",
+        "range": "12”",
+        "attacks": "1",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -6,
+        "s": "11",
+        "d": "2",
+        "abilities": [
+          "Melta 1D3"
+        ]
+      }
+    ],
+    "tlCost": 18,
+    "aliases": [
+      "Multi-Melta"
+    ]
+  },
+  {
+    "id": "plasma-blaster",
+    "name": "Plasma Blaster",
+    "cost": 8,
+    "profiles": [
+      {
+        "name": "Plasma Blaster",
+        "range": "8”",
+        "attacks": "2",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -5,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Overcharge"
+        ]
+      }
+    ],
+    "tlCost": 12
+  },
+  {
+    "id": "plasma-cannon",
+    "name": "Plasma Cannon",
+    "cost": 10,
+    "profiles": [
+      {
+        "name": "Plasma Cannon",
+        "range": "12”",
+        "attacks": "3",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -5,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Overcharge"
+        ]
+      }
+    ],
+    "tlCost": 15
+  },
+  {
+    "id": "plasma-destructor",
+    "name": "Plasma Destructor",
+    "cost": 26,
+    "profiles": [
+      {
+        "name": "Plasma Destructor",
+        "range": "18”",
+        "attacks": "4",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -5,
+        "s": "8",
+        "d": "2",
+        "abilities": [
+          "Overcharge"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plasma-gun",
+    "name": "Plasma Gun",
+    "cost": 8,
+    "profiles": [
+      {
+        "name": "Plasma Gun",
+        "range": "12”",
+        "attacks": "1",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -5,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Overcharge"
+        ]
+      }
+    ],
+    "tlCost": 12
+  },
+  {
+    "id": "plasma-pistol",
+    "name": "Plasma Pistol",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Plasma Pistol",
+        "range": "6”",
+        "attacks": "1",
+        "type": "Pistol",
+        "hit": 0,
+        "ap": -5,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Overcharge"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "predator-autocannon",
+    "name": "Predator Autocannon",
+    "cost": 22,
+    "profiles": [
+      {
+        "name": "Predator Autocannon",
+        "range": "30”",
+        "attacks": "2",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -2,
+        "s": "11",
+        "d": "2",
+        "abilities": [
+          "Assault",
+          "Full Auto 2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "predator-twin-assault-cannon",
+    "name": "Predator Twin Assault Cannon",
+    "cost": 24,
+    "profiles": [
+      {
+        "name": "Predator Twin Assault Cannon",
+        "range": "12”",
+        "attacks": "12",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Burst",
+          "Lethal 10+"
+        ]
+      }
+    ],
+    "aliases": [
+      "Twin Assault Cannon"
+    ]
+  },
+  {
+    "id": "predator-twin-lascannon",
+    "name": "Predator Twin Lascannon",
+    "cost": 25,
+    "profiles": [
+      {
+        "name": "Predator Twin Lascannon",
+        "range": "30”",
+        "attacks": "2",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -5,
+        "s": "10",
+        "d": "2",
+        "abilities": []
+      }
+    ]
+  },
+  {
+    "id": "punisher-rotary-cannon",
+    "name": "Punisher Rotary Cannon",
+    "cost": 33,
+    "profiles": [
+      {
+        "name": "Punisher Rotary Cannon",
+        "range": "12”",
+        "attacks": "20",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "8",
+        "d": "1",
+        "abilities": [
+          "Lethal 9+",
+          "Sustained 9+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reaper-autocannon",
+    "name": "Reaper Autocannon",
+    "cost": 12,
+    "profiles": [
+      {
+        "name": "Reaper Autocannon",
+        "range": "12”",
+        "attacks": "2",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -1,
+        "s": "9",
+        "d": "1",
+        "abilities": [
+          "Twin-Linked"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scout-sniper-rifle",
+    "name": "Scout Sniper Rifle",
+    "cost": 5,
+    "profiles": [
+      {
+        "name": "Scout Sniper Rifle",
+        "range": "18”",
+        "attacks": "1",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -3,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Braced",
+          "Lethal (Small) 6+",
+          "Precision 8+",
+          "Suppression"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snub-nose-battle-cannon",
+    "name": "Snub-Nose Battle Cannon",
+    "cost": 25,
+    "profiles": [
+      {
+        "name": "Snub-Nose Battle Cannon",
+        "range": "12”",
+        "attacks": "1D3",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -3,
+        "s": "9",
+        "d": "1D3",
+        "abilities": [
+          "Barrage",
+          "Large Blast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "storm-bolter",
+    "name": "Storm Bolter",
+    "cost": 4,
+    "profiles": [
+      {
+        "name": "Storm Bolter",
+        "range": "12”",
+        "attacks": "3",
+        "type": "Rifle",
+        "hit": 1,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Explosive",
+          "Full Auto 1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thunderfire-cannon",
+    "name": "Thunderfire Cannon",
+    "cost": 30,
+    "profiles": [
+      {
+        "name": "Thunderfire Cannon",
+        "range": "18”",
+        "attacks": "2D10*",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -2,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Suppression 1D3",
+          "Sustained 10+"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "typhoon-missile-launcher",
+    "name": "Typhoon Missile Launcher",
+    "cost": 20,
+    "profiles": [
+      {
+        "name": "Frag",
+        "range": "18”",
+        "attacks": "5",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Blast 1D3",
+          "Cluster 8+",
+          "Twin Linked"
+        ]
+      },
+      {
+        "name": "Krak",
+        "range": "18”",
+        "attacks": "1",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -3,
+        "s": "8",
+        "d": "3",
+        "abilities": [
+          "Assault",
+          "Twin-Linked"
+        ]
+      }
+    ],
+    "note": "When firing this weapon, choose one of the profiles below"
+  },
+  {
+    "id": "vengeance-launcher",
+    "name": "Vengeance Launcher",
+    "cost": 8,
+    "profiles": [
+      {
+        "name": "Vengeance Launcher",
+        "range": "12”",
+        "attacks": "1D3",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": -4,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Cluster 6+"
+        ]
+      }
+    ],
+    "tlCost": 12
+  },
+  {
+    "id": "volkite-caliver",
+    "name": "Volkite Caliver",
+    "cost": 7,
+    "profiles": [
+      {
+        "name": "Volkite Caliver",
+        "range": "12”",
+        "attacks": "4",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": 0,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Deflagrate 2"
+        ]
+      }
+    ],
+    "tlCost": 10
+  },
+  {
+    "id": "volkite-charger",
+    "name": "Volkite Charger",
+    "cost": 6,
+    "profiles": [
+      {
+        "name": "Volkite Charger",
+        "range": "8”",
+        "attacks": "3",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Assault",
+          "Deflagrate"
+        ]
+      }
+    ],
+    "tlCost": 9
+  },
+  {
+    "id": "volkite-culverin",
+    "name": "Volkite Culverin",
+    "cost": 13,
+    "profiles": [
+      {
+        "name": "Volkite Culverin",
+        "range": "18”",
+        "attacks": "5",
+        "type": "Rifle",
+        "hit": 0,
+        "ap": 0,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Blast 1D3",
+          "Deflagrate 2"
+        ]
+      }
+    ],
+    "tlCost": 19
+  },
+  {
+    "id": "volkite-macro-saker",
+    "name": "Volkite Macro-Saker",
+    "cost": 25,
+    "profiles": [
+      {
+        "name": "Volkite Macro-Saker",
+        "range": "18”",
+        "attacks": "6",
+        "type": "Rifle",
+        "hit": 1,
+        "ap": 0,
+        "s": "7",
+        "d": "1",
+        "abilities": [
+          "Deflagrate 3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "volkite-serpenta",
+    "name": "Volkite Serpenta",
+    "cost": 5,
+    "profiles": [
+      {
+        "name": "Volkite Serpenta",
+        "range": "6”",
+        "attacks": "2",
+        "type": "Pistol",
+        "hit": 0,
+        "ap": 0,
+        "s": "4",
+        "d": "1",
+        "abilities": [
+          "Deflagrate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "whirlwind-missile-launcher",
+    "name": "Whirlwind Missile Launcher",
+    "cost": 16,
+    "profiles": [
+      {
+        "name": "Fragstorm",
+        "range": "24”",
+        "attacks": "2D8",
+        "type": "Ordnance",
+        "hit": 0,
+        "ap": -1,
+        "s": "5",
+        "d": "1",
+        "abilities": [
+          "Barrage",
+          "Large Blast 1D3"
+        ]
+      },
+      {
+        "name": "Hellfire",
+        "range": "24”",
+        "attacks": "2D4",
+        "type": "Ordnance",
+        "hit": 0,
+        "ap": -2,
+        "s": "8",
+        "d": "1",
+        "abilities": [
+          "Barrage",
+          "Blast",
+          "Explosive"
+        ]
+      },
+      {
+        "name": "Vengeance",
+        "range": "24”",
+        "attacks": "2D6",
+        "type": "Ordnance",
+        "hit": 0,
+        "ap": -4,
+        "s": "6",
+        "d": "1",
+        "abilities": [
+          "Barrage",
+          "Cluster 6+",
+          "Large Blast"
+        ]
+      }
+    ],
+    "note": "When firing this weapon, choose one of the profiles below"
+  }
+]

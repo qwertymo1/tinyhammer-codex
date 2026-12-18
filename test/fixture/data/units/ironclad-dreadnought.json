@@ -1,0 +1,93 @@
+{
+  "id": "ironclad-dreadnought",
+  "name": "Ironclad Dreadnought",
+  "role": "ADV",
+  "os": 1,
+  "models": [
+    {
+      "name": "Ironclad Dreadnought",
+      "min": 1,
+      "max": 2,
+      "m": 4,
+      "adv": 2,
+      "sr": 4,
+      "cr": 4,
+      "sv": 2,
+      "a": 1,
+      "s": 8,
+      "t": 10,
+      "w": 6,
+      "ld": 6,
+      "cmd": 6,
+      "int": 6,
+      "pts": 120,
+      "base": "50mm"
+    }
+  ],
+  "composition": "1 Ironclad Dreadnought",
+  "equipment": {
+    "Ironclad Dreadnought": [
+      {
+        "name": "Armored Mass",
+        "count": 1
+      },
+      {
+        "name": "Dreadnought Power Fist",
+        "count": 2
+      },
+      {
+        "name": "Storm Bolter",
+        "count": 2
+      }
+    ]
+  },
+  "options": [
+    {
+      "text": "This unit may include up to 1 additional Ironclad Dreadnought"
+    },
+    {
+      "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Ironclad Weapons list"
+    },
+    {
+      "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger"
+    },
+    {
+      "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+      "costNote": "8/ea"
+    },
+    {
+      "text": "Any model that did not take either 1 Cyclone Missile Launcher or 1 Havoc Launcher may instead choose to take: up to 2 Hunter-Killer Missiles"
+    },
+    {
+      "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod"
+    }
+  ],
+  "upgrades": [],
+  "abilities": [
+    {
+      "name": "And They Shall Know No Fear",
+      "text": "This unit has ADVANTAGE on all Rattled and Suppression tests; additionally, they automatically remove a single additional Broken marker and Suppression marker at the end of each Resolution Phase."
+    },
+    {
+      "name": "Ironclad Siege Armor",
+      "text": "Reduce the Damage of any attack against this model by 1"
+    }
+  ],
+  "keywords": [
+    "Large",
+    "Vehicle",
+    "Walker"
+  ],
+  "factionKeywords": [
+    "Astartes",
+    "Imperium"
+  ],
+  "lists": {
+    "Ironclad Weapons": [
+      "Dreadnought Chainfist & Storm Bolter",
+      "Flamestorm Cannon",
+      "Hurricane Bolter",
+      "Seismic Hammer & Storm Bolter"
+    ]
+  }
+}

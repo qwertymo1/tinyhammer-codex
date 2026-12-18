@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
+import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { findGlossary, scoreButton, woundTarget } from './rules';
 
-const codex = buildCodex(readDataDir());
+const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const chart = codex.woundChart;
 const btn = (id: string) => codex.missions['dawn-of-war'].scoring.find((b) => b.id === id)!;
 

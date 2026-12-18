@@ -1,0 +1,126 @@
+<script lang="ts">
+  import { newArmy } from '../../lib/domain/army';
+  import { armyPoints } from '../../lib/domain/points';
+  import { href } from '../../lib/router';
+  import { importArmy } from '../../lib/storage/share';
+  import { armies, saveArmy } from '../../lib/storage/stores.svelte';
+  import Header from '../../lib/ui/Header.svelte';
+  import Sheet from '../../lib/ui/Sheet.svelte';
+  import { codex, go } from './edit.svelte';
+
+  const list = $derived([...armies.value].sort((a, b) => b.updatedAt - a.updatedAt));
+  let importing = $state(false);
+  let code = $state('');
+  let error = $state('');
+
+  function create() {
+    const army = newArmy('New army');
+    saveArmy(army);
+    go(army.id);
+  }
+
+  function doImport() {
+    const r = importArmy(code);
+    if (!r.ok) {
+      error = r.error;
+      return;
+    }
+    saveArmy(r.army);
+    importing = false;
+    go(r.army.id);
+  }
+</script>
+
+<Header title="Muster" />
+
+{#if armies.error}<p class="storage">{armies.error}</p>{/if}
+
+{#if list.length}
+  <ul class="rows">
+    {#each list as a (a.id)}
+      <li>
+        <a href={href('muster', a.id)}>
+          <span class="name">{a.name}<span class="sub">{a.units.length} {a.units.length === 1 ? 'unit' : 'units'}</span></span>
+          <span class="pts">{armyPoints(a, codex)} pts</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
+{:else}
+  <div class="empty">
+    <p>No armies yet.</p>
+    <p class="muted">Pick units from the Astartes datasheets. Points and the force organization chart are checked as you build.</p>
+  </div>
+{/if}
+
+<div class="actions">
+  <button type="button" class="btn btn-primary" onclick={create}>New army</button>
+  <button type="button" class="btn" onclick={() => ((importing = true), (code = ''), (error = ''))}>Import army code</button>
+</div>
+
+<Sheet open={importing} title="Import army" onclose={() => (importing = false)}>
+  <label class="label" for="import-code">Paste the code a friend shared with you</label>
+  <textarea id="import-code" class="field code" rows="5" bind:value={code} placeholder="THC1:…"></textarea>
+  {#if error}<p class="error" role="alert">{error}</p>{/if}
+  <button type="button" class="btn btn-primary wide" disabled={!code.trim()} onclick={doImport}>Import</button>
+</Sheet>
+
+<style>
+  .storage {
+    margin: var(--space-3) var(--space-4) 0;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--crimson);
+    border-radius: var(--radius);
+    color: var(--crimson-text);
+    font-size: var(--text-sm);
+  }
+  .name {
+    display: grid;
+    font-weight: 700;
+  }
+  .sub {
+    color: var(--bone-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  .pts {
+    color: var(--gold);
+    font-weight: 800;
+  }
+  .empty {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-4) var(--space-4);
+    font-size: var(--text-lg);
+  }
+  .muted {
+    max-width: 32ch;
+    color: var(--bone-muted);
+    font-size: var(--text-md);
+  }
+  .actions {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-4);
+  }
+  .label {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--bone-muted);
+    font-size: var(--text-sm);
+  }
+  .code {
+    padding: var(--space-3);
+    font-family: ui-monospace, monospace;
+    font-size: var(--text-sm);
+    resize: vertical;
+  }
+  .error {
+    margin-top: var(--space-2);
+    color: var(--crimson-text);
+  }
+  .wide {
+    width: 100%;
+    margin-top: var(--space-3);
+  }
+</style>

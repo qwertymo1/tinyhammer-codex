@@ -1,0 +1,56 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function addUnit(page: Page, name: RegExp) {
+  await page.getByRole('link', { name: 'Add unit' }).click();
+  await page.getByRole('button', { name }).click();
+}
+
+test('build an army with points, wargear swaps and force-org warnings', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+
+  await addUnit(page, /^Tactical Astartes/);
+  await expect(page.getByTestId('army-total')).toHaveText('92');
+
+  await page.getByRole('button', { name: 'Split off 1 model for different wargear' }).first().click();
+  const lone = page.getByRole('region', { name: '1 × Tactical Astartes' });
+  await lone.getByRole('button', { name: 'Swap Boltgun' }).click();
+  await page.getByRole('dialog', { name: 'Swap Boltgun' }).getByRole('button', { name: /^Plasma Gun/ }).first().click();
+  await expect(page.getByTestId('army-total')).toHaveText('97');
+  await expect(lone.getByRole('button', { name: 'Plasma Gun', exact: true })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Back' }).click();
+  await addUnit(page, /^Astartes Captain/);
+  await page.getByRole('link', { name: 'Back' }).click();
+  await addUnit(page, /^Astartes Captain/);
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page.getByText(/Astartes Captain is limited to 1 per army/)).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText(/Astartes Captain is limited to 1 per army/)).toBeVisible();
+  await expect(page.getByRole('link', { name: /Tactical Astartes/ })).toBeVisible();
+});
+
+test('GM stat change is marked and can be reset', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /^Tactical Astartes/);
+  await page.getByText('GM changes').click();
+  await page.getByRole('spinbutton', { name: 'Unit points' }).fill('100');
+  await page.getByRole('spinbutton', { name: 'Unit points' }).blur();
+  await expect(page.getByTestId('army-total')).toHaveText('100');
+  await page.getByRole('button', { name: 'Reset to 92' }).click();
+  await expect(page.getByTestId('army-total')).toHaveText('92');
+});
+
+test('custom unit takes its own points', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await page.getByRole('link', { name: 'Add unit' }).click();
+  await page.getByRole('link', { name: /Custom unit/ }).click();
+  await page.getByPlaceholder('e.g. Veteran Honour Guard').fill('Honour Guard');
+  await page.getByRole('button', { name: 'Create unit' }).click();
+  await page.getByRole('spinbutton', { name: 'Pts / model' }).fill('40');
+  await page.getByRole('spinbutton', { name: 'Pts / model' }).blur();
+  await expect(page.getByTestId('army-total')).toHaveText('40');
+});

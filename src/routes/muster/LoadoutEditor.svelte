@@ -1,0 +1,241 @@
+<script lang="ts">
+  import type { Datasheet } from '../../lib/data/types';
+  import { resolveWeapon } from '../../lib/data/weapons';
+  import { addItem, removeItem, swapItem, type ArmyUnit } from '../../lib/domain/army';
+  import { weaponCost } from '../../lib/domain/points';
+  import Icon from '../../lib/ui/Icon.svelte';
+  import Sheet from '../../lib/ui/Sheet.svelte';
+  import WeaponSheet from '../../lib/ui/WeaponSheet.svelte';
+  import { codex } from './edit.svelte';
+
+  /**
+   * One model group's wargear. Swaps offer the sheet's named lists first, then every weapon; the
+   * sheet's option lines are shown as guidance, never enforced. "A & B" entries give both items.
+   */
+  let { unit, idx, sheet, onchange }: { unit: ArmyUnit; idx: number; sheet: Datasheet; onchange: (u: ArmyUnit) => void } =
+    $props();
+
+  let picker = $state<{ mode: 'swap' | 'add'; from?: string } | null>(null);
+  const group = $derived(unit.groups[idx]);
+  const options = $derived(sheet.options.filter((o) => !o.appliesTo?.length || o.appliesTo.includes(group.profile)));
+  /** Option lines that mention the item being swapped come first; the rest fold away. */
+  const relevant = $derived(
+    picker?.from ? options.filter((o) => o.text.toLowerCase().includes((picker?.from ?? "").toLowerCase())) : [],
+  );
+  const others = $derived(options.filter((o) => !relevant.includes(o)));
+  const allWeapons = [...codex.weapons].sort((a, b) => a.name.localeCompare(b.name));
+
+  let filter = $state('');
+  let viewing: string | null = $state(null);
+
+  const cost = (entry: string) => {
+    const parts = entry.split(' & ').map((p) => weaponCost(p, codex));
+    return parts.some((c) => c === null) ? null : parts.reduce((s: number, c) => s + (c as number), 0);
+  };
+  const delta = (entry: string) => {
+    const c = cost(entry);
+    if (c === null) return '';
+    const from = picker?.from ? (weaponCost(picker.from, codex) ?? 0) : 0;
+    const d = c - from;
+    return d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '±0';
+  };
+  const filtered = $derived(
+    filter.trim() ? allWeapons.filter((w) => w.name.toLowerCase().includes(filter.trim().toLowerCase())) : allWeapons,
+  );
+
+  function choose(entry: string) {
+    if (!picker) return;
+    const [first, ...rest] = entry.split(' & ');
+    let next = picker.mode === 'swap' && picker.from ? swapItem(unit, idx, picker.from, first) : addItem(unit, idx, first);
+    for (const r of rest) next = addItem(next, idx, r);
+    onchange(next);
+    picker = null;
+  }
+
+  function open(mode: 'swap' | 'add', from?: string) {
+    filter = '';
+    picker = { mode, from };
+  }
+</script>
+
+<ul class="items">
+  {#each group.loadout as it (it.name)}
+    <li>
+      <button type="button" class="name" onclick={() => (viewing = it.name)}>
+        {it.count > 1 ? `${it.count}× ` : ''}{it.name}
+        {#if !resolveWeapon(it.name, codex.weapons)}<span class="nocost">no profile</span>{/if}
+      </button>
+      <button type="button" class="btn btn-quiet small" aria-label="Swap {it.name}" onclick={() => open('swap', it.name)}>Swap</button>
+      <button
+        type="button"
+        class="btn btn-quiet small icon"
+        aria-label="Remove {it.name}"
+        onclick={() => onchange(removeItem(unit, idx, it.name))}><Icon name="close" size={18} /></button
+      >
+    </li>
+  {:else}
+    <li class="none">No wargear</li>
+  {/each}
+</ul>
+<button type="button" class="btn btn-quiet add" onclick={() => open('add')}><Icon name="plus" size={18} />Add wargear</button>
+
+<Sheet
+  open={!!picker}
+  title={picker?.mode === 'swap' ? `Swap ${picker.from}` : `Add wargear`}
+  onclose={() => (picker = null)}
+>
+  {#if options.length}
+    <div class="guide">
+      {#if relevant.length}
+        <h3>The datasheet says</h3>
+        <ul>
+          {#each relevant as o, i (i)}<li>{o.text}</li>{/each}
+        </ul>
+      {/if}
+      {#if others.length}
+        <details>
+          <summary>{relevant.length ? 'Other options' : 'Datasheet options'} ({others.length})</summary>
+          <ul>
+            {#each others as o, i (i)}<li>{o.text}</li>{/each}
+          </ul>
+        </details>
+      {/if}
+    </div>
+  {/if}
+
+  {#each Object.entries(sheet.lists) as [list, names] (list)}
+    {#if names.length}
+      <h3>{list}</h3>
+      <ul class="choices">
+        {#each names as n (n)}
+          <li>
+            <button type="button" onclick={() => choose(n)}><span>{n}</span><span class="delta">{delta(n)}</span></button>
+          </li>
+        {/each}
+      </ul>
+    {/if}
+  {/each}
+
+  <h3>All weapons</h3>
+  <input class="field filter" type="search" placeholder="Filter weapons" bind:value={filter} aria-label="Filter weapons" />
+  <ul class="choices">
+    {#each filtered as w (w.id)}
+      <li>
+        <button type="button" onclick={() => choose(w.name)}><span>{w.name}</span><span class="delta">{delta(w.name)}</span></button>
+      </li>
+    {/each}
+  </ul>
+</Sheet>
+
+<WeaponSheet name={viewing} onclose={() => (viewing = null)} />
+
+<style>
+  .items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .items li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    border-top: 1px solid var(--iron-line);
+  }
+  .name {
+    flex: 1;
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bone);
+    font-weight: 700;
+    text-align: left;
+  }
+  .nocost {
+    margin-left: var(--space-2);
+    color: var(--bone-faint);
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+  .small {
+    min-height: 40px;
+    padding: 0 var(--space-3);
+  }
+  .icon {
+    width: var(--tap);
+    padding: 0;
+  }
+  .none {
+    min-height: var(--tap);
+    color: var(--bone-faint);
+    line-height: var(--tap);
+  }
+  .add {
+    padding-left: 0;
+    color: var(--gold);
+  }
+  .guide {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    border: 1px solid var(--parchment-line);
+    border-radius: var(--radius);
+    background: var(--parchment);
+    color: var(--ink);
+  }
+  .guide h3 {
+    margin-top: 0;
+    color: var(--ink-gold);
+  }
+  .guide summary {
+    min-height: 32px;
+    color: var(--ink-gold);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .guide h3 + ul {
+    margin-bottom: var(--space-2);
+  }
+  .guide ul {
+    margin: 0;
+    padding-left: 1.1em;
+    font-family: var(--font-prose);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  h3 {
+    margin: var(--space-4) 0 var(--space-2);
+    color: var(--gold);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .choices {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .choices button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--iron-line);
+    background: none;
+    color: var(--bone);
+    text-align: left;
+  }
+  .delta {
+    color: var(--gold);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .filter {
+    margin-bottom: var(--space-2);
+  }
+</style>

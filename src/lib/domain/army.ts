@@ -115,3 +115,112 @@ export function customSheet(name: string, role: Role): Datasheet {
     lists: {},
   };
 }
+
+/** Models per profile across all groups. */
+export function profileCounts(unit: ArmyUnit): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const g of unit.groups) out[g.profile] = (out[g.profile] ?? 0) + g.count;
+  return out;
+}
+
+/** Sets a group's model count (never below 0). A group set to 0 is removed unless it is the last one. */
+export function setGroupCount(unit: ArmyUnit, groupIdx: number, count: number): ArmyUnit {
+  if (!unit.groups[groupIdx]) return unit;
+  const groups = clone(unit.groups);
+  const n = Math.max(0, Math.round(count));
+  if (n === 0 && groups.length > 1) groups.splice(groupIdx, 1);
+  else groups[groupIdx].count = Math.max(n, groups.length > 1 ? 0 : 1);
+  return { ...unit, groups };
+}
+
+/** Adds one model of a profile (an extra model type or variant) with that profile's default gear. */
+export function addGroup(unit: ArmyUnit, sheet: Datasheet, profile: string): ArmyUnit {
+  return { ...unit, groups: [...clone(unit.groups), { profile, count: 1, loadout: defaultLoadout(sheet, profile) }] };
+}
+
+/** Gives every model in a group one more of an item (stacks with an existing entry). */
+export function addItem(unit: ArmyUnit, groupIdx: number, name: string): ArmyUnit {
+  const groups = clone(unit.groups);
+  const g = groups[groupIdx];
+  if (!g) return unit;
+  const existing = g.loadout.find((i) => i.name === name);
+  if (existing) existing.count += 1;
+  else g.loadout.push({ name, count: 1 });
+  return { ...unit, groups };
+}
+
+/** Takes an item away from every model in a group. */
+export function removeItem(unit: ArmyUnit, groupIdx: number, name: string): ArmyUnit {
+  const groups = clone(unit.groups);
+  const g = groups[groupIdx];
+  if (!g) return unit;
+  g.loadout = g.loadout.filter((i) => i.name !== name);
+  return { ...unit, groups };
+}
+
+/** Sets how many of an upgrade the unit takes; 0 removes it. */
+export function setUpgrade(unit: ArmyUnit, upgradeId: string, count: number): ArmyUnit {
+  const rest = unit.upgrades.filter((u) => u.upgradeId !== upgradeId);
+  const n = Math.max(0, Math.round(count));
+  return { ...unit, upgrades: n > 0 ? [...rest, { upgradeId, count: n }] : rest };
+}
+
+/** GM change to one characteristic of one profile; null resets it to the codex value. */
+export function setStatOverride(unit: ArmyUnit, profile: string, key: keyof Stats, value: number | null): ArmyUnit {
+  const all = clone(unit.statOverrides);
+  const one = { ...all[profile] };
+  if (value === null) delete one[key];
+  else one[key] = value;
+  if (Object.keys(one).length) all[profile] = one;
+  else delete all[profile];
+  return { ...unit, statOverrides: all };
+}
+
+/** GM change to one field of a weapon profile (key "weapon" or "weapon/profile"); null resets it. */
+export function setWeaponOverride<K extends keyof WeaponProfile>(
+  unit: ArmyUnit,
+  key: string,
+  field: K,
+  value: WeaponProfile[K] | null,
+): ArmyUnit {
+  const all = clone(unit.weaponOverrides);
+  const one: Partial<WeaponProfile> = { ...all[key] };
+  if (value === null) delete one[field];
+  else one[field] = value;
+  if (Object.keys(one).length) all[key] = one;
+  else delete all[key];
+  return { ...unit, weaponOverrides: all };
+}
+
+/** Adds a dedicated transport for a unit; it does not count toward force organization. */
+export function attachTransport(army: Army, ownerUid: string, transport: Datasheet): Army {
+  return { ...army, units: [...army.units, { ...newUnit(transport), dedicatedTo: ownerUid }], updatedAt: Date.now() };
+}
+
+/** Removes a unit and any dedicated transport attached to it. */
+export function removeUnit(army: Army, uid: string): Army {
+  return { ...army, units: army.units.filter((u) => u.uid !== uid && u.dedicatedTo !== uid), updatedAt: Date.now() };
+}
+
+/** Saves an edited unit into the army, refreshing its snapshot when the codex still has the sheet. */
+export function replaceUnit(army: Army, unit: ArmyUnit, codex: Codex): Army {
+  const current = codex.units[unit.sheetId];
+  const next = current ? { ...unit, sheetSnapshot: clone(current) } : unit;
+  return { ...army, units: army.units.map((u) => (u.uid === unit.uid ? next : u)), updatedAt: Date.now() };
+}
+
+/** A copy of an army with new ids. */
+export function duplicateArmy(army: Army): Army {
+  const remap = new Map(army.units.map((u) => [u.uid, uuid()]));
+  return {
+    ...clone(army),
+    id: uuid(),
+    name: `${army.name} (copy)`,
+    updatedAt: Date.now(),
+    units: clone(army.units).map((u) => ({
+      ...u,
+      uid: remap.get(u.uid)!,
+      dedicatedTo: u.dedicatedTo ? (remap.get(u.dedicatedTo) ?? null) : null,
+    })),
+  };
+}

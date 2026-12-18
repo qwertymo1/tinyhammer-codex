@@ -2,8 +2,8 @@
   import { href } from '../router';
   import Icon from './Icon.svelte';
 
-  /** "unclear" links to Questions for the GM; "gm" marks a GM override; "info" is neutral. */
-  let { kind = 'unclear', text }: { kind?: 'unclear' | 'gm' | 'info'; text?: string } = $props();
+  /** "unclear" links to Questions for the GM; "gm" marks a GM override; "warn" flags a problem; "info" is neutral. */
+  let { kind = 'unclear', text }: { kind?: 'unclear' | 'gm' | 'warn' | 'info'; text?: string } = $props();
   const label = $derived(text ?? (kind === 'unclear' ? 'Unclear in source' : kind === 'gm' ? 'GM change' : ''));
 </script>
 
@@ -38,6 +38,9 @@
   }
   .gm {
     color: var(--gold);
+  }
+  .warn {
+    color: var(--crimson-text);
   }
   .info {
     color: var(--bone-muted);

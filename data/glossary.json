@@ -1,0 +1,588 @@
+[
+  {
+    "id": "melee",
+    "name": "Melee",
+    "kind": "weapon-type",
+    "text": "Used only in the Combat Phase; can only target enemy units locked in combat with this model.",
+    "match": [
+      "melee"
+    ]
+  },
+  {
+    "id": "pistol",
+    "name": "Pistol",
+    "kind": "weapon-type",
+    "text": "Cannot be fired in the same turn the model fires non-Pistol weapons. May be fired while locked in combat, targeting only a unit it is locked with.",
+    "match": [
+      "pistol"
+    ]
+  },
+  {
+    "id": "grenade",
+    "name": "Grenade",
+    "kind": "weapon-type",
+    "text": "A single grenade may be used by a unit in the Shooting Phase and/or Fight Phase. A model using a Grenade cannot use other weapons in the same phase.",
+    "match": [
+      "grenade"
+    ]
+  },
+  {
+    "id": "rifle",
+    "name": "Rifle",
+    "kind": "weapon-type",
+    "text": "Fires attacks up to its maximum range.",
+    "match": [
+      "rifle"
+    ]
+  },
+  {
+    "id": "heavy",
+    "name": "Heavy",
+    "kind": "weapon-type",
+    "text": "Fires up to maximum range. If the model moved: Small -3 to Hit, Large -2 to Hit, Extra Large -1 to Hit.",
+    "match": [
+      "heavy"
+    ]
+  },
+  {
+    "id": "ordnance",
+    "name": "Ordnance",
+    "kind": "weapon-type",
+    "text": "Stationary: fires up to maximum range. Moved: Small/Large cannot fire; Extra Large suffers -2 to Hit and fires at half range.",
+    "match": [
+      "ordnance"
+    ]
+  },
+  {
+    "id": "aa",
+    "name": "AA",
+    "kind": "weapon-rule",
+    "text": "Against Airborne units: +2 to Hit and +2 to Wound.",
+    "match": [
+      "aa"
+    ]
+  },
+  {
+    "id": "anti",
+    "name": "Anti-X Y",
+    "kind": "weapon-rule",
+    "text": "Against keyword (X): +Y to Hit, Wound, and AP (default 1 if Y not listed).",
+    "match": [
+      "anti"
+    ]
+  },
+  {
+    "id": "assault",
+    "name": "Assault",
+    "kind": "weapon-rule",
+    "text": "May fire after Advancing, at -2 to Hit.",
+    "match": [
+      "assault"
+    ]
+  },
+  {
+    "id": "barrage",
+    "name": "Barrage",
+    "kind": "weapon-rule",
+    "text": "May target enemies without Line of Sight (-2 to Hit, target gets +2 Armor Save).",
+    "match": [
+      "barrage"
+    ]
+  },
+  {
+    "id": "blast",
+    "name": "Blast X",
+    "kind": "weapon-rule",
+    "text": "For every 10 models in the target unit, make X additional Hit rolls.",
+    "match": [
+      "blast"
+    ]
+  },
+  {
+    "id": "braced",
+    "name": "Braced",
+    "kind": "weapon-rule",
+    "text": "If stationary in the preceding Movement Phase, +1 to Hit.",
+    "match": [
+      "braced"
+    ]
+  },
+  {
+    "id": "burst",
+    "name": "Burst",
+    "kind": "weapon-rule",
+    "text": "If the Hit roll exceeds the target number, make 1 additional Wound roll.",
+    "match": [
+      "burst"
+    ]
+  },
+  {
+    "id": "charge-only",
+    "name": "Charge Only",
+    "kind": "weapon-rule",
+    "text": "Used only by a charging unit in the Charge Phase immediately after entering B2B.",
+    "match": [
+      "charge only"
+    ]
+  },
+  {
+    "id": "cluster",
+    "name": "Cluster (X+)",
+    "kind": "weapon-rule",
+    "text": "Successful Wound rolls of X+ generate 1 additional Hit roll (can chain/trigger again).",
+    "match": [
+      "cluster"
+    ]
+  },
+  {
+    "id": "cover-reduction",
+    "name": "Cover Reduction (X/Y)",
+    "kind": "weapon-rule",
+    "text": "Reduces X cover type by Y (applies to both Soft and Hard if no type listed).",
+    "match": [
+      "cover reduction"
+    ]
+  },
+  {
+    "id": "deflagrate",
+    "name": "Deflagrate X",
+    "kind": "weapon-rule",
+    "text": "On a failed Armor Save, target suffers X additional auto-hits (cannot re-trigger).",
+    "match": [
+      "deflagrate"
+    ]
+  },
+  {
+    "id": "devastating",
+    "name": "Devastating X+",
+    "kind": "weapon-rule",
+    "text": "Wound rolls of X+ improve Damage by +1.",
+    "match": [
+      "devastating"
+    ]
+  },
+  {
+    "id": "explosive",
+    "name": "Explosive",
+    "kind": "weapon-rule",
+    "text": "On a failed Armor Save of natural 1, target suffers 1 additional auto-hit (cannot re-trigger).",
+    "match": [
+      "explosive"
+    ]
+  },
+  {
+    "id": "extremely-volatile",
+    "name": "Extremely Volatile",
+    "kind": "weapon-rule",
+    "text": "Hit rolls of 1–3 cause 1 Mortal Wound to the attacking model.",
+    "match": [
+      "extremely volatile"
+    ]
+  },
+  {
+    "id": "full-auto",
+    "name": "Full Auto X",
+    "kind": "weapon-rule",
+    "text": "Within half range, or if stationary in preceding Movement Phase, +X attacks.",
+    "match": [
+      "full auto"
+    ]
+  },
+  {
+    "id": "gauss",
+    "name": "Gauss",
+    "kind": "weapon-rule",
+    "text": "For each point the Hit roll exceeds target number, +1 to the Wound result.",
+    "match": [
+      "gauss"
+    ]
+  },
+  {
+    "id": "graviton",
+    "name": "Graviton",
+    "kind": "weapon-rule",
+    "text": "Wounds on target’s Armor Save value regardless of S/T (+2 higher vs. Extra Large).",
+    "match": [
+      "graviton"
+    ]
+  },
+  {
+    "id": "haywire",
+    "name": "Haywire X+",
+    "kind": "weapon-rule",
+    "text": "Against Vehicles, always wounds on X+ irrespective of Toughness.",
+    "match": [
+      "haywire"
+    ]
+  },
+  {
+    "id": "hazardous",
+    "name": "Hazardous",
+    "kind": "weapon-rule",
+    "text": "Hit rolls of 1 cause 1 Mortal Wound to the attacking model.",
+    "match": [
+      "hazardous"
+    ]
+  },
+  {
+    "id": "holdout",
+    "name": "Holdout",
+    "kind": "weapon-rule",
+    "text": "If chosen for melee attacks, no other weapon may be chosen for that action.",
+    "match": [
+      "holdout"
+    ]
+  },
+  {
+    "id": "ignores-cover",
+    "name": "Ignores Cover",
+    "kind": "weapon-rule",
+    "text": "Target’s Cover value is treated as 0 and cannot be raised above 0.",
+    "match": [
+      "ignores cover"
+    ]
+  },
+  {
+    "id": "lance",
+    "name": "Lance",
+    "kind": "weapon-rule",
+    "text": "If target Toughness > weapon Strength, treat Toughness as equal to Strength.",
+    "match": [
+      "lance"
+    ]
+  },
+  {
+    "id": "large-blast",
+    "name": "Large Blast X",
+    "kind": "weapon-rule",
+    "text": "For every 5 models in the target unit, make X additional Hit rolls.",
+    "match": [
+      "large blast"
+    ]
+  },
+  {
+    "id": "lethal",
+    "name": "Lethal X+",
+    "kind": "weapon-rule",
+    "text": "Successful Hit rolls of X+ auto-wound at minimum value (do not trigger wound-roll rules).",
+    "match": [
+      "lethal"
+    ]
+  },
+  {
+    "id": "overcharge",
+    "name": "Overcharge",
+    "kind": "weapon-rule",
+    "text": "Alternate profile: +1 A, +1 AP, +1 S, and gains Extremely Volatile.",
+    "match": [
+      "overcharge"
+    ]
+  },
+  {
+    "id": "overkill",
+    "name": "Overkill",
+    "kind": "weapon-rule",
+    "text": "For each point the Wound roll exceeds target number, +1 Damage.",
+    "match": [
+      "overkill"
+    ]
+  },
+  {
+    "id": "poisoned",
+    "name": "Poisoned X+",
+    "kind": "weapon-rule",
+    "text": "Against non-Vehicles, always wounds on X+ irrespective of Toughness.",
+    "match": [
+      "poisoned"
+    ]
+  },
+  {
+    "id": "rapid-fire",
+    "name": "Rapid Fire X",
+    "kind": "weapon-rule",
+    "text": "Within half range, makes X additional attacks.",
+    "match": [
+      "rapid fire"
+    ]
+  },
+  {
+    "id": "rending",
+    "name": "Rending (X/Y+)",
+    "kind": "weapon-rule",
+    "text": "Hit rolls of Y+ improve AP by X.",
+    "match": [
+      "rending"
+    ]
+  },
+  {
+    "id": "shieldbreaker",
+    "name": "Shieldbreaker",
+    "kind": "weapon-rule",
+    "text": "Ignores rules on the target that reduce incoming AP, Strength, or Damage.",
+    "match": [
+      "shieldbreaker"
+    ]
+  },
+  {
+    "id": "shred",
+    "name": "Shred",
+    "kind": "weapon-rule",
+    "text": "Against targets with T ≤ weapon S, re-roll failed Wound rolls.",
+    "match": [
+      "shred"
+    ]
+  },
+  {
+    "id": "sniper",
+    "name": "Sniper X+",
+    "kind": "weapon-rule",
+    "text": "Always wounds on X+ regardless of S vs. T.",
+    "match": [
+      "sniper"
+    ]
+  },
+  {
+    "id": "sunder",
+    "name": "Sunder",
+    "kind": "weapon-rule",
+    "text": "Successful Armor Save rolls against this weapon must be re-rolled.",
+    "match": [
+      "sunder"
+    ]
+  },
+  {
+    "id": "sustained",
+    "name": "Sustained X+",
+    "kind": "weapon-rule",
+    "text": "Hit rolls of X+ generate 1 additional hit with identical profile.",
+    "match": [
+      "sustained"
+    ]
+  },
+  {
+    "id": "terror",
+    "name": "Terror",
+    "kind": "weapon-rule",
+    "text": "Each successful Wound exceeding target number forces an immediate Rattled test.",
+    "match": [
+      "terror"
+    ]
+  },
+  {
+    "id": "tesla",
+    "name": "Tesla",
+    "kind": "weapon-rule",
+    "text": "For each point the Hit roll exceeds target number, generate 1 additional auto-hit.",
+    "match": [
+      "tesla"
+    ]
+  },
+  {
+    "id": "torrent",
+    "name": "Torrent",
+    "kind": "weapon-rule",
+    "text": "Against targets in cover terrain: +1 to Hit, +1 to Wound, and +1 AP.",
+    "match": [
+      "torrent"
+    ]
+  },
+  {
+    "id": "twin-linked",
+    "name": "Twin-Linked",
+    "kind": "weapon-rule",
+    "text": "Failed Hit results must be re-rolled.",
+    "match": [
+      "twin-linked",
+      "twin linked"
+    ]
+  },
+  {
+    "id": "volatile",
+    "name": "Volatile",
+    "kind": "weapon-rule",
+    "text": "Hit rolls of 1–2 cause 1 Mortal Wound to the attacking model.",
+    "match": [
+      "volatile"
+    ]
+  },
+  {
+    "id": "bulky",
+    "name": "Bulky",
+    "kind": "usr",
+    "text": "Counts as 2 models for Transport Capacity and model-count rules such as Blast.",
+    "match": [
+      "bulky"
+    ]
+  },
+  {
+    "id": "fearless",
+    "name": "Fearless",
+    "kind": "usr",
+    "text": "Automatically passes any Leadership test it is required to make.",
+    "match": [
+      "fearless"
+    ]
+  },
+  {
+    "id": "feel-no-pain",
+    "name": "Feel No Pain X+",
+    "kind": "usr",
+    "text": "When wounded, roll 1D10 per point of Damage; on X+, that wound is not lost.",
+    "match": [
+      "feel no pain"
+    ]
+  },
+  {
+    "id": "fleet",
+    "name": "Fleet",
+    "kind": "usr",
+    "text": "If entire unit has Fleet, ignore movement penalties from Difficult Terrain and Negative Cover.",
+    "match": [
+      "fleet"
+    ]
+  },
+  {
+    "id": "fly",
+    "name": "Fly",
+    "kind": "usr",
+    "text": "Ignores intervening models and terrain when moving or charging.",
+    "match": [
+      "fly"
+    ]
+  },
+  {
+    "id": "furious-charge",
+    "name": "Furious Charge",
+    "kind": "usr",
+    "text": "On a turn the unit Declares a Charge, +1 S for the turn and +1” final Charge distance.",
+    "match": [
+      "furious charge"
+    ]
+  },
+  {
+    "id": "hammer-of-wrath",
+    "name": "Hammer of Wrath",
+    "kind": "usr",
+    "text": "Usually paired with Jump Packs: on a turn the unit Declares a Charge, +1 A, +1 S, and Blast on melee attacks.",
+    "match": [
+      "hammer of wrath"
+    ]
+  },
+  {
+    "id": "hard-to-hit",
+    "name": "Hard To Hit",
+    "kind": "usr",
+    "text": "Enemy attacks against this unit suffer -1 to Hit.",
+    "match": [
+      "hard to hit"
+    ]
+  },
+  {
+    "id": "immobile",
+    "name": "Immobile",
+    "kind": "usr",
+    "text": "May never move under any circumstance; compulsory moves are always 0”.",
+    "match": [
+      "immobile"
+    ]
+  },
+  {
+    "id": "insignificant",
+    "name": "Insignificant",
+    "kind": "usr",
+    "text": "Models do not count as casualties for generating Rattled tokens.",
+    "match": [
+      "insignificant"
+    ]
+  },
+  {
+    "id": "jink",
+    "name": "Jink",
+    "kind": "usr",
+    "text": "If this unit Advances, gains Hard to Hit against enemy Shooting attacks.",
+    "match": [
+      "jink"
+    ]
+  },
+  {
+    "id": "jump-pack",
+    "name": "Jump Pack",
+    "kind": "usr",
+    "text": "If entire unit has Jump Packs, can Fly when Advancing or Charging; +1D6 to Charge distance; usually grants Hammer of Wrath.",
+    "match": [
+      "jump pack"
+    ]
+  },
+  {
+    "id": "rage",
+    "name": "Rage",
+    "kind": "usr",
+    "text": "On a turn this unit Declared a Charge or was successfully Charged, +2 A.",
+    "match": [
+      "rage"
+    ]
+  },
+  {
+    "id": "relentless",
+    "name": "Relentless",
+    "kind": "usr",
+    "text": "Reduces the Hit penalty for moving and firing Heavy weapons by 1.",
+    "match": [
+      "relentless"
+    ]
+  },
+  {
+    "id": "resilient",
+    "name": "Resilient (X)",
+    "kind": "usr",
+    "text": "Enemy attacks roll 1D10 vs. their Wound roll; if lower, reduce Damage by 1 (or by X if specified).",
+    "match": [
+      "resilient"
+    ]
+  },
+  {
+    "id": "shrouded",
+    "name": "Shrouded",
+    "kind": "usr",
+    "text": "Improves the value of all cover this unit benefits from by 1.",
+    "match": [
+      "shrouded"
+    ]
+  },
+  {
+    "id": "stealth",
+    "name": "Stealth (X)",
+    "kind": "usr",
+    "text": "Enemy attacks suffer -1 to Hit per full 6” (or X”) between attacker and target.",
+    "match": [
+      "stealth"
+    ]
+  },
+  {
+    "id": "swift",
+    "name": "Swift",
+    "kind": "usr",
+    "text": "May Declare a Charge at the end of the Movement Phase if it did not Advance and is not engaged; alternatively, may Charge after Advancing by rolling 1 less die for Charge range.",
+    "match": [
+      "swift"
+    ]
+  },
+  {
+    "id": "thunderous-charge",
+    "name": "Thunderous Charge",
+    "kind": "usr",
+    "text": "On a successful Charge, roll 1D6–3; immediately make that many normal close combat attacks at +2 S.",
+    "match": [
+      "thunderous charge"
+    ]
+  },
+  {
+    "id": "suppression",
+    "name": "Suppression X",
+    "kind": "term",
+    "text": "When hit by a weapon/ability with Suppression, gain tokens equal to its Suppression value (default 1). After the attack, take a Cmd test for each accumulated token (natural 1 succeeds, natural 10 fails). Each failure adds 1 Suppressed marker (-1 to M, SR, and CR each). Automatically remove 1 Suppressed marker in the Resolution Phase (or all if the unit successfully Regrouped this turn).",
+    "match": [
+      "suppression"
+    ]
+  }
+]

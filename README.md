@@ -22,7 +22,18 @@ the pencil, then **Commit changes**) and the app rebuilds itself in about a minu
 breaks a file, the build fails, the live app stays as it was, and the failed run on the
 **Actions** tab names the file and the field that is wrong.
 
-<!-- The table of which file holds what is filled in as the data lands. -->
+| What | File |
+|---|---|
+| Core rules chapters (turn, combat, psychic, army construction, setup and missions) | `data/rules/01-…` to `05-….md` |
+| Astartes rules (ATSKNF, Chapter Tactics, Special Issue Equipment, ammo, armory) | `data/rules/10-astartes.md` |
+| Weapon types, weapon special rules, universal special rules | `data/glossary.json` |
+| Stratagems | `data/stratagems.json` |
+| Wound chart (row = Strength 1–20, column = Toughness 1–20, `null` = cannot wound) | `data/wound-chart.json` |
+| Mission and its scoring buttons | `data/missions/dawn-of-war.json` |
+| Questions for the GM | `data/questions.md` |
+
+Rule pages are Markdown: `# ` is the chapter title and each `## ` heading becomes its own
+searchable section.
 
 ## Development
 

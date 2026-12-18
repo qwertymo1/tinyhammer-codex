@@ -12,15 +12,35 @@ Open it at **https://qwertymo1.github.io/tinyhammer-codex/**
 
 Once installed it works with no signal. It picks up rule changes the next time you open it online.
 
-Your armies and games are saved on your own phone only. Use **Settings > Export** to back them up
-or move them to another phone.
+Your armies and games are saved on your own phone only. Use **Settings > Export all** to save a
+backup file, and **Restore backup** on another phone to move them. To give a friend one army, open
+it in Muster, tap the icon at the top right, then **Share code**, and send them the code; they
+paste it into **Settings > Import an army**.
+
+## Using it at the table
+
+- **Codex:** search any rule, weapon, unit or stratagem from the box at the top. Tap an underlined
+  term to read its rule without leaving the page. The wound chart is under **Wound chart**.
+- **Muster:** build an army. Points and force-organization warnings update as you go. Each unit has
+  **GM changes** for on-the-fly stat, weapon or points changes; changed values show in gold.
+- **Battle:** start a game from an army. Set each unit's Priority, then **Next phase** walks the
+  turn: units are listed in activation order for the phase, Stratagem Points and Warp Charges are
+  added for you, and the end-of-turn clean-up is applied and reported. Tap a wound pip to remove a
+  wound; press and hold to put one back. Tap **VP** to score the mission.
 
 ## Editing the rules
 
-Everything the app shows comes from the files in `data/`. Edit a file on GitHub (open it, click
-the pencil, then **Commit changes**) and the app rebuilds itself in about a minute. If an edit
-breaks a file, the build fails, the live app stays as it was, and the failed run on the
-**Actions** tab names the file and the field that is wrong.
+Everything the app shows comes from the files in `data/`. To change a rule:
+
+1. On GitHub, open the file in `data/` (see the table below), click the pencil icon.
+2. Make the change, then click **Commit changes** (straight to `main`).
+3. Wait about two minutes: the **Actions** tab shows the build and tests running.
+4. On each phone, close the app and open it again while online. The new rules load in the
+   background; open it once more if the change is not showing yet.
+
+If an edit breaks a file, the build fails, the live app stays as it was, and the failed run on the
+**Actions** tab names the file and the field that is wrong. Fix the file the same way and commit
+again.
 
 | What | File |
 |---|---|
@@ -47,3 +67,9 @@ npm run check    # type check
 npm run build    # production build
 npm run e2e      # browser tests (after a build)
 ```
+
+Every push to `main` runs the type check, unit tests, build and browser tests on GitHub Actions,
+then deploys to GitHub Pages. Svelte 5 + TypeScript + Vite, installable PWA (vite-plugin-pwa),
+data validated with zod at build time.
+
+Unofficial fan reference for a homebrew ruleset; not affiliated with any game publisher.

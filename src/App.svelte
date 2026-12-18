@@ -2,11 +2,11 @@
   import './styles/tokens.css';
   import './styles/base.css';
   import { parseRoute, type Route } from './lib/router';
-  import Header from './lib/ui/Header.svelte';
   import TabBar from './lib/ui/TabBar.svelte';
   import Codex from './routes/codex/Codex.svelte';
   import Muster from './routes/muster/Muster.svelte';
   import Battle from './routes/battle/Battle.svelte';
+  import Settings from './routes/settings/Settings.svelte';
 
   let route: Route = $state(parseRoute(location.hash));
 
@@ -18,8 +18,6 @@
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   });
-
-  const TITLES = { codex: 'Codex', muster: 'Muster', battle: 'Battle', settings: 'Settings' } as const;
 </script>
 
 <div class="shell">
@@ -32,8 +30,7 @@
       {:else if route.tab === 'battle'}
         <Battle path={route.path} />
       {:else}
-        <Header title={TITLES[route.tab]} />
-        <p class="pending">{TITLES[route.tab]} is being built.</p>
+        <Settings />
       {/if}
     </main>
   {/key}
@@ -48,9 +45,5 @@
   main {
     max-width: 40rem;
     margin: 0 auto;
-  }
-  .pending {
-    padding: var(--space-6) var(--space-4);
-    color: var(--bone-muted);
   }
 </style>

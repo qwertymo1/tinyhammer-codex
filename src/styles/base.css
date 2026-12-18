@@ -217,3 +217,20 @@ select {
     animation-duration: 0.01ms !important;
   }
 }
+
+[id] {
+  scroll-margin-top: calc(var(--header-h) + var(--safe-top) + var(--space-3));
+}
+
+/* Page heading inside a parchment leaf. */
+.leaf h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+.leaf section + section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--parchment-line);
+}

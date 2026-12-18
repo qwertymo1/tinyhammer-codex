@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+
+test('search finds the plasma gun', async ({ page }) => {
+  await page.goto('#/codex');
+  await page.getByPlaceholder('Search rules, units, weapons').fill('plasma gun');
+  const hit = page.getByRole('list', { name: 'Search results' }).getByRole('link', { name: /Plasma Gun/ }).first();
+  await expect(hit).toBeVisible();
+  await hit.click();
+  await expect(page.getByRole('dialog', { name: 'Plasma Gun' })).toBeVisible();
+});
+
+test('Tactical Astartes costs 92 points', async ({ page }) => {
+  await page.goto('#/codex');
+  await page.getByRole('link', { name: /Units by role/ }).click();
+  await page.getByRole('link', { name: /Tactical Astartes/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Tactical Astartes' })).toBeVisible();
+  await expect(page.getByText('92', { exact: true })).toBeVisible();
+});
+
+test('wound chart gives 5+ for S5 against T4', async ({ page }) => {
+  await page.goto('#/codex/wound-chart');
+  await page.getByRole('button', { name: 'Increase Strength' }).click();
+  await expect(page.getByTestId('wound-result')).toHaveText('5+');
+  await expect(page.getByText('Strength 5 against Toughness 4')).toBeVisible();
+});
+
+test('a weapon ability opens its rule', async ({ page }) => {
+  await page.goto('#/codex/unit/tactical-astartes');
+  await page.getByRole('button', { name: 'Plasma Gun', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Overcharge' }).click();
+  await expect(page.getByRole('dialog').getByText(/Alternate profile/)).toBeVisible();
+});
+
+test('unclear source text links to the questions page', async ({ page }) => {
+  await page.goto('#/codex/unit/astartes-bikers');
+  await page.getByRole('link', { name: 'Unclear in source' }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Questions for the GM' })).toBeVisible();
+});

@@ -4,6 +4,7 @@
   import { parseRoute, type Route } from './lib/router';
   import Header from './lib/ui/Header.svelte';
   import TabBar from './lib/ui/TabBar.svelte';
+  import Codex from './routes/codex/Codex.svelte';
 
   let route: Route = $state(parseRoute(location.hash));
 
@@ -21,9 +22,13 @@
 
 <div class="shell">
   {#key route.tab}
-    <Header title={TITLES[route.tab]} />
     <main>
-      <p class="pending">{TITLES[route.tab]} is being built.</p>
+      {#if route.tab === 'codex'}
+        <Codex path={route.path} />
+      {:else}
+        <Header title={TITLES[route.tab]} />
+        <p class="pending">{TITLES[route.tab]} is being built.</p>
+      {/if}
     </main>
   {/key}
 </div>

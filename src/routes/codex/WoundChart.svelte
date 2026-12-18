@@ -80,9 +80,9 @@
     box-shadow: var(--shadow-plate);
   }
   .big {
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 4.5rem;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1;
     color: var(--crimson);
   }

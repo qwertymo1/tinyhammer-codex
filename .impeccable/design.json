@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T23:43:36+00:00",
+  "title": "Design System: Tinyhammer Codex",
+  "extensions": {
+    "colorMeta": {
+      "iron-0": {
+        "role": "neutral",
+        "displayName": "Pit Iron",
+        "canonical": "oklch(14.2% 0.004 50.5)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262524",
+          "#434140",
+          "#63615f",
+          "#848280",
+          "#a7a4a3",
+          "#cbc9c7",
+          "#f0eeed"
+        ]
+      },
+      "iron-1": {
+        "role": "neutral",
+        "displayName": "Ground Iron",
+        "canonical": "oklch(16.7% 0.007 55.9)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272523",
+          "#44413f",
+          "#64605e",
+          "#85817f",
+          "#a8a4a2",
+          "#cbc8c6",
+          "#f0eeec"
+        ]
+      },
+      "iron-2": {
+        "role": "neutral",
+        "displayName": "Panel Iron",
+        "canonical": "oklch(20.3% 0.010 67.2)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#272422",
+          "#45413e",
+          "#65605c",
+          "#86817d",
+          "#a8a4a0",
+          "#ccc8c5",
+          "#f1eeeb"
+        ]
+      },
+      "iron-3": {
+        "role": "neutral",
+        "displayName": "Raised Iron",
+        "canonical": "oklch(24.3% 0.013 72.2)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282421",
+          "#46413c",
+          "#66605a",
+          "#87817a",
+          "#a9a49e",
+          "#cdc8c3",
+          "#f1eeea"
+        ]
+      },
+      "iron-4": {
+        "role": "neutral",
+        "displayName": "Worn Iron",
+        "canonical": "oklch(29.4% 0.017 70.8)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29241f",
+          "#47413a",
+          "#676058",
+          "#898178",
+          "#aba49c",
+          "#cec8c2",
+          "#f2eee8"
+        ]
+      },
+      "iron-line": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "oklch(33.4% 0.020 73.2)",
+        "tonalRamp": [
+          "#0e0b07",
+          "#29241e",
+          "#474139",
+          "#686056",
+          "#898176",
+          "#aba49a",
+          "#cec8c0",
+          "#f3eee7"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "oklch(92.1% 0.023 84.6)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464137",
+          "#676054",
+          "#888274",
+          "#aaa499",
+          "#cec9bf",
+          "#f2eee6"
+        ]
+      },
+      "bone-muted": {
+        "role": "neutral",
+        "displayName": "Muted Bone",
+        "canonical": "oklch(69.7% 0.034 82.7)",
+        "tonalRamp": [
+          "#0f0b04",
+          "#2a2419",
+          "#494132",
+          "#6a604d",
+          "#8c816d",
+          "#ada493",
+          "#d0c8ba",
+          "#f4eee2"
+        ]
+      },
+      "bone-faint": {
+        "role": "neutral",
+        "displayName": "Faint Bone",
+        "canonical": "oklch(62.1% 0.029 80.2)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a241b",
+          "#484134",
+          "#696050",
+          "#8b8170",
+          "#ada495",
+          "#d0c8bc",
+          "#f4eee4"
+        ]
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "oklch(89.7% 0.037 86.2)",
+        "tonalRamp": [
+          "#0f0b04",
+          "#2a2418",
+          "#494130",
+          "#6a604b",
+          "#8b816b",
+          "#ada491",
+          "#d0c8b8",
+          "#f4eee1"
+        ]
+      },
+      "parchment-line": {
+        "role": "neutral",
+        "displayName": "Parchment Rule",
+        "canonical": "oklch(72.9% 0.059 84.4)",
+        "tonalRamp": [
+          "#110a00",
+          "#2e230e",
+          "#4e4024",
+          "#705f3c",
+          "#92805c",
+          "#b3a384",
+          "#d5c8ae",
+          "#f8edd9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Iron-Gall Ink",
+        "canonical": "oklch(22.1% 0.023 69.1)",
+        "tonalRamp": [
+          "#0e0a06",
+          "#2a241d",
+          "#484038",
+          "#695f54",
+          "#8b8075",
+          "#ada399",
+          "#d0c8bf",
+          "#f4ede7"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(41.8% 0.043 73.0)",
+        "tonalRamp": [
+          "#110a03",
+          "#2d2316",
+          "#4d3f2e",
+          "#6f5e48",
+          "#917f68",
+          "#b2a28e",
+          "#d4c7b6",
+          "#f7eddf"
+        ]
+      },
+      "ink-gold": {
+        "role": "neutral",
+        "displayName": "Gilt Ink",
+        "canonical": "oklch(45.0% 0.085 79.5)",
+        "tonalRamp": [
+          "#140800",
+          "#332101",
+          "#553d13",
+          "#795c28",
+          "#9b7d4a",
+          "#bba176",
+          "#dcc6a2",
+          "#feecd0"
+        ]
+      },
+      "crimson": {
+        "role": "primary",
+        "displayName": "Reliquary Crimson",
+        "canonical": "oklch(45.4% 0.165 24.0)",
+        "tonalRamp": [
+          "#240000",
+          "#4c0108",
+          "#78191d",
+          "#a73233",
+          "#ce5653",
+          "#eb837d",
+          "#ffaea8",
+          "#ffdad4"
+        ]
+      },
+      "crimson-hover": {
+        "role": "primary",
+        "displayName": "Lit Crimson",
+        "canonical": "oklch(50.3% 0.180 23.6)",
+        "tonalRamp": [
+          "#260000",
+          "#4f0005",
+          "#7c1019",
+          "#ac292f",
+          "#d45050",
+          "#f07f7a",
+          "#ffaba5",
+          "#ffd8d2"
+        ]
+      },
+      "crimson-text": {
+        "role": "primary",
+        "displayName": "Wound Text Crimson",
+        "canonical": "oklch(65.7% 0.155 19.4)",
+        "tonalRamp": [
+          "#230001",
+          "#4a0510",
+          "#751d26",
+          "#a3363f",
+          "#ca595f",
+          "#e78486",
+          "#ffafaf",
+          "#ffdbda"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Tarnished Gold",
+        "canonical": "oklch(72.9% 0.115 84.4)",
+        "tonalRamp": [
+          "#160800",
+          "#352100",
+          "#583d00",
+          "#7d5b00",
+          "#a07c2b",
+          "#bfa161",
+          "#e0c692",
+          "#ffecc4"
+        ]
+      },
+      "gold-dim": {
+        "role": "secondary",
+        "displayName": "Dim Gold",
+        "canonical": "oklch(55.0% 0.089 84.2)",
+        "tonalRamp": [
+          "#140900",
+          "#322200",
+          "#533e0e",
+          "#775d23",
+          "#9a7e46",
+          "#baa273",
+          "#dbc7a0",
+          "#fcedce"
+        ]
+      },
+      "good": {
+        "role": "tertiary",
+        "displayName": "Mustered Green",
+        "canonical": "oklch(72.3% 0.087 134.2)",
+        "tonalRamp": [
+          "#040f00",
+          "#192b0d",
+          "#324a23",
+          "#4e6b3b",
+          "#6e8d5b",
+          "#94af84",
+          "#bbd2ad",
+          "#e3f5d9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Screen title in the sticky header only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Chapter heads: sub-screen headers, leaf and unit-sheet section heads, phase name, sheet titles (600)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Names inside operable plates, such as a battle unit's name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All UI text, rows, values; lining tabular numerals throughout."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Rules text on parchment leaves and inline definitions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Gold uppercase section labels over list groups."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "The army points total, in gold."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-plate",
+        "value": "0 2px 6px rgb(0 0 0 / 0.45)",
+        "purpose": "Parchment leaves, battle unit plates, wound chart result, floating sticky actions."
+      },
+      {
+        "name": "shadow-sheet",
+        "value": "0 -8px 24px rgb(0 0 0 / 0.55)",
+        "purpose": "The bottom sheet only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Shared easing for every transition."
+      },
+      {
+        "name": "state-change",
+        "value": "150ms",
+        "purpose": "Background, border and colour changes on buttons and tabs."
+      },
+      {
+        "name": "sheet-rise",
+        "value": "220ms",
+        "purpose": "Bottom sheet rises 24px from below as it opens."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All transitions and animations collapse under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default iron button for secondary actions.",
+      "html": "<button class=\"ds-btn\">Set priority</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--tap); padding:0 var(--space-4); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-3); color:var(--bone); font-family:var(--font-ui); font-weight:700; font-size:var(--text-sm); letter-spacing:0.02em; cursor:pointer; transition:background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); } .ds-btn:hover { background:var(--iron-4); } .ds-btn:active { background:var(--iron-2); } .ds-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Crimson fill; one per view for the turn-advancing or tool-opening action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Next phase</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--tap); padding:0 var(--space-4); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-3); color:var(--bone); font-family:var(--font-ui); font-weight:700; font-size:var(--text-sm); letter-spacing:0.02em; cursor:pointer; transition:background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); } .ds-btn:hover { background:var(--iron-4); } .ds-btn:active { background:var(--iron-2); } .ds-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; } .ds-btn-primary { background:var(--crimson); border-color:var(--crimson-hover); } .ds-btn-primary:hover { background:var(--crimson-hover); }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Transparent button for close, cancel and show/hide.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Keep it</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-height:var(--tap); padding:0 var(--space-4); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-3); color:var(--bone); font-family:var(--font-ui); font-weight:700; font-size:var(--text-sm); letter-spacing:0.02em; cursor:pointer; transition:background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); } .ds-btn:hover { background:var(--iron-4); } .ds-btn:active { background:var(--iron-2); } .ds-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; } .ds-btn-quiet { background:transparent; border-color:transparent; color:var(--bone-muted); } .ds-btn-quiet:hover { background:var(--iron-3); color:var(--bone); }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Pit Iron well with a leading glyph; border and glyph turn gold on focus.",
+      "html": "<label class=\"ds-search\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg><input type=\"search\" placeholder=\"Search rules, units, weapons\"></label>",
+      "css": ".ds-search { display:flex; align-items:center; gap:var(--space-2); min-height:48px; padding:0 var(--space-1) 0 var(--space-3); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-0); color:var(--bone-faint); } .ds-search:focus-within { border-color:var(--gold); color:var(--gold); } .ds-search input { flex:1; min-width:0; height:46px; border:0; background:none; color:var(--bone); font-family:var(--font-ui); font-size:var(--text-md); outline:none; caret-color:var(--gold); } .ds-search input::placeholder { color:var(--bone-faint); }"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Fixed four-tab bar with drawn icons; gold label and top rule on the active tab.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z\"/><path d=\"M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z\"/></svg><span>Codex</span></a><a href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16\"/><path d=\"M6 4v13l3-2.2 3 2.2 3-2.2 3 2.2V4\"/></svg><span>Muster</span></a><a href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M5 4l9.5 9.5M19 4L9.5 13.5\"/><path d=\"M17 20l3-3M7 20l-3-3\"/></svg><span>Battle</span></a><a href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"12\" cy=\"12\" r=\"6.5\"/></svg><span>Settings</span></a></nav>",
+      "css": ".ds-tabs { display:grid; grid-template-columns:repeat(4,1fr); height:60px; border-top:1px solid var(--iron-line); background:var(--iron-0); } .ds-tabs a { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:var(--bone-faint); font-family:var(--font-ui); font-size:var(--text-xs); font-weight:700; letter-spacing:0.04em; text-decoration:none; transition:color 150ms var(--ease-out); } .ds-tabs a:hover { color:var(--bone-muted); } .ds-tabs a:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; } .ds-tabs a[aria-current='page'] { color:var(--gold); } .ds-tabs a[aria-current='page']::before { content:''; position:absolute; top:-1px; left:28%; right:28%; height:2px; background:var(--gold); }"
+    },
+    {
+      "name": "Flag Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Pill toggle for unit states; gold border and label when on.",
+      "html": "<div class=\"ds-flags\"><button class=\"ds-flag ds-on\" aria-pressed=\"true\">Advanced</button><button class=\"ds-flag\" aria-pressed=\"false\">Engaged</button></div>",
+      "css": ".ds-flags { display:flex; flex-wrap:wrap; gap:var(--space-2); } .ds-flag { min-height:var(--tap); padding:0 var(--space-3); border:1px solid var(--iron-line); border-radius:999px; background:none; color:var(--bone-muted); font-family:var(--font-ui); font-size:var(--text-sm); font-weight:700; cursor:pointer; } .ds-flag:hover { color:var(--bone); } .ds-flag:focus-visible { outline:2px solid var(--gold); outline-offset:2px; } .ds-flag.ds-on { border-color:var(--gold); background:var(--iron-3); color:var(--gold); }"
+    },
+    {
+      "name": "Stepper",
+      "kind": "custom",
+      "refersTo": "stepper",
+      "description": "Compact counter with 44px targets; crimson when a warning count is non-zero.",
+      "html": "<div class=\"ds-stepper ds-warn\" role=\"group\" aria-label=\"Broken\"><span class=\"ds-label\">Broken</span><button aria-label=\"Decrease\">&minus;</button><output>1</output><button aria-label=\"Increase\">+</button></div>",
+      "css": ".ds-stepper { display:grid; grid-template-columns:var(--tap) 1fr var(--tap); grid-template-rows:auto var(--tap); align-items:center; width:180px; border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-2); font-family:var(--font-ui); font-variant-numeric:lining-nums tabular-nums; } .ds-stepper .ds-label { grid-column:1/-1; padding:var(--space-1) var(--space-2) 0; color:var(--bone-muted); font-size:var(--text-xs); font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:0.04em; } .ds-stepper button { height:var(--tap); border:0; background:none; color:var(--bone); font-size:var(--text-lg); cursor:pointer; } .ds-stepper button:active { background:var(--iron-4); } .ds-stepper button:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; } .ds-stepper output { text-align:center; font-size:var(--text-lg); font-weight:800; color:var(--bone); } .ds-stepper.ds-warn { border-color:var(--crimson); } .ds-stepper.ds-warn output { color:var(--crimson-text); }"
+    },
+    {
+      "name": "Parchment Leaf",
+      "kind": "card",
+      "refersTo": "leaf",
+      "description": "The reading surface for rules prose: parchment, ink, Grenze head, hairline section breaks.",
+      "html": "<article class=\"ds-leaf\"><section><h2>Charge Phase</h2><p>Units within 12\" of an enemy may declare a charge. Roll 2D6; the result is the distance moved.</p></section><section><h2>Combat</h2><p>Models in base contact fight in <span class=\"ds-gloss\">Priority</span> order.</p></section></article>",
+      "css": ".ds-leaf { margin:var(--space-3); padding:var(--space-5) var(--space-4); border:1px solid var(--parchment-line); border-radius:var(--radius); background:var(--parchment); color:var(--ink); box-shadow:0 2px 6px rgb(0 0 0 / 0.45); font-family:var(--font-prose); font-size:var(--text-md); line-height:1.55; } .ds-leaf h2 { margin:0 0 var(--space-3); font-family:var(--font-display); font-size:var(--text-xl); font-weight:700; line-height:1.15; } .ds-leaf p { margin:0; } .ds-leaf section + section { margin-top:var(--space-6); padding-top:var(--space-5); border-top:1px solid var(--parchment-line); } .ds-gloss { border-bottom:1px dotted currentColor; color:var(--ink-gold); cursor:help; }"
+    },
+    {
+      "name": "Unit Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "Battle unit plate: gold activation box, name, wound pips (filled crimson standing, hollow lost).",
+      "html": "<article class=\"ds-plate\"><header><span class=\"ds-order\">13</span><div><h2>Tactical Astartes</h2><span class=\"ds-meta\">OS 4 &middot; Priority 7</span></div></header><div class=\"ds-wounds\"><button class=\"ds-model\" aria-label=\"Model 1\"><span class=\"ds-pip ds-full\"></span><span class=\"ds-pip\"></span></button><button class=\"ds-model\" aria-label=\"Model 2\"><span class=\"ds-pip ds-full\"></span><span class=\"ds-pip ds-full\"></span></button></div></article>",
+      "css": ".ds-plate { display:grid; gap:var(--space-3); padding:var(--space-3); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-2); color:var(--bone); box-shadow:0 2px 6px rgb(0 0 0 / 0.45); font-family:var(--font-ui); font-variant-numeric:lining-nums tabular-nums; } .ds-plate header { display:flex; align-items:center; gap:var(--space-3); } .ds-plate h2 { margin:0; font-size:var(--text-lg); font-weight:800; line-height:1.2; } .ds-meta { color:var(--bone-muted); font-size:var(--text-sm); } .ds-order { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--gold); border-radius:var(--radius); color:var(--gold); font-size:var(--text-xl); font-weight:800; } .ds-wounds { display:flex; gap:var(--space-2); } .ds-model { display:inline-flex; align-items:center; gap:4px; min-width:var(--tap); min-height:var(--tap); padding:var(--space-2); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-1); cursor:pointer; } .ds-model:active { background:var(--iron-3); } .ds-model:focus-visible { outline:2px solid var(--gold); outline-offset:2px; } .ds-pip { width:12px; height:12px; border:1.5px solid var(--crimson-text); border-radius:50%; } .ds-pip.ds-full { background:var(--crimson); border-color:var(--crimson); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Reliquary",
+    "overview": "The app is a dark iron reliquary that opens onto parchment pages. Iron is quiet chrome: near-black grounds, hairline seams, bone-white labels, nothing that competes with the words. Parchment is where the rules live: a warm leaf with iron-gall ink, set in a book face, shown only where something is meant to be read rather than operated. Two accents carry all the meaning: crimson acts (primary actions, wounds, destructive and problem states) and tarnished gold points (what is selected, what has changed, what the tally is).\n\nIt is built for one hand at a game table in mixed light. Density is moderate and tap-first: every control is at least 44px, lists are full-width rows of 52px, and the rhythm comes from hairline rules rather than cards floating in space. Gothic display type is rationed to screen titles and chapter heads, so the grimdark register comes through without costuming the controls. The system refuses the generic dark-mode dashboard and fantasy clutter alike: no glass, no gradients, no glows, no Games Workshop marks or trade dress.",
+    "keyCharacteristics": [
+      "Iron chrome in five near-black steps, separated by 1px iron-line seams.",
+      "Parchment leaves only for rules prose and reference results.",
+      "Crimson acts; gold points. Nothing else is accented.",
+      "Blackletter for titles and chapter heads only; humanist sans with lining tabular numerals for everything operable.",
+      "44px touch floor on every interactive element.",
+      "4px corners on plates and controls; pills for toggles and chips; one 10px exception for the bottom sheet."
+    ],
+    "rules": [
+      {
+        "name": "The Crimson Acts, Gold Points Rule",
+        "body": "Crimson marks what a tap will do or what has gone wrong; gold marks where you are, what you picked and what has changed. A colour never does the other's job, and no third accent is introduced.",
+        "section": "colors"
+      },
+      {
+        "name": "The Changed Value Rule",
+        "body": "Any stat that differs from the printed codex value, whether from a GM override or a battle effect, is drawn in gold. Unchanged values stay bone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Swap Rule",
+        "body": "On parchment, gold becomes Gilt Ink and crimson-text becomes base crimson. Bright iron accents never sit on the leaf.",
+        "section": "colors"
+      },
+      {
+        "name": "The Titles Only Rule",
+        "body": "Grenze Gotisch is for screen titles and chapter heads, never for labels, buttons, stats, body or prose. If it can be tapped or counted, it is Alegreya Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lining Numbers Rule",
+        "body": "The whole document sets `font-variant-numeric: lining-nums tabular-nums`. Points, wounds, stats and steppers must align in columns; never override this with old-style figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Leaf Is Serif Rule",
+        "body": "Rules prose is Alegreya only on parchment (or in an inline definition). UI copy on iron stays sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Glow Rule",
+        "body": "No glows, gradients, blurs or glass. Selection is shown with gold borders and fills, never light.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every tappable element at least 44px in both dimensions; list rows are 52px.",
+      "**Do** use Grenze Gotisch only for screen titles and chapter heads (header, leaf and sheet heads, phase name).",
+      "**Do** set every number in Alegreya Sans with lining tabular figures.",
+      "**Do** put rules prose on a parchment leaf in Alegreya, with Gilt Ink and base crimson as its only accents.",
+      "**Do** draw the current selection, focus and every changed value in gold, and keep crimson for primary, destructive and problem states.",
+      "**Do** separate iron surfaces with 1px Seam borders and tonal steps before reaching for shadow.",
+      "**Do** frame the Codex \"At the table\" lookups with Parchment Rule hairlines."
+    ],
+    "donts": [
+      "**Don't** set labels, buttons, stats or body copy in Grenze Gotisch.",
+      "**Don't** use glass, gradients, glows or blur; selection is a gold border or fill.",
+      "**Don't** introduce a third accent or use gold for an action or crimson for a selection.",
+      "**Don't** put bright gold or crimson-text on parchment; swap to Gilt Ink and base crimson.",
+      "**Don't** use Games Workshop logos, art, fonts or trade dress, or the word \"Warhammer\".",
+      "**Don't** round plates or controls beyond 4px; pills are only for chips, flags, jump links and badges."
+    ]
+  }
+}

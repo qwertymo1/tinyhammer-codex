@@ -1,0 +1,71 @@
+@import '@fontsource/grenze-gotisch/latin-600.css';
+@import '@fontsource/grenze-gotisch/latin-700.css';
+@import '@fontsource/alegreya-sans/latin-400.css';
+@import '@fontsource/alegreya-sans/latin-500.css';
+@import '@fontsource/alegreya-sans/latin-700.css';
+@import '@fontsource/alegreya-sans/latin-800.css';
+@import '@fontsource/alegreya/latin-400.css';
+@import '@fontsource/alegreya/latin-400-italic.css';
+@import '@fontsource/alegreya/latin-700.css';
+
+:root {
+  /* Iron: the chrome. */
+  --iron-0: #0b0908;
+  --iron-1: #110e0c;
+  --iron-2: #1a1612;
+  --iron-3: #241f19;
+  --iron-4: #322b23;
+  --iron-line: #3d352b;
+
+  /* Bone: type on iron. */
+  --bone: #ece4d4;
+  --bone-muted: #a89c86;
+  --bone-faint: #908573;
+
+  /* Parchment: where rules are read. */
+  --parchment: #e8dcc2;
+  --parchment-deep: #d9c9a6;
+  --parchment-line: #b9a57d;
+  --ink: #22190f;
+  --ink-muted: #5b4932;
+  --ink-gold: #6e4f12;
+
+  /* Accents. */
+  --crimson: #9e1b24;
+  --crimson-hover: #b4232d;
+  --crimson-text: #e0646a;
+  --gold: #c9a14a;
+  --gold-dim: #8a6d2e;
+  --good: #8fb27a;
+
+  --font-display: 'Grenze Gotisch', 'Alegreya', serif;
+  --font-ui: 'Alegreya Sans', system-ui, sans-serif;
+  --font-prose: 'Alegreya', Georgia, serif;
+
+  /* 1.2 scale. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius: 4px;
+  --tap: 44px;
+  --shadow-plate: 0 2px 6px rgb(0 0 0 / 0.45);
+  --shadow-sheet: 0 -8px 24px rgb(0 0 0 / 0.55);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --header-h: 52px;
+  --tabbar-h: 60px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}

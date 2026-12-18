@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Tinyhammer Codex sigil: a hammer standing on an open codex, inside an iron ring. Original artwork. -->
+  <rect width="512" height="512" fill="#110e0c"/>
+  <circle cx="256" cy="256" r="196" fill="#1a1612" stroke="#c9a14a" stroke-width="12"/>
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#8a6d2e" stroke-width="3"/>
+  <!-- hammer haft -->
+  <rect x="243" y="150" width="26" height="196" rx="4" fill="#ece4d4"/>
+  <rect x="239" y="214" width="34" height="12" rx="2" fill="#9e1b24"/>
+  <rect x="239" y="236" width="34" height="12" rx="2" fill="#9e1b24"/>
+  <!-- hammer head -->
+  <path d="M178 112h156l14 14v56l-14 14H178l-14-14v-56z" fill="#c9a14a"/>
+  <rect x="236" y="104" width="40" height="92" rx="4" fill="#8a6d2e"/>
+  <!-- open codex -->
+  <path d="M110 318c52-22 104-22 146 4v78c-42-26-94-26-146-4z" fill="#e8dcc2" stroke="#110e0c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M402 318c-52-22-104-22-146 4v78c42-26 94-26 146-4z" fill="#e8dcc2" stroke="#110e0c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M138 336c34-12 68-12 96 4M138 358c34-12 68-12 96 4M374 336c-34-12-68-12-96 4M374 358c-34-12-68-12-96 4" fill="none" stroke="#b9a57d" stroke-width="5" stroke-linecap="round"/>
+</svg>

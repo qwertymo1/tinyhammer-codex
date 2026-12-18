@@ -1,21 +1,45 @@
 <script lang="ts">
-  import { href, parseRoute, TABS, type Route } from './lib/router';
+  import './styles/tokens.css';
+  import './styles/base.css';
+  import { parseRoute, type Route } from './lib/router';
+  import Header from './lib/ui/Header.svelte';
+  import TabBar from './lib/ui/TabBar.svelte';
 
   let route: Route = $state(parseRoute(location.hash));
 
   $effect(() => {
-    const onHash = () => (route = parseRoute(location.hash));
+    const onHash = () => {
+      route = parseRoute(location.hash);
+      window.scrollTo(0, 0);
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   });
+
+  const TITLES = { codex: 'Codex', muster: 'Muster', battle: 'Battle', settings: 'Settings' } as const;
 </script>
 
-<main>
-  <h1>{route.tab}</h1>
-</main>
+<div class="shell">
+  {#key route.tab}
+    <Header title={TITLES[route.tab]} />
+    <main>
+      <p class="pending">{TITLES[route.tab]} is being built.</p>
+    </main>
+  {/key}
+</div>
+<TabBar current={route.tab} />
 
-<nav>
-  {#each TABS as tab (tab)}
-    <a href={href(tab)} aria-current={route.tab === tab ? 'page' : undefined}>{tab}</a>
-  {/each}
-</nav>
+<style>
+  .shell {
+    min-height: 100dvh;
+    padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-5));
+  }
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+  .pending {
+    padding: var(--space-6) var(--space-4);
+    color: var(--bone-muted);
+  }
+</style>

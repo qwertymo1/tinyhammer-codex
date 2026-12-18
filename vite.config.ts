@@ -34,8 +34,8 @@ export default defineConfig({
         description: 'Rules, army builder and battle tracker for Tinyhammer games.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#0d0b0a',
-        theme_color: '#0d0b0a',
+        background_color: '#110e0c',
+        theme_color: '#110e0c',
         start_url: '/tinyhammer-codex/',
         scope: '/tinyhammer-codex/',
         icons: [

@@ -47,6 +47,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,json}'],
+        globIgnores: ['**/sw-handover.js'],
+        importScripts: ['sw-handover.js'],
       },
     }),
   ],

@@ -101,6 +101,7 @@ npm test         # unit tests
 npm run check    # type check
 npm run build    # production build
 npm run e2e      # browser tests (after a build)
+npm run icons    # redraw the app icons from src/lib/art/icon.ts
 ```
 
 Every push to `main` runs the type check, unit tests, build and browser tests on GitHub Actions,

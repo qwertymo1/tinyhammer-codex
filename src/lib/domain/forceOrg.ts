@@ -33,12 +33,22 @@ export function effectiveRole(sheet: Datasheet, army: Army): Role {
   return sheet.role;
 }
 
-/** v2 4.1 Army Force Organization List, as warnings. Dedicated transports do not count as units. */
+/**
+ * Units per role for force organisation. A dedicated transport is its own unit with its own role
+ * (a Rhino is Battleline, a Razorback Special), never the role of the unit that bought it (GM
+ * ruling; only deployment counts a unit and its dedicated transport as one).
+ */
+export function roleCounts(army: Army, codex: Codex): Record<Role, number> {
+  const n: Record<Role, number> = { HQ: 0, CMD: 0, BTL: 0, SPC: 0, ADV: 0 };
+  for (const u of army.units) n[effectiveRole(resolveSheet(u, codex).sheet, army)]++;
+  return n;
+}
+
+/** v2 4.1 Army Force Organization List, as warnings. Dedicated transports count as units (see roleCounts). */
 export function checkForceOrg(army: Army, codex: Codex): FoWarning[] {
   const out: FoWarning[] = [];
-  const counted = army.units.filter((u) => !u.dedicatedTo).map((u) => ({ u, sheet: resolveSheet(u, codex).sheet }));
-  const n: Record<Role, number> = { HQ: 0, CMD: 0, BTL: 0, SPC: 0, ADV: 0 };
-  for (const { sheet } of counted) n[effectiveRole(sheet, army)]++;
+  const counted = army.units.map((u) => ({ u, sheet: resolveSheet(u, codex).sheet }));
+  const n = roleCounts(army, codex);
   const total = counted.length;
 
   if (n.SPC > n.BTL)

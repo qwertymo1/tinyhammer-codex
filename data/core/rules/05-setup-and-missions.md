@@ -30,6 +30,8 @@ A transport cannot normally carry a unit larger than itself unless explicitly st
 
 **Deployment:** A unit may begin embarked inside an eligible transport as a single deployment, though they still count as two separate units for force size. Dedicated Transports MUST begin with their unit embarked and count as only a single unit for unit counts prior to and during deployment.
 
+**Force Organization:** A Dedicated Transport still fills its own role when building the army and counts as its own unit: a Rhino taken as a Dedicated Transport is a Battleline choice and a Razorback a Special choice. It does not take the role of the unit that bought it.
+
 **Embarking & Disembarking:** Occurs in the Movement Phase before or after the transport moves. A unit cannot both embark and disembark in the same turn, and neither unit nor transport may embark/disembark in a turn it Advances. Stationary transports may embark a unit in B2B and then make a normal move (no Advance), or move normally and then embark a unit in B2B that has not moved. Disembarking units end in B2B with the transport and no further than their Movement value away.
 
 **Destroyed Transports:** The embarked unit must immediately disembark before the transport is removed, placing all models within 3” of the transport and >1” from enemies. Roll 2D6 (ignoring any 6s; ignoring both dice on doubles) and suffer that many automatic hits (S = transport’s S, AP 0, Damage 1, Blast). The unit gains 1 Rattled token. Models that cannot be placed after removing the transport and casualties fill in negative space; any remaining models >3” away are removed as casualties. Ending within 1” of an enemy immediately engages in combat.

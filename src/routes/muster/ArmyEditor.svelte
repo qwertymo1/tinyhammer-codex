@@ -63,7 +63,8 @@
 {#if army}
   <div class="total">
     <p><strong data-testid="army-total">{armyPoints(army, codex)}</strong> pts</p>
-    <p class="sub">{owners.length} {owners.length === 1 ? 'unit' : 'units'}</p>
+    <!-- Dedicated transports are units of their own for force size (they list under their unit). -->
+    <p class="sub">{army.units.length} {army.units.length === 1 ? 'unit' : 'units'}</p>
   </div>
 
   <ForceOrgPanel {army} />

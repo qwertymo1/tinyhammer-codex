@@ -3,7 +3,7 @@ import { readDataDir } from '../data/readFiles';
 import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { addUnit, newArmy, type Army } from './army';
-import { checkForceOrg, effectiveRole } from './forceOrg';
+import { checkForceOrg, effectiveRole, roleCounts } from './forceOrg';
 
 const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const build = (...ids: string[]): Army => ids.reduce((a, id) => addUnit(a, codex.units[id]), newArmy('T'));
@@ -56,12 +56,25 @@ describe('checkForceOrg', () => {
     expect(rules({ ...base, chapterTactics: ['a', 'b', 'c', 'd'] })).toContain('chapter-tactics');
   });
 
-  it('does not count a dedicated transport as a unit', () => {
-    const army = build('tactical-astartes', 'rhino-apc', 'assault-astartes');
-    army.units[1] = { ...army.units[1], dedicatedTo: army.units[0].uid };
-    // without the Rhino counted: 1 BTL vs 1 SPC is legal
+  // GM: a dedicated transport keeps its own role and counts as its own unit for force organisation.
+  const dedicate = (army: Army, transportIdx: number, ownerIdx: number): Army => {
+    army.units[transportIdx] = { ...army.units[transportIdx], dedicatedTo: army.units[ownerIdx].uid };
+    return army;
+  };
+
+  it('counts a dedicated Rhino as its own Battleline unit', () => {
+    const army = dedicate(build('tactical-astartes', 'rhino-apc', 'assault-astartes', 'assault-astartes'), 1, 0);
+    expect(roleCounts(army, codex)).toMatchObject({ BTL: 2, SPC: 2 });
     expect(rules(army)).not.toContain('special-vs-battleline');
-    const counted = build('tactical-astartes', 'assault-astartes', 'assault-astartes', 'rhino-apc');
-    expect(rules(counted)).not.toContain('special-vs-battleline');
+  });
+
+  it('counts a dedicated Razorback as a Special unit, not as the role of the unit that bought it', () => {
+    const army = dedicate(build('tactical-astartes', 'razorback-apc'), 1, 0);
+    expect(roleCounts(army, codex)).toMatchObject({ BTL: 1, SPC: 1 });
+  });
+
+  it('counts a dedicated transport towards the units each HQ needs', () => {
+    const army = dedicate(build('astartes-captain', 'tactical-astartes', 'rhino-apc'), 2, 1);
+    expect(rules(army)).not.toContain('hq-ratio');
   });
 });

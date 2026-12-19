@@ -1,22 +1,18 @@
 <script lang="ts">
   import type { Role } from '../../lib/data/types';
   import type { Army } from '../../lib/domain/army';
-  import { checkForceOrg, effectiveRole, ROLE_NAMES } from '../../lib/domain/forceOrg';
+  import { checkForceOrg, roleCounts, ROLE_NAMES } from '../../lib/domain/forceOrg';
   import { saveArmy } from '../../lib/storage/stores.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
-  import { codex, sheetOf } from './edit.svelte';
+  import { codex } from './edit.svelte';
 
   /** Force organization check (warnings only) and Chapter Tactics choice. */
   let { army }: { army: Army } = $props();
 
   const ROLES: Role[] = ['HQ', 'CMD', 'BTL', 'SPC', 'ADV'];
   const warnings = $derived(checkForceOrg(army, codex));
-  const counts = $derived.by(() => {
-    const n: Record<Role, number> = { HQ: 0, CMD: 0, BTL: 0, SPC: 0, ADV: 0 };
-    for (const u of army.units) if (!u.dedicatedTo) n[effectiveRole(sheetOf(u).sheet, army)]++;
-    return n;
-  });
+  const counts = $derived(roleCounts(army, codex));
   const tacticsChoices = Object.values(codex.units)
     .filter((u) => u.role === 'SPC' || u.role === 'ADV')
     .sort((a, b) => a.name.localeCompare(b.name));

@@ -86,6 +86,12 @@ describe('GM answers (December 2026)', () => {
     expect(codex.rules.find((r) => r.title === 'Melee Attacks')!.body).toMatch(/Unwieldy weapons, which include every Grenade, never add the model's A/);
   });
 
+  it('says a dedicated transport keeps its own role for force organisation (GM)', () => {
+    const body = codex.rules.find((r) => r.title === 'Transports & Dedicated Transports')!.body;
+    expect(body).toMatch(/a Rhino taken as a Dedicated Transport is a Battleline choice and a Razorback a Special choice/);
+    expect(body).toMatch(/does not take the role of the unit that bought it/);
+  });
+
   it('defines the weapon rules the GM supplied', () => {
     const names = codex.glossary.map((g) => g.name);
     for (const n of ['Melta X', 'Precision', 'Ammo X', 'Psychic', 'Unwieldy', 'Advantage', 'Twin']) expect(names).toContain(n);

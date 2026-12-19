@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { TACTICAL_PTS, WOUND_S5_T4 } from './expected';
 
@@ -45,4 +46,16 @@ test('with every GM question answered, the Codex home shows no open questions', 
   await expect(page.getByRole('link', { name: /Questions for the GM/ })).toHaveCount(0);
   await page.goto('#/codex/questions');
   await expect(page.getByText('No open questions right now.')).toBeVisible();
+});
+
+test('every datasheet page opens without an error', async ({ page }) => {
+  const errors: string[] = [];
+  let id = '';
+  page.on('pageerror', (e) => errors.push(`${id}: ${e.message}`));
+  const ids = readdirSync('data/factions/astartes/units').map((f) => f.replace(/\.json$/, ''));
+  for (id of ids) {
+    await page.goto(`#/codex/unit/${id}`);
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('');
+  }
+  expect(errors).toEqual([]);
 });

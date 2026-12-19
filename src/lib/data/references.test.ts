@@ -36,3 +36,29 @@ describe('reference checks', () => {
     ]);
   });
 });
+
+describe('names the screens list by (a repeat freezes the page)', () => {
+  it('flags a repeated model, wargear, list entry or weapon profile name', () => {
+    const tac = buildCodex(live, 'astartes');
+    const u = structuredClone(tac.units['tactical-astartes']);
+    u.dedicatedTransports = [];
+    u.models.push({ ...u.models[0] });
+    const profile = Object.keys(u.equipment)[0];
+    u.equipment[profile].push({ ...u.equipment[profile][0] });
+    const list = Object.keys(u.lists)[0];
+    u.lists[list].push(u.lists[list][0]);
+    const w = structuredClone(tac.weapons.find((x) => x.name === 'Plasma Gun')!);
+    w.profiles.push({ ...w.profiles[0] });
+    w.profiles[0] = { ...w.profiles[0], abilities: ['Rapid Fire', 'Rapid Fire'] };
+    u.unclear = ['Same note', 'Same note'];
+    const bad = { ...tac, units: { [u.id]: u }, weapons: [...tac.weapons.filter((x) => x.name !== 'Plasma Gun'), w] };
+    expect(referenceErrors(bad, gaps)).toEqual([
+      `astartes / tactical-astartes: model ${u.models[0].name} is listed twice`,
+      `astartes / tactical-astartes: ${profile} wargear lists ${u.equipment[profile][0].name} twice`,
+      `astartes / tactical-astartes / ${list}: ${u.lists[list][0]} is listed twice`,
+      'astartes / tactical-astartes: note "Same note" is listed twice',
+      `astartes / Plasma Gun: profile ${w.profiles[0].name} is listed twice`,
+      `astartes / Plasma Gun / ${w.profiles[0].name}: ability Rapid Fire is listed twice`,
+    ]);
+  });
+});

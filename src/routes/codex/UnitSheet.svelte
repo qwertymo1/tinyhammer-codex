@@ -104,7 +104,8 @@
     {#if unit.abilities.length}
       <h2>Abilities</h2>
       <ul class="defs">
-        {#each unit.abilities as a (a.name)}
+        <!-- Keyed by position: an ability can repeat for different profiles (Captain, Terminator Captain). -->
+        {#each unit.abilities as a, i (i)}
           <li>
             <div class="def-head"><strong>{a.name}</strong></div>
             <RichText md={a.text} />

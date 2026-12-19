@@ -26,6 +26,21 @@ test('a Hellfire Dreadnought can carry two missile launchers and still opens (GM
   expect(errors).toEqual([]);
 });
 
+test('GM changes open for a unit carrying a weapon and its twin-linked version', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /Hellfire Dreadnought/);
+  await page.getByRole('button', { name: 'Swap Dreadnought Assault Cannon' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Twin-Linked Heavy Bolter/ }).first().click();
+  await page.getByRole('button', { name: 'Add wargear' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Heavy Bolter/ }).first().click();
+  await page.getByText('GM changes').click();
+  await expect(page.locator('.gm-changes').getByText('Heavy Bolter', { exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('build an army with points, wargear swaps and force-org warnings', async ({ page }) => {
   await page.goto('#/muster');
   await page.getByRole('button', { name: 'New army' }).click();

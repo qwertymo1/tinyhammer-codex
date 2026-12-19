@@ -28,9 +28,12 @@
   const weaponRows = $derived.by(() => {
     const names = [...new Set(unit.groups.flatMap((g) => g.loadout.map((i) => i.name)))];
     const rows: { key: string; label: string; profile: WeaponProfile }[] = [];
+    const seen = new Set<string>();
     for (const n of names) {
       const w = resolveWeapon(n, codex.weapons)?.weapon;
-      if (!w) continue;
+      // Two loadout names can be one weapon ("Heavy Bolter", "Twin-Linked Heavy Bolter"): one row each.
+      if (!w || seen.has(w.name)) continue;
+      seen.add(w.name);
       w.profiles.forEach((p, i) =>
         rows.push({ key: i === 0 ? w.name : `${w.name}/${p.name}`, label: i === 0 ? w.name : `${w.name}: ${p.name}`, profile: p }),
       );

@@ -64,6 +64,18 @@ describe('GM answers (December 2026)', () => {
     expect(core.map((w) => w.name)).toContain('Close Combat Weapon');
   });
 
+  it('gives the Close Combat Weapon A 1 (GM correction)', () => {
+    expect(resolveWeapon('Close Combat Weapon', codex.weapons)?.weapon.profiles[0].attacks).toBe('1');
+  });
+
+  it('adds the weapon A to the model A in the Melee Attacks rule, with the GM example', () => {
+    const titles = codex.rules.map((s) => s.title);
+    expect(titles.indexOf('Melee Attacks')).toBe(titles.indexOf('Attack Sequence') + 1);
+    const text = codex.rules.find((s) => s.title === 'Melee Attacks')!.body;
+    expect(text).toMatch(/weapon's A plus the model's A/);
+    expect(text).toMatch(/Chainaxe \(A 3\) makes 5 attacks/);
+  });
+
   it('defines the weapon rules the GM supplied', () => {
     const names = codex.glossary.map((g) => g.name);
     for (const n of ['Melta X', 'Precision', 'Ammo X', 'Psychic', 'Unwieldy', 'Advantage', 'Twin']) expect(names).toContain(n);

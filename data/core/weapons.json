@@ -7,7 +7,7 @@
       {
         "name": "Close Combat Weapon",
         "range": "1”",
-        "attacks": "+0",
+        "attacks": "1",
         "type": "Melee",
         "hit": 0,
         "ap": 0,

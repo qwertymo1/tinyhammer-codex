@@ -160,3 +160,22 @@ test('wargear from an x2 option costs double and stays marked after a reload', a
   await expect(page.getByTestId('army-total')).toHaveText(CAPTAIN_X2_SWORD);
   await expect(page.getByRole('button', { name: /^Power Sword\s*x2/ })).toBeVisible();
 });
+
+test('an army can be deleted straight from the army list, after a confirm (GM report)', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army', exact: true }).click();
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army', exact: true }).click();
+  await page.goto('#/muster');
+  const rows = page.getByRole('link', { name: /^New army/ });
+  await expect(rows).toHaveCount(2);
+  await page.getByRole('button', { name: 'Delete New army' }).first().click();
+  await expect(page.getByRole('dialog')).toContainText('Delete “New army”? It has 0 units. This cannot be undone.');
+  await page.getByRole('dialog').getByRole('button', { name: 'Keep it' }).click();
+  await expect(rows).toHaveCount(2);
+  await page.getByRole('button', { name: 'Delete New army' }).first().click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete army' }).click();
+  await expect(rows).toHaveCount(1);
+  await page.reload();
+  await expect(rows).toHaveCount(1);
+});

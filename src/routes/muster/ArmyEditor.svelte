@@ -54,7 +54,7 @@
 
 {#snippet actions()}
   <button type="button" class="btn btn-quiet" aria-label="Army options" onclick={() => (menu = true)}>
-    <Icon name="share" />
+    <Icon name="more" />
   </button>
 {/snippet}
 

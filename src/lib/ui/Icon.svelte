@@ -13,6 +13,7 @@
     | 'alert'
     | 'trash'
     | 'share'
+    | 'more'
     | 'dice';
 
   let { name, size = 24, label }: { name: IconName; size?: number; label?: string } = $props();
@@ -74,6 +75,8 @@
   {:else if name === 'share'}
     <path d="M12 15V4M7.5 8.5L12 4l4.5 4.5" />
     <path d="M5 13v6.5h14V13" />
+  {:else if name === 'more'}
+    <path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" />
   {:else if name === 'dice'}
     <path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z" />
     <path d="M4 7.4l8 4.6 8-4.6M12 12v9.2" />

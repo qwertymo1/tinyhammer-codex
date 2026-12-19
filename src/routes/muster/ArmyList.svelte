@@ -3,7 +3,9 @@
   import { armyPoints } from '../../lib/domain/points';
   import { href } from '../../lib/router';
   import { importArmy } from '../../lib/storage/share';
-  import { armies, saveArmy } from '../../lib/storage/stores.svelte';
+  import { armies, deleteArmy, saveArmy } from '../../lib/storage/stores.svelte';
+  import type { Army } from '../../lib/domain/army';
+  import Icon from '../../lib/ui/Icon.svelte';
   import Frame from '../../lib/ui/Frame.svelte';
   import Header from '../../lib/ui/Header.svelte';
   import Scene from '../../lib/ui/Scene.svelte';
@@ -13,6 +15,8 @@
 
   const list = $derived([...armies.value].sort((a, b) => b.updatedAt - a.updatedAt));
   let importing = $state(false);
+  /** The army waiting on a delete confirm. */
+  let deleting = $state<Army | null>(null);
   let code = $state('');
   let error = $state('');
 
@@ -52,11 +56,14 @@
     <h2 class="section-title">Your armies</h2>
     <ul class="rows">
       {#each list as a (a.id)}
-        <li>
+        <li class="army">
           <a href={href('muster', a.id)}>
             <span class="name">{a.name}<span class="sub">{a.units.length} {a.units.length === 1 ? 'unit' : 'units'}</span></span>
             <span class="pts">{armyPoints(a, loadCodex(a.faction))} pts</span>
           </a>
+          <button type="button" class="delete" aria-label="Delete {a.name}" onclick={() => (deleting = a)}>
+            <Icon name="trash" size={20} />
+          </button>
         </li>
       {/each}
     </ul>
@@ -81,6 +88,25 @@
   </ul>
 </Sheet>
 
+<Sheet open={!!deleting} title="Delete army" onclose={() => (deleting = null)}>
+  {#if deleting}
+    <p class="confirm">
+      Delete “{deleting.name}”? It has {deleting.units.length} {deleting.units.length === 1 ? 'unit' : 'units'}. This cannot be undone.
+    </p>
+    <div class="confirm-actions">
+      <button
+        type="button"
+        class="btn btn-danger"
+        onclick={() => {
+          if (deleting) deleteArmy(deleting.id);
+          deleting = null;
+        }}><Icon name="trash" size={20} />Delete army</button
+      >
+      <button type="button" class="btn btn-quiet" onclick={() => (deleting = null)}>Keep it</button>
+    </div>
+  {/if}
+</Sheet>
+
 <Sheet open={importing} title="Import army" onclose={() => (importing = false)}>
   <label class="label" for="import-code">Paste the code a friend shared with you</label>
   <textarea id="import-code" class="field code" rows="5" bind:value={code} placeholder="THC1:…"></textarea>
@@ -89,6 +115,33 @@
 </Sheet>
 
 <style>
+  .army {
+    display: flex;
+  }
+  .army > a {
+    flex: 1;
+    min-width: 0;
+  }
+  .delete {
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    border: 0;
+    border-bottom: 1px solid var(--iron-line);
+    background: none;
+    color: var(--bone-muted);
+  }
+  .delete:active {
+    background: var(--iron-3);
+    color: var(--crimson-text);
+  }
+  .confirm {
+    margin-bottom: var(--space-3);
+  }
+  .confirm-actions {
+    display: grid;
+    gap: var(--space-2);
+  }
   .name {
     display: grid;
     font-weight: 700;

@@ -12,7 +12,7 @@
     splitGroup,
     type ArmyUnit,
   } from '../../lib/domain/army';
-  import { ROLE_NAMES } from '../../lib/domain/forceOrg';
+  import { effectiveRole, ROLE_NAMES } from '../../lib/domain/forceOrg';
   import { armyPoints, unitPoints } from '../../lib/domain/points';
   import { href } from '../../lib/router';
   import { saveArmy } from '../../lib/storage/stores.svelte';
@@ -34,6 +34,7 @@
   const counts = $derived(unit ? profileCounts(unit) : {});
   const owner = $derived(unit?.dedicatedTo ? army?.units.find((u) => u.uid === unit.dedicatedTo) : undefined);
   const transports = $derived(army?.units.filter((u) => u.dedicatedTo === uid) ?? []);
+  const modelTotal = $derived(unit ? unit.groups.reduce((s, g) => s + g.count, 0) : 0);
   const transportSheets = $derived((sheet?.dedicatedTransports ?? []).map((id) => codex.units[id]).filter(Boolean));
   const ROLES: Role[] = ['HQ', 'CMD', 'BTL', 'SPC', 'ADV'];
 
@@ -96,7 +97,10 @@
       <p class="note"><Badge kind="warn" text="No longer in the codex" /> This unit uses the datasheet saved when it was added.</p>
     {/if}
     {#if owner}
-      <p class="note">Dedicated transport for <a href={href('muster', armyId, 'unit', owner.uid)}>{unitName(owner)}</a>. It does not count toward force organization.</p>
+      <p class="note">
+        Dedicated transport for <a href={href('muster', armyId, 'unit', owner.uid)}>{unitName(owner)}</a>. It counts as its own
+        {ROLE_NAMES[effectiveRole(sheet, army)]} unit for force organization.
+      </p>
     {/if}
 
     <label class="field-label">
@@ -199,8 +203,12 @@
           {/each}
         </ul>
       {/if}
+      {#if !transports.length && sheet.dedicatedTransportMaxModels !== undefined && modelTotal > sheet.dedicatedTransportMaxModels}
+        <p class="note">Only a unit of {sheet.dedicatedTransportMaxModels} may take a Dedicated Transport.</p>
+      {/if}
+      <!-- A unit may take only 1 Dedicated Transport: the choices go once it has one. -->
       <div class="transport-add">
-        {#each transportSheets as ts (ts.id)}
+        {#each transports.length || (sheet.dedicatedTransportMaxModels !== undefined && modelTotal > sheet.dedicatedTransportMaxModels) ? [] : transportSheets as ts (ts.id)}
           <button type="button" class="btn" onclick={() => saveArmy(attachTransport(army, unit.uid, ts))}>
             <Icon name="plus" size={18} />Add {ts.name}
           </button>

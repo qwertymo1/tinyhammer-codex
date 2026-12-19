@@ -89,5 +89,9 @@
       "Hurricane Bolter",
       "Seismic Hammer & Storm Bolter"
     ]
-  }
+  },
+  "dedicatedTransports": [
+    "drop-pod"
+  ],
+  "dedicatedTransportMaxModels": 1
 }

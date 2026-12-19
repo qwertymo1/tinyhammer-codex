@@ -11,7 +11,8 @@ export interface FoWarning {
     | 'command-points'
     | 'duplicates'
     | 'limit'
-    | 'chapter-tactics';
+    | 'chapter-tactics'
+    | 'transports';
   message: string;
 }
 
@@ -81,6 +82,16 @@ export function checkForceOrg(army: Army, codex: Codex): FoWarning[] {
     if (count > cap) out.push({ rule: 'duplicates', message: `${sheet.name} is taken ${count} times; the maximum is ${cap}.` });
     if (sheet.limit !== undefined && count > sheet.limit)
       out.push({ rule: 'limit', message: `${sheet.name} is limited to ${sheet.limit} per army (taken ${count}).` });
+  }
+
+  for (const { u, sheet } of counted) {
+    const carried = army.units.filter((t) => t.dedicatedTo === u.uid).length;
+    if (carried > 1)
+      out.push({ rule: 'transports', message: `${sheet.name} has ${carried} dedicated transports; a unit may take only 1.` });
+    const models = u.groups.reduce((s, g) => s + g.count, 0);
+    const max = sheet.dedicatedTransportMaxModels;
+    if (carried > 0 && max !== undefined && models > max)
+      out.push({ rule: 'transports', message: `${sheet.name} has ${models} models; only a unit of ${max} may take a Dedicated Transport.` });
   }
 
   if (army.chapterTactics.length > 3)

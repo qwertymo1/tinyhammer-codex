@@ -102,6 +102,14 @@ describe('army edits', () => {
     expect(army.units[1].dedicatedTo).toBe(owner);
   });
 
+  it('gives a unit at most one dedicated transport ("may take 1 Dedicated Transport")', () => {
+    let army = addUnit(newArmy('T'), codex.units['tactical-astartes']);
+    const owner = army.units[0].uid;
+    army = attachTransport(army, owner, codex.units['rhino-apc']);
+    const again = attachTransport(army, owner, codex.units['razorback-apc']);
+    expect(again.units.map((u) => u.sheetId)).toEqual(['tactical-astartes', 'rhino-apc']);
+  });
+
   it('removes a unit together with its dedicated transports', () => {
     let army = addUnit(newArmy('T'), codex.units['tactical-astartes']);
     army = addUnit(army, codex.units['assault-astartes']);

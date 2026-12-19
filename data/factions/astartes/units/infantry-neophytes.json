@@ -141,5 +141,8 @@
       "Scout Sniper Rifle",
       "Volkite Charger"
     ]
-  }
+  },
+  "dedicatedTransports": [
+    "land-speeder-storm"
+  ]
 }

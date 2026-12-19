@@ -41,6 +41,19 @@ test('GM changes open for a unit carrying a weapon and its twin-linked version',
   expect(errors).toEqual([]);
 });
 
+test('a unit takes one dedicated transport, which keeps its own role (GM ruling)', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /^Tactical Astartes/);
+  await page.getByRole('button', { name: 'Add Rhino APC' }).click();
+  await expect(page.getByRole('button', { name: /^Add (Rhino APC|Razorback APC|Drop Pod)/ })).toHaveCount(0);
+  await page.getByRole('link', { name: /Rhino APC/ }).click();
+  await expect(page.getByText('It counts as its own Battleline unit for force organization.')).toBeVisible();
+  await page.getByRole('link', { name: 'Back' }).click();
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page.getByText('Dedicated transport · Battleline')).toBeVisible();
+});
+
 test('build an army with points, wargear swaps and force-org warnings', async ({ page }) => {
   await page.goto('#/muster');
   await page.getByRole('button', { name: 'New army' }).click();

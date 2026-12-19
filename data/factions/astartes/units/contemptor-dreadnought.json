@@ -151,5 +151,9 @@
       "Twin-Linked Missile Launcher",
       "Twin-Linked Volkite Culverin"
     ]
-  }
+  },
+  "dedicatedTransports": [
+    "drop-pod"
+  ],
+  "dedicatedTransportMaxModels": 1
 }

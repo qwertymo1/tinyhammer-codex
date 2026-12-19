@@ -74,6 +74,8 @@ export interface Datasheet {
   factionKeywords: string[];
   lists: Record<string, string[]>;
   dedicatedTransports?: string[];
+  /** Only a unit of at most this many models may take a dedicated transport ("If this unit only includes 1 model"). */
+  dedicatedTransportMaxModels?: number;
   unclear?: string[];
 }
 

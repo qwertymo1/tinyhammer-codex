@@ -145,5 +145,9 @@
       "Twin-Linked Lascannon",
       "Twin-Linked Missile Launcher"
     ]
-  }
+  },
+  "dedicatedTransports": [
+    "drop-pod"
+  ],
+  "dedicatedTransportMaxModels": 1
 }

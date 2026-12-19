@@ -96,7 +96,7 @@
               <a href={href('muster', army.id, 'unit', t.uid)}>
                 <span class="unit">
                   <span class="name">{unitName(t)}</span>
-                  <span class="sub">Dedicated transport</span>
+                  <span class="sub">Dedicated transport · {ROLE_NAMES[effectiveRole(sheetOf(t).sheet, army)]}</span>
                 </span>
                 <span class="pts">{unitPoints(t, codex).total}</span>
               </a>

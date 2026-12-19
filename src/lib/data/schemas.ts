@@ -55,6 +55,7 @@ export const DatasheetSchema = z
     factionKeywords: z.array(str),
     lists: z.record(str, z.array(str)),
     dedicatedTransports: z.array(str).optional(),
+    dedicatedTransportMaxModels: z.number().int().positive().optional(),
     unclear: z.array(str).optional(),
   })
   .strict();

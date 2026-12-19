@@ -92,6 +92,14 @@ describe('GM answers (December 2026)', () => {
     expect(body).toMatch(/does not take the role of the unit that bought it/);
   });
 
+  it('offers every dedicated transport a datasheet option names', () => {
+    for (const id of ['castraferrum-dreadnought', 'contemptor-dreadnought', 'hellfire-dreadnought', 'ironclad-dreadnought']) {
+      expect(codex.units[id].dedicatedTransports, id).toEqual(['drop-pod']);
+      expect(codex.units[id].dedicatedTransportMaxModels, id).toBe(1);
+    }
+    expect(codex.units['infantry-neophytes'].dedicatedTransports).toEqual(['land-speeder-storm']);
+  });
+
   it('defines the weapon rules the GM supplied', () => {
     const names = codex.glossary.map((g) => g.name);
     for (const n of ['Melta X', 'Precision', 'Ammo X', 'Psychic', 'Unwieldy', 'Advantage', 'Twin']) expect(names).toContain(n);

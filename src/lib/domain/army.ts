@@ -253,8 +253,12 @@ export function setWeaponOverride<K extends keyof WeaponProfile>(
   return { ...unit, weaponOverrides: all };
 }
 
-/** Adds a dedicated transport for a unit; it does not count toward force organization. */
+/**
+ * Adds a dedicated transport for a unit (a unit may take only 1; a second is refused). The
+ * transport is a unit of its own with its own role for force organization.
+ */
 export function attachTransport(army: Army, ownerUid: string, transport: Datasheet): Army {
+  if (army.units.some((u) => u.dedicatedTo === ownerUid)) return army;
   return { ...army, units: [...army.units, { ...newUnit(transport), dedicatedTo: ownerUid }], updatedAt: Date.now() };
 }
 

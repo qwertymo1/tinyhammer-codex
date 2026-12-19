@@ -16,3 +16,10 @@ test('works offline once installed: Codex renders and search works', async ({ pa
   await expect(page.getByRole('link', { name: /Plasma Gun/ }).first()).toBeVisible();
   await context.setOffline(false);
 });
+
+test('no update bar on a fresh load (it appears only when a newer version is waiting)', async ({ page }) => {
+  await page.goto('./');
+  await page.waitForFunction(() => navigator.serviceWorker?.ready.then(() => true));
+  await expect(page.getByRole('heading', { name: 'Codex' }).first()).toBeVisible();
+  await expect(page.getByTestId('update-bar')).toHaveCount(0);
+});

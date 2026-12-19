@@ -3,6 +3,7 @@
   import './styles/base.css';
   import { parseRoute, type Route } from './lib/router';
   import TabBar from './lib/ui/TabBar.svelte';
+  import UpdateBar from './lib/ui/UpdateBar.svelte';
   import Codex from './routes/codex/Codex.svelte';
   import Muster from './routes/muster/Muster.svelte';
   import Battle from './routes/battle/Battle.svelte';
@@ -62,6 +63,7 @@
     </main>
   {/key}
 </div>
+<UpdateBar />
 <TabBar current={route.tab} />
 
 <style>

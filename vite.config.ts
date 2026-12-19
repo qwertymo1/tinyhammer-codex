@@ -26,7 +26,8 @@ export default defineConfig({
     validateData(),
     svelte(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // A new version waits until the player taps Reload (UpdateBar), so it never swaps mid-game.
+      registerType: 'prompt',
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
         name: 'Tinyhammer Codex',

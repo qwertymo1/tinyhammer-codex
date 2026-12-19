@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { loadCodex } from '../data/codex';
+  import { activeCodex } from '../data/active.svelte';
   import { resolveWeapon } from '../data/weapons';
   import Badge from './Badge.svelte';
   import Sheet from './Sheet.svelte';
@@ -7,7 +7,7 @@
 
   /** Opens the profile for a weapon name as written on a datasheet; null keeps it closed. */
   let { name, onclose }: { name: string | null; onclose: () => void } = $props();
-  const found = $derived(name ? resolveWeapon(name, loadCodex().weapons) : undefined);
+  const found = $derived(name ? resolveWeapon(name, activeCodex().weapons) : undefined);
 </script>
 
 <Sheet open={!!name} title={name ?? ''} {onclose}>

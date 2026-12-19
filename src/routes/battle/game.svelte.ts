@@ -1,10 +1,10 @@
-import { loadCodex } from '../../lib/data/codex';
+import { codex } from '../../lib/data/active.svelte';
 import { resolveSheet, type ArmyUnit } from '../../lib/domain/army';
 import type { GameState } from '../../lib/domain/battle';
 import { href } from '../../lib/router';
 import { games, saveGame } from '../../lib/storage/stores.svelte';
 
-export const codex = loadCodex();
+export { codex };
 
 /** The game as a plain object (domain functions structuredClone their input). */
 export function findGame(id: string): GameState | undefined {

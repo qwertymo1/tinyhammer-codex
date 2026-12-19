@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { loadCodex } from '../../lib/data/codex';
+  import { activeCodex } from '../../lib/data/active.svelte';
   import type { Datasheet, Role } from '../../lib/data/types';
   import { ROLE_NAMES } from '../../lib/domain/forceOrg';
   import { href } from '../../lib/router';
@@ -8,7 +8,7 @@
   import JumpBar from './JumpBar.svelte';
 
   const ROLES: Role[] = ['HQ', 'CMD', 'BTL', 'SPC', 'ADV'];
-  const units = Object.values(loadCodex().units).sort((a, b) => a.name.localeCompare(b.name));
+  const units = Object.values(activeCodex().units).sort((a, b) => a.name.localeCompare(b.name));
   const byRole = (r: Role): Datasheet[] => units.filter((u) => u.role === r);
 </script>
 

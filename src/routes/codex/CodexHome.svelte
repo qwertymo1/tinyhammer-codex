@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { loadCodex } from '../../lib/data/codex';
+  import { active, codex } from '../../lib/data/active.svelte';
+  import { settings } from '../../lib/storage/stores.svelte';
   import { href } from '../../lib/router';
   import { GLOSSARY_CHAPTERS, search, type HitKind } from '../../lib/domain/search';
   import Header from '../../lib/ui/Header.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import { chapters, codexUi, searchIndex } from './state.svelte';
 
-  const codex = loadCodex();
   const hits = $derived(search(searchIndex(), codexUi.query));
   const searching = $derived(codexUi.query.trim().length > 0);
   const KIND: Record<HitKind, string> = {
@@ -16,10 +16,18 @@
     weapon: 'Weapon',
     stratagem: 'Stratagem',
   };
-  const glossaryKinds = (Object.keys(GLOSSARY_CHAPTERS) as (keyof typeof GLOSSARY_CHAPTERS)[])
-    .map((k) => ({ kind: k, title: GLOSSARY_CHAPTERS[k], count: codex.glossary.filter((g) => g.kind === k).length }))
-    .filter((g) => g.count > 0);
-  const questionCount = (codex.questions.match(/^\d+\.\s/gm) ?? []).length;
+  const glossaryKinds = $derived(
+    (Object.keys(GLOSSARY_CHAPTERS) as (keyof typeof GLOSSARY_CHAPTERS)[])
+      .map((k) => ({ kind: k, title: GLOSSARY_CHAPTERS[k], count: codex.glossary.filter((g) => g.kind === k).length }))
+      .filter((g) => g.count > 0),
+  );
+  const questionCount = $derived((codex.questions.match(/^\d+\.\s/gm) ?? []).length);
+
+  /** Shows another army's codex; remembered for next time. */
+  function pickFaction(id: string) {
+    settings.value = { ...settings.value, codexFaction: id };
+    active.faction = id;
+  }
 </script>
 
 <Header title="Codex" />
@@ -43,6 +51,16 @@
     {/if}
   </label>
 </div>
+
+{#if codex.factions.length > 1}
+  <div class="factions" role="group" aria-label="Army codex">
+    {#each codex.factions as f (f.id)}
+      <button type="button" class:on={f.id === codex.faction.id} aria-pressed={f.id === codex.faction.id} onclick={() => pickFaction(f.id)}>
+        {f.name}
+      </button>
+    {/each}
+  </div>
+{/if}
 
 {#if searching}
   {#if hits.length}
@@ -99,6 +117,26 @@
 {/if}
 
 <style>
+  .factions {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding: 0 var(--space-4) var(--space-3);
+  }
+  .factions button {
+    flex: none;
+    min-height: var(--tap);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--iron-line);
+    border-radius: 999px;
+    background: none;
+    color: var(--bone-muted);
+    font-weight: 700;
+  }
+  .factions button.on {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
   /* The table-side lookups sit between hairline parchment rules. */
   .quick {
     border-top: 1px solid var(--parchment-line);

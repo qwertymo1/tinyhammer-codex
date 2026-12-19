@@ -5,6 +5,7 @@
   import { href } from '../../lib/router';
   import { armies, settings } from '../../lib/storage/stores.svelte';
   import Header from '../../lib/ui/Header.svelte';
+  import { loadCodex } from '../../lib/data/codex';
   import { codex, go, save } from './game.svelte';
 
   const list = $derived([...armies.value].sort((a, b) => b.updatedAt - a.updatedAt));
@@ -15,7 +16,8 @@
 
   function start() {
     if (!chosen) return;
-    const game = newGame($state.snapshot(chosen) as Army, codex, missionId || null);
+    const army = $state.snapshot(chosen) as Army;
+    const game = newGame(army, loadCodex(army.faction), missionId || null);
     save(game);
     go(game.id);
   }
@@ -31,7 +33,7 @@
         <label class="choice" class:on={chosen?.id === a.id}>
           <input type="radio" name="army" value={a.id} checked={chosen?.id === a.id} onchange={() => (armyId = a.id)} />
           <span class="name">{a.name}</span>
-          <span class="meta">{armyPoints(a, codex)} pts · {a.units.length} units</span>
+          <span class="meta">{armyPoints(a, loadCodex(a.faction))} pts · {a.units.length} units</span>
         </label>
       {/each}
     </fieldset>

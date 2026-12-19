@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { loadCodex } from '../../lib/data/codex';
+  import { activeCodex } from '../../lib/data/active.svelte';
   import { href } from '../../lib/router';
   import Header from '../../lib/ui/Header.svelte';
   import { scrollToId } from './state.svelte';
 
   let { target }: { target?: string } = $props();
-  const stratagems = loadCodex().stratagems;
+  const stratagems = activeCodex().stratagems;
   onMount(() => scrollToId(target));
 </script>
 

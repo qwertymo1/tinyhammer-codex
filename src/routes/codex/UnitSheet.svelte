@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { loadCodex } from '../../lib/data/codex';
+  import { codex } from '../../lib/data/active.svelte';
   import { resolveWeapon } from '../../lib/data/weapons';
   import { ROLE_NAMES } from '../../lib/domain/forceOrg';
   import { href } from '../../lib/router';
@@ -11,7 +11,6 @@
   import { basePoints } from './units';
 
   let { id }: { id: string } = $props();
-  const codex = loadCodex();
   const unit = $derived(codex.units[id]);
   let weapon: string | null = $state(null);
 

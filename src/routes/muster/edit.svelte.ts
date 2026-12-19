@@ -1,10 +1,10 @@
-import { loadCodex } from '../../lib/data/codex';
+import { codex } from '../../lib/data/active.svelte';
 import type { Datasheet } from '../../lib/data/types';
 import { replaceUnit, resolveSheet, type Army, type ArmyUnit } from '../../lib/domain/army';
 import { href } from '../../lib/router';
 import { armies, saveArmy } from '../../lib/storage/stores.svelte';
 
-export const codex = loadCodex();
+export { codex };
 
 export const isCustom = (u: ArmyUnit) => u.sheetId.startsWith('custom:');
 

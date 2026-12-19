@@ -8,16 +8,31 @@
   import Battle from './routes/battle/Battle.svelte';
   import Settings from './routes/settings/Settings.svelte';
   import { armies, games, settings } from './lib/storage/stores.svelte';
+  import { active } from './lib/data/active.svelte';
+  import { factionFor } from './lib/domain/faction';
+
+  /** Points the screens at the right army's codex before they render. */
+  function setFaction(r: Route) {
+    active.faction = factionFor(r, {
+      armies: armies.value,
+      games: games.value,
+      codexFaction: settings.value.codexFaction ?? 'astartes',
+    });
+  }
 
   const storageError = $derived(armies.error ?? games.error ?? settings.error);
   const notices = $derived([armies.notice, games.notice].filter(Boolean));
   let dismissed = $state(false);
 
-  let route: Route = $state(parseRoute(location.hash));
+  const initial = parseRoute(location.hash);
+  setFaction(initial);
+  let route: Route = $state(initial);
 
   $effect(() => {
     const onHash = () => {
-      route = parseRoute(location.hash);
+      const next = parseRoute(location.hash);
+      setFaction(next);
+      route = next;
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onHash);

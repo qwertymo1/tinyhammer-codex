@@ -1,7 +1,7 @@
 <script lang="ts">
   import { marked } from 'marked';
   import type { GlossaryEntry } from '../data/types';
-  import { loadCodex } from '../data/codex';
+  import { activeCodex } from '../data/active.svelte';
   import Sheet from './Sheet.svelte';
 
   /**
@@ -10,7 +10,8 @@
    */
   let { md, exclude, link = true }: { md: string; exclude?: string; link?: boolean } = $props();
 
-  const glossary = loadCodex().glossary;
+  // Rich text is rebuilt on every navigation, and the faction only changes by navigating or from Codex home.
+  const glossary = activeCodex().glossary;
   const html = $derived(marked.parse(md, { async: false, gfm: true }) as string);
   let open: GlossaryEntry | null = $state(null);
 

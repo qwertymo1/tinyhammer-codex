@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { Weapon } from '../data/types';
-  import { loadCodex } from '../data/codex';
+  import { codex } from '../data/active.svelte';
   import { weaponCost } from '../domain/points';
   import AbilityChip from './AbilityChip.svelte';
   import { signed } from './format';
 
   /** A weapon's cost and every profile, with tappable abilities. */
   let { weapon, twinLinked = false }: { weapon: Weapon; twinLinked?: boolean } = $props();
-  const codex = loadCodex();
   const cost = $derived(weaponCost((twinLinked ? 'Twin-Linked ' : '') + weapon.name, codex));
   const tl = $derived(weaponCost('Twin-Linked ' + weapon.name, codex));
 </script>

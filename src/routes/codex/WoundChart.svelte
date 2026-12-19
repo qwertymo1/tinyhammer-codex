@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { loadCodex } from '../../lib/data/codex';
+  import { activeCodex } from '../../lib/data/active.svelte';
   import { woundTarget } from '../../lib/domain/rules';
   import { href } from '../../lib/router';
   import Header from '../../lib/ui/Header.svelte';
   import Stepper from '../../lib/ui/Stepper.svelte';
   import { codexUi } from './state.svelte';
 
-  const chart = loadCodex().woundChart;
+  const chart = activeCodex().woundChart;
   const N = Array.from({ length: 20 }, (_, i) => i + 1);
   const result = $derived(woundTarget(chart, codexUi.s, codexUi.t));
   const cell = (v: number | null) => (v === null ? '–' : `${v}+`);

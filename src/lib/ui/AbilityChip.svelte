@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { loadCodex } from '../data/codex';
+  import { activeCodex } from '../data/active.svelte';
   import { findGlossary } from '../domain/rules';
   import Badge from './Badge.svelte';
 
   /** A weapon or unit ability. Tap to read its rule inline; undefined abilities say so. */
   let { text }: { text: string } = $props();
-  const entry = $derived(findGlossary(text, loadCodex().glossary));
+  const entry = $derived(findGlossary(text, activeCodex().glossary));
   let open = $state(false);
 </script>
 

@@ -5,6 +5,8 @@ import { readArmies, readGames } from './schemas';
 
 export interface Settings {
   lastArmyId: string | null;
+  /** The army whose codex the Codex tab shows. */
+  codexFaction?: string;
 }
 
 const parseSettings = (raw: unknown) =>

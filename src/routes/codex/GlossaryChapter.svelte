@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { loadCodex } from '../../lib/data/codex';
+  import { activeCodex } from '../../lib/data/active.svelte';
   import type { GlossaryEntry } from '../../lib/data/types';
   import { GLOSSARY_CHAPTERS } from '../../lib/domain/search';
   import { href } from '../../lib/router';
@@ -11,7 +11,7 @@
   let { kind, target }: { kind: string; target?: string } = $props();
   const title = $derived(GLOSSARY_CHAPTERS[kind as GlossaryEntry['kind']] ?? 'Glossary');
   const entries = $derived(
-    loadCodex()
+    activeCodex()
       .glossary.filter((g) => g.kind === kind)
       .sort((a, b) => a.name.localeCompare(b.name)),
   );

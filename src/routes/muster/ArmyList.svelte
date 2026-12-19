@@ -6,15 +6,26 @@
   import { armies, saveArmy } from '../../lib/storage/stores.svelte';
   import Header from '../../lib/ui/Header.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
-  import { codex, go } from './edit.svelte';
+  import { loadCodex, loadFactions } from '../../lib/data/codex';
+  import { go } from './edit.svelte';
 
   const list = $derived([...armies.value].sort((a, b) => b.updatedAt - a.updatedAt));
   let importing = $state(false);
   let code = $state('');
   let error = $state('');
 
-  function create() {
-    const army = newArmy('New army');
+  const factions = loadFactions();
+  let choosing = $state(false);
+
+  /** One army type: create straight away; several: ask which codex first. */
+  function startNew() {
+    if (factions.length > 1) choosing = true;
+    else create(factions[0]?.id ?? 'astartes');
+  }
+
+  function create(faction: string) {
+    choosing = false;
+    const army = newArmy('New army', faction);
     saveArmy(army);
     go(army.id);
   }
@@ -39,7 +50,7 @@
       <li>
         <a href={href('muster', a.id)}>
           <span class="name">{a.name}<span class="sub">{a.units.length} {a.units.length === 1 ? 'unit' : 'units'}</span></span>
-          <span class="pts">{armyPoints(a, codex)} pts</span>
+          <span class="pts">{armyPoints(a, loadCodex(a.faction))} pts</span>
         </a>
       </li>
     {/each}
@@ -52,9 +63,17 @@
 {/if}
 
 <div class="actions">
-  <button type="button" class="btn btn-primary" onclick={create}>New army</button>
+  <button type="button" class="btn btn-primary" onclick={startNew}>New army</button>
   <button type="button" class="btn" onclick={() => ((importing = true), (code = ''), (error = ''))}>Import army code</button>
 </div>
+
+<Sheet open={choosing} title="Which army?" onclose={() => (choosing = false)}>
+  <ul class="rows">
+    {#each factions as f (f.id)}
+      <li><button type="button" onclick={() => create(f.id)}>{f.name}</button></li>
+    {/each}
+  </ul>
+</Sheet>
 
 <Sheet open={importing} title="Import army" onclose={() => (importing = false)}>
   <label class="label" for="import-code">Paste the code a friend shared with you</label>

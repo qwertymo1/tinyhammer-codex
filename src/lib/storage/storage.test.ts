@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
 import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
-import { addUnit, newArmy } from '../domain/army';
+import { addUnit, newArmy, swapItem } from '../domain/army';
+import { unitPoints } from '../domain/points';
 import { persisted, safeStorage, STORAGE_ERROR } from './persist.svelte';
 import { exportArmy, importArmy } from './share';
 import { parseArmies, readArmies, readGames } from './schemas';
@@ -42,6 +43,16 @@ describe('share codes', () => {
     expect(r.army.units[1].dedicatedTo).toBe(r.army.units[0].uid);
     expect(r.army.name).toBe('Ultra');
     expect(r.army.units.map((u) => u.groups)).toEqual(army.units.map((u) => u.groups));
+  });
+
+  it('keeps x2 picks and their original item, so the imported army costs the same', () => {
+    const a = addUnit(newArmy('Captain'), codex.units['astartes-captain']);
+    a.units[0] = swapItem(a.units[0], 0, 'Boltgun', 'Power Sword', { doubled: true });
+    const r = importArmy(exportArmy(a));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.army.units[0].groups[0].loadout).toEqual(a.units[0].groups[0].loadout);
+    expect(r.army.units[0].groups[0].loadout.find((i) => i.name === 'Power Sword')).toMatchObject({ doubled: 1, replaces: 'Boltgun' });
+    expect(unitPoints(r.army.units[0], codex).total).toBe(unitPoints(a.units[0], codex).total);
   });
 
   it('accepts raw JSON too', () => {

@@ -65,8 +65,9 @@ searchable section.
 ### Points rules the app applies
 
 - **x2 options.** An option line on a datasheet with `"costNote": "x2"` doubles the cost of
-  wargear taken through it (picked from a list that line names), unless it is the model's original
-  equipment. The pick shows an **x2** tag; swapping back to the original gear costs nothing extra.
+  wargear taken through it (picked from a list that line names). The pick shows an **x2** tag.
+  Swapping back to the item that slot started with costs nothing extra; another copy of gear the
+  model already carries elsewhere, taken through x2, is still doubled.
 - **Twin-Linked X** costs the weapon's `tlCost`, or 1.5× its cost rounded down, and re-rolls
   failed hits. **Twin X** costs double and doubles the attacks of a ranged weapon. Neither needs
   its own entry in `weapons.json`: the app finds X.

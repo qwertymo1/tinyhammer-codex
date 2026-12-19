@@ -41,6 +41,7 @@
   });
 </script>
 
+<div class="status-scrim" aria-hidden="true"></div>
 <div class="shell">
   {#if storageError}<p class="banner" role="alert">{storageError}</p>{/if}
   {#if notices.length && !dismissed}
@@ -67,8 +68,19 @@
 <TabBar current={route.tab} />
 
 <style>
+  /* Behind the phone's status bar on an installed iPhone (viewport-fit=cover): scenes and
+     headers start below it, and nothing scrolls under the clock. */
+  .status-scrim {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 30;
+    height: var(--safe-top);
+    background: var(--iron-1);
+  }
   .shell {
     min-height: 100dvh;
+    padding-top: var(--safe-top);
     padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-5));
   }
   .banner {

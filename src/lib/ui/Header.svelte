@@ -16,13 +16,13 @@
 <style>
   header {
     position: sticky;
-    top: 0;
+    top: var(--safe-top);
     z-index: 10;
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: calc(var(--header-h) + var(--safe-top));
-    padding: var(--safe-top) var(--space-2) 0 var(--space-4);
+    min-height: var(--header-h);
+    padding: 0 var(--space-2) 0 var(--space-4);
     border-bottom: 1px solid var(--iron-line);
     background: var(--iron-1);
   }

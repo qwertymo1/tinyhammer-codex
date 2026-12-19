@@ -65,6 +65,7 @@
 <Header title="Settings" />
 
 <div class="page">
+  <Frame>
   <section aria-labelledby="import-h">
     <h2 id="import-h" class="section-title">Import an army</h2>
     <p class="help">Paste a share code from another player, or pick an army file.</p>
@@ -77,6 +78,7 @@
       </label>
     </div>
   </section>
+  </Frame>
 
   <Frame>
   <section aria-labelledby="backup-h">

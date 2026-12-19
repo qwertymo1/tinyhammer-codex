@@ -4,7 +4,7 @@ export class Grid {
   constructor(
     readonly w: number,
     readonly h: number,
-    fill = '.',
+    fill = ".",
   ) {
     this.cells = Array.from({ length: h }, () => Array<string>(w).fill(fill));
   }
@@ -12,10 +12,11 @@ export class Grid {
     if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.cells[y][x] = c;
   }
   get(x: number, y: number): string {
-    return this.cells[y]?.[x] ?? '.';
+    return this.cells[y]?.[x] ?? ".";
   }
   rect(x: number, y: number, w: number, h: number, c: string) {
-    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, c);
+    for (let j = y; j < y + h; j++)
+      for (let i = x; i < x + w; i++) this.set(i, j, c);
   }
   /** Paints every cell for which `inside(x, y)` holds with the colour it returns (or skips on null). */
   paint(fn: (x: number, y: number) => string | null) {
@@ -30,17 +31,24 @@ export class Grid {
     sprite.forEach((row, j) => {
       for (let i = 0; i < row.length; i++) {
         const c = flip ? row[row.length - 1 - i] : row[i];
-        if (c !== '.') this.set(x + i, y + j, c);
+        if (c !== ".") this.set(x + i, y + j, c);
       }
     });
   }
   rows(): string[] {
-    return this.cells.map((r) => r.join(''));
+    return this.cells.map((r) => r.join(""));
   }
 }
 
 /** Whether (x, y) is inside a pointed gothic arch centred on cx, springing at ys, half-width s, radius r. */
-export function inArch(x: number, y: number, cx: number, ys: number, s: number, r: number): boolean {
+export function inArch(
+  x: number,
+  y: number,
+  cx: number,
+  ys: number,
+  s: number,
+  r: number,
+): boolean {
   const dx = x + 0.5 - cx;
   if (Math.abs(dx) > s) return false;
   if (y >= ys) return true;

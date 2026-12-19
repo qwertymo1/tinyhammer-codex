@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T23:43:36+00:00",
+  "generatedAt": "2026-12-19T03:16:47Z",
   "title": "Design System: Tinyhammer Codex",
   "extensions": {
     "colorMeta": {
@@ -443,6 +443,14 @@
       "description": "Battle unit plate: gold activation box, name, wound pips (filled crimson standing, hollow lost).",
       "html": "<article class=\"ds-plate\"><header><span class=\"ds-order\">13</span><div><h2>Tactical Astartes</h2><span class=\"ds-meta\">OS 4 &middot; Priority 7</span></div></header><div class=\"ds-wounds\"><button class=\"ds-model\" aria-label=\"Model 1\"><span class=\"ds-pip ds-full\"></span><span class=\"ds-pip\"></span></button><button class=\"ds-model\" aria-label=\"Model 2\"><span class=\"ds-pip ds-full\"></span><span class=\"ds-pip ds-full\"></span></button></div></article>",
       "css": ".ds-plate { display:grid; gap:var(--space-3); padding:var(--space-3); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-2); color:var(--bone); box-shadow:0 2px 6px rgb(0 0 0 / 0.45); font-family:var(--font-ui); font-variant-numeric:lining-nums tabular-nums; } .ds-plate header { display:flex; align-items:center; gap:var(--space-3); } .ds-plate h2 { margin:0; font-size:var(--text-lg); font-weight:800; line-height:1.2; } .ds-meta { color:var(--bone-muted); font-size:var(--text-sm); } .ds-order { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--gold); border-radius:var(--radius); color:var(--gold); font-size:var(--text-xl); font-weight:800; } .ds-wounds { display:flex; gap:var(--space-2); } .ds-model { display:inline-flex; align-items:center; gap:4px; min-width:var(--tap); min-height:var(--tap); padding:var(--space-2); border:1px solid var(--iron-line); border-radius:var(--radius); background:var(--iron-1); cursor:pointer; } .ds-model:active { background:var(--iron-3); } .ds-model:focus-visible { outline:2px solid var(--gold); outline-offset:2px; } .ds-pip { width:12px; height:12px; border:1.5px solid var(--crimson-text); border-radius:50%; } .ds-pip.ds-full { background:var(--crimson); border-color:var(--crimson); }"
+    },
+    {
+      "name": "Pixel Frame",
+      "kind": "container",
+      "refersTo": "frame",
+      "description": "Gold pixel frame for a screen's primary list: mitred gold-and-iron edge with skull medallions above and cog medallions below (Frame.svelte, sprites/frame.ts).",
+      "html": "<section class=\"ds-frame\"><h2 class=\"ds-title\">At the table</h2><a class=\"ds-row\" href=\"#\">Wound Chart<span>S &times; T</span></a></section>",
+      "css": ".ds-frame { border:10px solid transparent; border-image:var(--px-frame) 5 / 10px stretch; background:var(--iron-2); background-clip:padding-box; image-rendering:pixelated; color:var(--bone); font-family:var(--font-ui); } .ds-title { margin:0; padding:var(--space-3) var(--space-4) var(--space-2); color:var(--gold); font-size:var(--text-xs); font-weight:800; letter-spacing:0.12em; text-transform:uppercase; } .ds-row { display:flex; justify-content:space-between; min-height:52px; align-items:center; padding:0 var(--space-4); border-top:1px solid var(--iron-line); color:var(--bone); text-decoration:none; }"
     }
   ],
   "narrative": {
@@ -509,6 +517,7 @@
       "**Don't** put bright gold or crimson-text on parchment; swap to Gilt Ink and base crimson.",
       "**Don't** use Games Workshop logos, art, fonts or trade dress, or the word \"Warhammer\".",
       "**Don't** round plates or controls beyond 4px; pills are only for chips, flags, jump links and badges."
-    ]
+    ],
+    "pixelArt": "A 16-bit pixel-art layer frames the words without sitting behind them: a scene per tab home (cathedral, armoury, battlefield, shrine) at integer 3x scale, candles and fires in three stepped frames that hold still under reduced motion, gold pixel frames with skull and cog medallions on each screen's primary list, iron pixel plates on battle cards, pixel skulls on section titles, battlements on bottom sheets. All original, drawn in code as character grids."
   }
 }

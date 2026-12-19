@@ -65,8 +65,8 @@ typography:
     fontFeature: "\"lnum\" 1, \"tnum\" 1"
 rounded:
   plate: "4px"
-  sheet: "10px"
   pill: "999px"
+  sheet: "0px"
 spacing:
   "1": "0.25rem"
   "2": "0.5rem"
@@ -169,7 +169,8 @@ It is built for one hand at a game table in mixed light. Density is moderate and
 - Crimson acts; gold points. Nothing else is accented.
 - Blackletter for titles and chapter heads only; humanist sans with lining tabular numerals for everything operable.
 - 44px touch floor on every interactive element.
-- 4px corners on plates and controls; pills for toggles and chips; one 10px exception for the bottom sheet.
+- 4px corners on plates and controls; pills for toggles and chips.
+- A 16-bit pixel-art layer (owner request, December 2026): a scene heads each tab, gold pixel frames with skull and cog medallions mark each screen's primary list, iron pixel plates carry the battle cards, and a pixel skull leads every section title. The art frames the words; it never sits behind them.
 
 ## Colors
 
@@ -180,8 +181,8 @@ A warm, almost monochrome iron-and-bone palette with one red and one gold, plus 
 - **Wound Text Crimson** (crimson-text): crimson lifted for legibility on iron; used for destructive button labels, warning badges, a warning stepper's value, empty wound pip rings and confirm-delete copy. On parchment the base crimson is used instead.
 
 ### Secondary
-- **Tarnished Gold** (gold): the pointer colour. Active tab and its 2px top rule, focus outlines and focused field borders, selected chips, flags and priority numbers, stats that differ from the printed datasheet, the activation-order box, point and victory-point figures, section labels, and text selection.
-- **Dim Gold** (gold-dim): a quieter gold for framing rather than pointing: the sheet's top edge, the VP box and battle-notes border, option bullets.
+- **Tarnished Gold** (gold): the pointer colour. Active tab and its pixel marker, focus outlines and focused field borders, selected chips, flags and priority numbers, stats that differ from the printed datasheet, the activation-order box, point and victory-point figures, section labels, and text selection.
+- **Dim Gold** (gold-dim): a quieter gold for framing rather than pointing: the scene's bottom rule, the VP box and battle-notes border, option bullets.
 
 ### Tertiary
 - **Mustered Green** (good): a single satisfied-state mark in the force-organization panel. Not an accent; do not spread it.
@@ -246,11 +247,22 @@ Mostly flat, layered by tone: depth comes from the five iron steps and 1px seams
 - **Sheet** (`box-shadow: 0 -8px 24px rgb(0 0 0 / 0.55)`): the bottom sheet only.
 
 ### Named Rules
-**The No Glow Rule.** No glows, gradients, blurs or glass. Selection is shown with gold borders and fills, never light.
+**The No Glow Rule.** No glows, gradients, blurs or glass. Selection is shown with gold borders and fills, never light. Pixel art may step between flat colours and use a 2 × 2 ordered dither, as 16-bit art does; that is drawing, not a gradient.
+
+## Pixel Art
+
+Original art, drawn in code: each sprite is a grid of characters mapped to the art palette (`src/lib/art/palette.ts`: the iron, bone, gold and crimson tokens plus stone highlights, candle flame and stained-glass amber) and rendered to SVG with one rect per colour run and crisp edges (`src/lib/art/pixel.ts`). Scenes are composed with a small grid helper (`src/lib/art/grid.ts`) from shared shapes (`src/lib/art/sprites/common.ts`: stone wall, vault and cornice, flagstones, cog, banner).
+
+- **Scenes** (`src/lib/ui/Scene.svelte`): one per tab home only (Codex cathedral nave with a cog rose window over a skull altar; Muster armoury of banners, weapon racks and braziers; Battle ruined battlefield under a smouldering horizon; Settings machine shrine of cogs and pipework). 224 × 48 art pixels at a whole-number 3× scale (144px tall), centred and cropped at the sides, so pixels stay square and the art fills the widest content column. Sub-screens keep the slim header. A 2px Dim Gold rule hands the scene off to the iron header.
+- **Animated sprites:** candles and fires flicker in three stepped frames (0.9s and 0.6s), always inside the central 360px so no screen width cuts them. Under reduced motion they hold still on their first frame.
+- **Frame** (`src/lib/ui/Frame.svelte`): a 10px mitred gold-and-iron pixel edge (border-image) with 22px medallions over the corners, skulls above and cogs below. Used once per screen, on its primary list or panels (At the table; Your armies; Games on this phone; Settings' Import and Backup).
+- **Iron plate** (`.px-plate`): an 8px bevelled iron edge with gold corner rivets for battle unit cards and the resource bar; square corners.
+- **Ornaments:** every section title opens with a pixel skull and runs out in a hairline gold rule; bottom sheets carry gold battlements on their top edge; the active tab wears a 44 × 4px pixel marker.
+- **Never:** art behind text, Games Workshop insignia (no aquila, no half-skull cog), single-pixel checker dither at 3× (it reads as mesh), or decoration on sub-screens where play happens.
 
 ## Shapes
 
-Square-ish and hard-edged. Plates, buttons, fields, steppers, stat tables and leaves share one 4px corner. Toggles that read as tokens (ability chips, battle flags, jump links, badges) are full pills. The bottom sheet is the one soft shape: 10px top corners. Wound pips are 12px circles: hollow crimson ring when lost, filled crimson when standing. A removed model's box turns dashed; a non-weapon wargear item is a dashed plate. Option bullets are small rotated gold-dim squares.
+Square-ish and hard-edged. Plates, buttons, fields, steppers, stat tables and leaves share one 4px corner. Toggles that read as tokens (ability chips, battle flags, jump links, badges) are full pills. The bottom sheet's top edge is a row of pixel battlements, square-cornered like everything else. Wound pips are 12px circles: hollow crimson ring when lost, filled crimson when standing. A removed model's box turns dashed; a non-weapon wargear item is a dashed plate. Option bullets are small rotated gold-dim squares.
 
 ## Components
 
@@ -271,11 +283,11 @@ Solid and blunt, sized for a thumb.
 Small outlined pills (1px currentColor, 0.8125rem 700): "Unclear in source" in crimson with an alert glyph, linking to Questions for the GM; "GM change" in gold; warnings in crimson; neutral info in Muted Bone.
 
 ### Cards / Containers
-- **Corner Style:** 4px.
+- **Corner Style:** 4px; battle unit plates are square inside their pixel edge.
 - **Background:** Panel Iron plates on Ground Iron; destroyed plates drop to Ground Iron at 80% opacity.
 - **Shadow Strategy:** Plate shadow on battle unit plates; flat everywhere else on iron.
-- **Border:** 1px Seam.
-- **Internal Padding:** 0.75rem.
+- **Border:** 1px Seam; battle plates use the iron pixel plate edge, primary lists the gold pixel Frame (see Pixel Art).
+- **Internal Padding:** 0.75rem (0.5rem inside a pixel plate edge).
 
 ### Inputs / Fields
 - **Style:** Pit Iron well, 1px Seam, 4px corners, 44px minimum (the Codex search well is 48px with a leading search glyph).
@@ -283,7 +295,7 @@ Small outlined pills (1px currentColor, 0.8125rem 700): "Unclear in source" in c
 
 ### Navigation
 - **Header:** sticky Ground Iron bar with a Seam underline; Grenze title left, optional 44px back arrow and icon actions.
-- **Tab bar:** fixed Pit Iron bar, four equal columns, drawn 24px line icons (bound book, banner, crossed blades, gear) over 0.8125rem 700 labels in Faint Bone. The active tab is gold with a 2px gold rule on its top edge.
+- **Tab bar:** fixed Pit Iron bar, four equal columns, drawn 24px line icons (bound book, banner, crossed blades, gear) over 0.8125rem 700 labels in Faint Bone. The active tab is gold with a pixel marker on its top edge.
 - **Jump bar:** a sticky, horizontally scrolling row of pill links for long chapters.
 
 ### Stepper
@@ -296,13 +308,13 @@ A twelve-column characteristics grid on Panel Iron: Faint Bone column heads, 700
 The reading surface: Parchment ground, Parchment Rule border, 4px corners, Plate shadow, 1.5rem by 1rem padding, inset 0.75rem from the screen. Sections inside are split by a Parchment Rule hairline with 2rem above; heads are Grenze Gotisch; prose tables rule their rows in Parchment Rule with Gilt Ink headers; glossary terms carry a dotted underline in Gilt Ink and open their definition in a sheet.
 
 ### Bottom Sheet
-A native dialog rising from the bottom (220ms ease-out from 24px below), Panel Iron, 10px top corners, Dim Gold top edge, Sheet shadow, max 85dvh, Grenze title with a quiet close button.
+A native dialog rising from the bottom (220ms ease-out from 24px below), Panel Iron, square corners, gold pixel battlements along the top edge, Sheet shadow, max 85dvh, Grenze title with a quiet close button.
 
 ### Unit Plate (Battle)
 An iron plate per unit: gold activation-order box (48px, 4px corners), unit name and OS line, stat table, a row of model boxes each holding wound pips (tap removes a wound, long-press restores), a two-up grid of compact steppers, then pill flags.
 
 ### The At-the-Table Block
-On the Codex home, the four table-side lookups (Wound Chart, Units by role, Weapons, Stratagems) sit between two hairline Parchment Rule lines instead of iron seams, the one place parchment touches iron chrome, marking them as the pages you reach for mid-game.
+On the Codex home, the four table-side lookups (Wound Chart, Units by role, Weapons, Stratagems) sit inside the gold pixel Frame under their own section title, marking them as the pages you reach for mid-game.
 
 ## Do's and Don'ts
 

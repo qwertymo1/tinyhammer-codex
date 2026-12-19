@@ -15,11 +15,12 @@
   let { unit, idx, sheet, onchange }: { unit: ArmyUnit; idx: number; sheet: Datasheet; onchange: (u: ArmyUnit) => void } =
     $props();
 
-  let picker = $state<{ mode: 'swap' | 'add'; from?: string } | null>(null);
+  /** `at` is the swapped entry's position: a model can carry two entries of one name (one per slot). */
+  let picker = $state<{ mode: 'swap' | 'add'; from?: string; at?: number } | null>(null);
   const group = $derived(unit.groups[idx]);
   /** The original item of the slot being swapped (option lines and x2 marks name that item). */
   const origin = $derived.by(() => {
-    const it = picker?.from ? group.loadout.find((i) => i.name === picker?.from) : undefined;
+    const it = picker?.at !== undefined ? group.loadout[picker.at] : undefined;
     return it ? originOf(it) : picker?.from;
   });
   const options = $derived(sheet.options.filter((o) => !o.appliesTo?.length || o.appliesTo.includes(group.profile)));
@@ -47,8 +48,8 @@
   function apply(entry: string, list?: string): ArmyUnit {
     const [first, ...rest] = entry.split(' & ');
     let next =
-      picker?.mode === 'swap' && picker.from
-        ? swapItem(unit, idx, picker.from, first, { doubled: isDoubled(list) })
+      picker?.mode === 'swap' && picker.at !== undefined
+        ? swapItem(unit, idx, picker.at, first, { doubled: isDoubled(list) })
         : addItem(unit, idx, first);
     for (const r of rest) next = addItem(next, idx, r);
     return next;
@@ -69,26 +70,26 @@
     picker = null;
   }
 
-  function open(mode: 'swap' | 'add', from?: string) {
+  function open(mode: 'swap' | 'add', from?: string, at?: number) {
     filter = '';
-    picker = { mode, from };
+    picker = { mode, from, at };
   }
 </script>
 
 <ul class="items">
-  {#each group.loadout as it (it.name)}
+  {#each group.loadout as it, i (i)}
     <li>
       <button type="button" class="name" onclick={() => (viewing = it.name)}>
         {it.count > 1 ? `${it.count}× ` : ''}{it.name}
         {#if it.doubled}<span class="x2" title="Taken through an x2 option: costs double">x2</span>{/if}
         {#if !resolveWeapon(it.name, codex.weapons)}<span class="nocost">no profile</span>{/if}
       </button>
-      <button type="button" class="btn btn-quiet small" aria-label="Swap {it.name}" onclick={() => open('swap', it.name)}>Swap</button>
+      <button type="button" class="btn btn-quiet small" aria-label="Swap {it.name}" onclick={() => open('swap', it.name, i)}>Swap</button>
       <button
         type="button"
         class="btn btn-quiet small icon"
         aria-label="Remove {it.name}"
-        onclick={() => onchange(removeItem(unit, idx, it.name))}><Icon name="close" size={18} /></button
+        onclick={() => onchange(removeItem(unit, idx, i))}><Icon name="close" size={18} /></button
       >
     </li>
   {:else}

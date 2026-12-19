@@ -14,6 +14,7 @@ import {
   newArmy,
   profileCounts,
   removeItem,
+  swapItem,
   removeUnit,
   replaceUnit,
   setGroupCount,
@@ -148,5 +149,23 @@ describe('resolveSheet after a data edit renames a profile', () => {
     expect(r.missing).toBe(true);
     expect(r.sheet.models.map((m) => m.name)).toContain(unit.groups[0].profile);
     expect(unitPoints(unit, edited).total).toBe(before);
+  });
+});
+
+describe('a model carrying two of the same item (Hellfire Dreadnought, GM report)', () => {
+  const hellfire = () => newUnit(codex.units['hellfire-dreadnought']);
+  const names = (u: ReturnType<typeof hellfire>) => u.groups[0].loadout.map((i) => i.name);
+
+  it('keeps each wargear slot separate after swapping to an item it already carries', () => {
+    const u = swapItem(hellfire(), 0, 'Dreadnought Assault Cannon', 'Hellfire Missile Launcher');
+    expect(names(u)).toEqual(['Armored Hull', 'Armored Mass', 'Hellfire Missile Launcher', 'Hellfire Missile Launcher']);
+    // The slot is addressed by its position, so the swapped one goes back, not the original launcher.
+    const back = swapItem(u, 0, 2, 'Dreadnought Assault Cannon');
+    expect(back.groups[0].loadout).toEqual(hellfire().groups[0].loadout);
+  });
+
+  it('removes only the item at the position asked for', () => {
+    const u = swapItem(hellfire(), 0, 'Dreadnought Assault Cannon', 'Hellfire Missile Launcher');
+    expect(names(removeItem(u, 0, 3))).toEqual(['Armored Hull', 'Armored Mass', 'Hellfire Missile Launcher']);
   });
 });

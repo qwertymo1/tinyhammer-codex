@@ -6,6 +6,26 @@ async function addUnit(page: Page, name: RegExp) {
   await page.getByRole('button', { name }).click();
 }
 
+test('a Hellfire Dreadnought can carry two missile launchers and still opens (GM report)', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /Hellfire Dreadnought/);
+  await page.getByRole('button', { name: 'Swap Dreadnought Assault Cannon' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Hellfire Missile Launcher/ }).first().click();
+  await expect(page.getByRole('button', { name: 'Swap Hellfire Missile Launcher' })).toHaveCount(2);
+  // Saved, reloaded and opened again from the army.
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Swap Hellfire Missile Launcher' })).toHaveCount(2);
+  await page.getByRole('button', { name: 'Remove Hellfire Missile Launcher' }).last().click();
+  await expect(page.getByRole('button', { name: 'Swap Hellfire Missile Launcher' })).toHaveCount(1);
+  await page.getByRole('link', { name: /back/i }).first().click();
+  await page.getByRole('link', { name: /Hellfire Dreadnought/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Hellfire Dreadnought' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('build an army with points, wargear swaps and force-org warnings', async ({ page }) => {
   await page.goto('#/muster');
   await page.getByRole('button', { name: 'New army' }).click();

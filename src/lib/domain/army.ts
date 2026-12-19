@@ -98,12 +98,12 @@ export const originOf = (item: Item): string => item.replaces ?? item.name;
 export function swapItem(
   unit: ArmyUnit,
   groupIdx: number,
-  from: string,
+  from: string | number,
   to: string,
   opts: { doubled?: boolean } = {},
 ): ArmyUnit {
   const groups = clone(unit.groups);
-  const item = groups[groupIdx]?.loadout.find((i) => i.name === from);
+  const item = itemAt(groups[groupIdx]?.loadout, from);
   if (!item) return unit;
   const origin = originOf(item);
   item.name = to;
@@ -202,13 +202,21 @@ export function addItem(unit: ArmyUnit, groupIdx: number, name: string): ArmyUni
   return { ...unit, groups };
 }
 
-/** Takes an item away from every model in a group. */
-export function removeItem(unit: ArmyUnit, groupIdx: number, name: string): ArmyUnit {
+/**
+ * Takes an item away from every model in a group. A position removes that entry only (a model can
+ * carry two entries of the same name, one per wargear slot); a name removes every entry of it.
+ */
+export function removeItem(unit: ArmyUnit, groupIdx: number, item: string | number): ArmyUnit {
   const groups = clone(unit.groups);
   const g = groups[groupIdx];
   if (!g) return unit;
-  g.loadout = g.loadout.filter((i) => i.name !== name);
+  g.loadout = typeof item === 'number' ? g.loadout.filter((_, i) => i !== item) : g.loadout.filter((i) => i.name !== item);
   return { ...unit, groups };
+}
+
+/** A loadout entry by position, or the first of that name. */
+function itemAt(loadout: Item[] | undefined, at: string | number): Item | undefined {
+  return typeof at === 'number' ? loadout?.[at] : loadout?.find((i) => i.name === at);
 }
 
 /** Sets how many of an upgrade the unit takes; 0 removes it. */

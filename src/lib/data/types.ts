@@ -140,7 +140,16 @@ export interface RulesSection {
   body: string;
 }
 
+export interface Faction {
+  id: string;
+  name: string;
+}
+
+/** Everything one army can use: the core rules plus that faction's own codex. */
 export interface Codex {
+  faction: Faction;
+  /** Every faction in data/factions (for switchers). */
+  factions: Faction[];
   units: Record<string, Datasheet>;
   weapons: Weapon[];
   glossary: GlossaryEntry[];

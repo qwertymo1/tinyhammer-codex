@@ -1,0 +1,10 @@
+[
+  {
+    "id": "example-gun",
+    "name": "Example Gun",
+    "cost": 3,
+    "profiles": [
+      { "name": "Example Gun", "range": "12”", "attacks": "2", "type": "Rifle", "hit": 0, "ap": -1, "s": "4", "d": "1", "abilities": [] }
+    ]
+  }
+]

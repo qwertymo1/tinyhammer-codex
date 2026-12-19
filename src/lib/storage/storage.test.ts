@@ -152,3 +152,21 @@ describe('persisted', () => {
     }
   });
 });
+
+describe('armies from before faction codexes', () => {
+  const old = () => {
+    const { faction: _f, ...a } = addUnit(newArmy('Old'), codex.units['tactical-astartes']) as ReturnType<typeof newArmy> & { faction?: string };
+    return a;
+  };
+
+  it('load as Astartes from storage, games and share codes', () => {
+    expect(readArmies([old()])!.value[0].faction).toBe('astartes');
+    const r = importArmy(JSON.stringify(old()));
+    expect(r.ok && r.army.faction).toBe('astartes');
+  });
+
+  it('new armies remember their faction', () => {
+    expect(newArmy('Waaagh', 'orks').faction).toBe('orks');
+    expect(newArmy('Default').faction).toBe('astartes');
+  });
+});

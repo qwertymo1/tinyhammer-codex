@@ -26,6 +26,8 @@ export interface Army {
   schema: 1;
   id: string;
   name: string;
+  /** Which faction codex the army is built from (data/factions/<id>). */
+  faction: string;
   chapterTactics: string[];
   units: ArmyUnit[];
   updatedAt: number;
@@ -34,8 +36,8 @@ export interface Army {
 export const uuid = (): string => crypto.randomUUID();
 const clone = <T>(v: T): T => structuredClone(v);
 
-export function newArmy(name: string): Army {
-  return { schema: 1, id: uuid(), name, chapterTactics: [], units: [], updatedAt: Date.now() };
+export function newArmy(name: string, faction = 'astartes'): Army {
+  return { schema: 1, id: uuid(), name, faction, chapterTactics: [], units: [], updatedAt: Date.now() };
 }
 
 export function defaultLoadout(sheet: Datasheet, profile: string): Item[] {

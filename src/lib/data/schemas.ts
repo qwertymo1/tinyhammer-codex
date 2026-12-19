@@ -123,3 +123,8 @@ export const MissionSchema = z
   .strict();
 
 export const WoundChartSchema = z.array(z.array(num.nullable()).length(20)).length(20);
+
+export const FactionSchema = z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'use lower-case letters, digits and dashes'),
+  name: z.string().min(1),
+});

@@ -1,17 +1,31 @@
-import type { Codex, RawFiles } from './types';
-import { buildCodex } from './validate';
+import type { Codex, Faction, RawFiles } from './types';
+import { buildCodex, listFactions } from './validate';
 
-let cached: Codex | null = null;
+let raw: RawFiles | null = null;
+const cache = new Map<string, Codex>();
 
-/** The app's rules and roster, built once from the files in data/. */
-export function loadCodex(): Codex {
-  if (cached) return cached;
-  const files = import.meta.glob('/data/**/*.{json,md}', { query: '?raw', import: 'default', eager: true }) as Record<
+function files(): RawFiles {
+  if (raw) return raw;
+  const found = import.meta.glob('/data/**/*.{json,md}', { query: '?raw', import: 'default', eager: true }) as Record<
     string,
     string
   >;
-  const raw: RawFiles = {};
-  for (const [path, text] of Object.entries(files)) raw[path.replace(/^\//, '')] = text;
-  cached = buildCodex(raw);
-  return cached;
+  raw = {};
+  for (const [path, text] of Object.entries(found)) raw[path.replace(/^\//, '')] = text;
+  return raw;
+}
+
+/** The rules and roster for one army: data/core plus data/factions/<faction>. Built once per faction. */
+export function loadCodex(faction = 'astartes'): Codex {
+  let c = cache.get(faction);
+  if (!c) {
+    c = buildCodex(files(), faction);
+    cache.set(faction, c);
+  }
+  return c;
+}
+
+/** Every army in data/factions (folders starting with `_` are templates and skipped). */
+export function loadFactions(): Faction[] {
+  return listFactions(files());
 }

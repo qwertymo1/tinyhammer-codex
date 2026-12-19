@@ -1,7 +1,8 @@
 import type { z } from 'zod';
-import type { Codex, Datasheet, GlossaryEntry, Mission, RawFiles, RulesSection, Stratagem, Weapon } from './types.ts';
+import type { Codex, Datasheet, Faction, GlossaryEntry, Mission, RawFiles, RulesSection, Stratagem, Weapon } from './types.ts';
 import {
   DatasheetSchema,
+  FactionSchema,
   GlossarySchema,
   MissionSchema,
   StratagemsSchema,
@@ -11,16 +12,27 @@ import {
 
 type Rule = { pattern: RegExp; schema: z.ZodType | null };
 
+const F = 'data\\/factions\\/[^/]+';
 const RULES: Rule[] = [
-  { pattern: /^data\/units\/[^/]+\.json$/, schema: DatasheetSchema },
-  { pattern: /^data\/weapons\.json$/, schema: WeaponSchema.array() },
-  { pattern: /^data\/glossary\.json$/, schema: GlossarySchema },
-  { pattern: /^data\/stratagems\.json$/, schema: StratagemsSchema },
-  { pattern: /^data\/missions\/[^/]+\.json$/, schema: MissionSchema },
-  { pattern: /^data\/wound-chart\.json$/, schema: WoundChartSchema },
-  { pattern: /^data\/rules\/[^/]+\.md$/, schema: null },
-  { pattern: /^data\/questions\.md$/, schema: null },
+  // Shared by every army.
+  { pattern: /^data\/core\/weapons\.json$/, schema: WeaponSchema.array() },
+  { pattern: /^data\/core\/glossary\.json$/, schema: GlossarySchema },
+  { pattern: /^data\/core\/stratagems\.json$/, schema: StratagemsSchema },
+  { pattern: /^data\/core\/missions\/[^/]+\.json$/, schema: MissionSchema },
+  { pattern: /^data\/core\/wound-chart\.json$/, schema: WoundChartSchema },
+  { pattern: /^data\/core\/rules\/[^/]+\.md$/, schema: null },
+  { pattern: /^data\/core\/questions\.md$/, schema: null },
+  // One folder per army: data/factions/<id>/...
+  { pattern: new RegExp(`^${F}/faction\\.json$`), schema: FactionSchema },
+  { pattern: new RegExp(`^${F}/units/[^/]+\\.json$`), schema: DatasheetSchema },
+  { pattern: new RegExp(`^${F}/weapons\\.json$`), schema: WeaponSchema.array() },
+  { pattern: new RegExp(`^${F}/glossary\\.json$`), schema: GlossarySchema },
+  { pattern: new RegExp(`^${F}/stratagems\\.json$`), schema: StratagemsSchema },
+  { pattern: new RegExp(`^${F}/rules/[^/]+\\.md$`), schema: null },
+  { pattern: new RegExp(`^${F}/README\\.md$`), schema: null },
 ];
+
+const factionFolder = (file: string) => /^data\/factions\/([^/]+)\//.exec(file)?.[1];
 
 function formatPath(path: PropertyKey[]): string {
   let out = '';
@@ -51,7 +63,15 @@ export function validateCodex(raw: RawFiles): { errors: string[] } {
         const keys = 'keys' in issue && Array.isArray(issue.keys) ? ` (${issue.keys.join(', ')})` : '';
         errors.push(`${file}: ${formatPath(issue.path)}: ${issue.message}${keys}`);
       }
+    } else if (rule.schema === FactionSchema) {
+      const folder = factionFolder(file)!;
+      const id = (result.data as Faction).id;
+      if (!folder.startsWith('_') && id !== folder) errors.push(`${file}: id: must match its folder name "${folder}" (is "${id}")`);
     }
+  }
+  const folders = new Set(Object.keys(raw).map(factionFolder).filter((f): f is string => !!f));
+  for (const f of [...folders].sort()) {
+    if (!raw[`data/factions/${f}/faction.json`]) errors.push(`data/factions/${f}/faction.json: missing (every faction folder needs one)`);
   }
   return { errors };
 }
@@ -93,33 +113,53 @@ export function splitSections(file: string, md: string): RulesSection[] {
   return sections;
 }
 
-/** Builds the Codex from raw files. Throws with every validation error if any file is bad. */
-export function buildCodex(raw: RawFiles): Codex {
+/** Factions in data/factions, skipping folders that start with `_` (templates). */
+export function listFactions(raw: RawFiles): Faction[] {
+  return Object.keys(raw)
+    .filter((f) => /^data\/factions\/[^_/][^/]*\/faction\.json$/.test(f))
+    .sort()
+    .map((f) => JSON.parse(raw[f]) as Faction);
+}
+
+/**
+ * Builds the Codex for one faction: the core rules plus that faction's codex. An unknown faction
+ * (e.g. removed from the data) gets the core rules only, so saved armies still open from snapshots.
+ * Throws with every validation error if any file is bad.
+ */
+export function buildCodex(raw: RawFiles, factionId = 'astartes'): Codex {
   const { errors } = validateCodex(raw);
   if (errors.length) throw new Error('Data files have errors:\n' + errors.join('\n'));
   const json = <T>(file: string, fallback: T): T => (raw[file] ? (JSON.parse(raw[file]) as T) : fallback);
+  const factions = listFactions(raw);
+  const faction = factions.find((f) => f.id === factionId) ?? { id: factionId, name: factionId };
+  const fdir = `data/factions/${factionId}/`;
   const units: Record<string, Datasheet> = {};
   const missions: Record<string, Mission> = {};
-  const rules: RulesSection[] = [];
+  const coreRules: RulesSection[] = [];
+  const factionRules: RulesSection[] = [];
   for (const file of Object.keys(raw).sort()) {
-    if (/^data\/units\//.test(file)) {
+    if (file.startsWith(`${fdir}units/`)) {
       const u = JSON.parse(raw[file]) as Datasheet;
       units[u.id] = u;
-    } else if (/^data\/missions\//.test(file)) {
+    } else if (file.startsWith('data/core/missions/')) {
       const m = JSON.parse(raw[file]) as Mission;
       missions[m.id] = m;
-    } else if (/^data\/rules\//.test(file)) {
-      rules.push(...splitSections(file, raw[file]));
+    } else if (file.startsWith('data/core/rules/')) {
+      coreRules.push(...splitSections(file, raw[file]));
+    } else if (file.startsWith(`${fdir}rules/`)) {
+      factionRules.push(...splitSections(file, raw[file]));
     }
   }
   return {
+    faction,
+    factions,
     units,
     missions,
-    rules,
-    weapons: json<Weapon[]>('data/weapons.json', []),
-    glossary: json<GlossaryEntry[]>('data/glossary.json', []),
-    stratagems: json<Stratagem[]>('data/stratagems.json', []),
-    woundChart: json<(number | null)[][]>('data/wound-chart.json', []),
-    questions: raw['data/questions.md'] ?? '',
+    rules: [...coreRules, ...factionRules],
+    weapons: [...json<Weapon[]>('data/core/weapons.json', []), ...json<Weapon[]>(`${fdir}weapons.json`, [])],
+    glossary: [...json<GlossaryEntry[]>('data/core/glossary.json', []), ...json<GlossaryEntry[]>(`${fdir}glossary.json`, [])],
+    stratagems: [...json<Stratagem[]>('data/core/stratagems.json', []), ...json<Stratagem[]>(`${fdir}stratagems.json`, [])],
+    woundChart: json<(number | null)[][]>('data/core/wound-chart.json', []),
+    questions: raw['data/core/questions.md'] ?? '',
   };
 }

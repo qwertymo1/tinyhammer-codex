@@ -1,0 +1,17 @@
+{
+  "id": "example-unit",
+  "name": "Example Unit",
+  "role": "BTL",
+  "os": 1,
+  "models": [
+    { "name": "Example Trooper", "min": 5, "max": 10, "pts": 10, "m": 4, "adv": 2, "sr": 4, "cr": 4, "sv": 4, "a": 1, "s": 4, "t": 4, "w": 1, "ld": 6, "cmd": 6, "int": 6 }
+  ],
+  "composition": "5-10 Example Troopers",
+  "equipment": { "Example Trooper": [{ "name": "Example Gun", "count": 1 }] },
+  "options": [],
+  "upgrades": [],
+  "abilities": [],
+  "keywords": ["Infantry"],
+  "factionKeywords": ["New Army"],
+  "lists": {}
+}

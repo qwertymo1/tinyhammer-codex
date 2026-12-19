@@ -42,6 +42,8 @@ export const ArmySchema = z.object({
   schema: z.literal(1),
   id: z.string(),
   name: z.string(),
+  // Armies saved before faction codexes existed are Astartes.
+  faction: z.string().default('astartes'),
   chapterTactics: z.array(z.string()),
   units: z.array(ArmyUnitSchema),
   updatedAt: z.number(),

@@ -9,6 +9,10 @@ Resolve each attack in this order:
 3. **Roll to wound:** make a wound roll on the Wound Chart for each failed armour save.
 4. **Damage:** each successful wound roll causes the weapon's Damage to models in the target unit.
 
+## Melee Attacks
+
+When a model is selected to make an attack with a Melee weapon, it chooses one of its equipped melee weapons, once per phase, and applies its Attacks (A) value to that weapon for the rest of the phase. This applies in both the Charge Phase and the Combat Phase.
+
 ## Obscuring
 
 A shot is obscured when a direct line between bases passes over another enemy unit (friendly units never obscure). Note: Game Turn.odt also mentions -1 to Hit per obscuring instance; Obscuring.odt specifies the size-based thresholds below:

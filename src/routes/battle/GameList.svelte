@@ -2,15 +2,19 @@
   import { phaseById } from '../../lib/domain/phases';
   import { href } from '../../lib/router';
   import { games } from '../../lib/storage/stores.svelte';
+  import Frame from '../../lib/ui/Frame.svelte';
   import Header from '../../lib/ui/Header.svelte';
+  import Scene from '../../lib/ui/Scene.svelte';
   import { codex } from './game.svelte';
 
   const list = $derived([...games.value].reverse());
 </script>
 
+<Scene kind="battlefield" />
 <Header title="Battle" />
 
 {#if list.length}
+  <Frame label="Games on this phone">
   <h2 class="section-title">Games on this phone</h2>
   <ul class="rows">
     {#each list as g (g.id)}
@@ -27,6 +31,7 @@
       </li>
     {/each}
   </ul>
+  </Frame>
 {:else}
   <div class="empty">
     <p>No games in progress.</p>

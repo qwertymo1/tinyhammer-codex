@@ -5,7 +5,9 @@
   import { makeBackup, mergeBackup, readBackup } from '../../lib/storage/backup';
   import { importArmy } from '../../lib/storage/share';
   import { armies, games, saveArmy } from '../../lib/storage/stores.svelte';
+  import Frame from '../../lib/ui/Frame.svelte';
   import Header from '../../lib/ui/Header.svelte';
+  import Scene from '../../lib/ui/Scene.svelte';
 
   let code = $state('');
   let message = $state('');
@@ -59,6 +61,7 @@
   }
 </script>
 
+<Scene kind="shrine" />
 <Header title="Settings" />
 
 <div class="page">
@@ -75,6 +78,7 @@
     </div>
   </section>
 
+  <Frame>
   <section aria-labelledby="backup-h">
     <h2 id="backup-h" class="section-title">Backup</h2>
     <p class="help">
@@ -90,6 +94,7 @@
     </div>
     <p class="count">{armies.value.length} {armies.value.length === 1 ? 'army' : 'armies'} · {games.value.length} {games.value.length === 1 ? 'game' : 'games'} on this phone</p>
   </section>
+  </Frame>
 
   {#if message}<p class="ok" role="status">{message}</p>{/if}
   {#if error}<p class="err" role="alert">{error}</p>{/if}

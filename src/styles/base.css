@@ -216,6 +216,15 @@ select {
   background: var(--gold-dim);
 }
 
+/* An iron pixel plate: bevelled edge with gold corner rivets (cards and panels in Battle). */
+.px-plate {
+  border: 8px solid transparent;
+  border-image: var(--px-plate) 4 / 8px stretch;
+  border-radius: 0;
+  background-clip: padding-box;
+  image-rendering: pixelated;
+}
+
 /* Parchment leaf for rules text. */
 .leaf {
   margin: var(--space-3);

@@ -62,3 +62,37 @@ export const DIVIDER_SKULL = [
   'bbbbB',
   '.b.B.',
 ];
+
+/** An iron plate edge for cards: bevelled light above-left, dark below-right, gold rivets at the corners. */
+export function plateGrid(): string[] {
+  const n = 4;
+  const size = n * 3;
+  const g = new Grid(size, size);
+  g.paint((x, y) => {
+    const d = Math.min(x, y, size - 1 - x, size - 1 - y);
+    if (d >= n) return null;
+    if (d === 0) return '0';
+    const lit = x + y < size - 1; // above the anti-diagonal: the lit edges
+    if (d === 1) return lit ? '6' : '3';
+    if (d === 2) return lit ? '5' : '3';
+    return '4';
+  });
+  for (const [x, y] of [
+    [1, 1],
+    [size - 3, 1],
+    [1, size - 3],
+    [size - 3, size - 3],
+  ]) {
+    g.set(x, y, 'g');
+    g.set(x + 1, y, 'G');
+    g.set(x, y + 1, 'G');
+    g.set(x + 1, y + 1, 'G');
+  }
+  return g.rows();
+}
+
+/** Battlements along the top edge of a bottom sheet. */
+export const CRENEL = ['GggG....', 'GggG....', 'gggggggg', 'GGGGGGGG'];
+
+/** The active tab's pixel marker. */
+export const TAB_MARK = ['.gggggggggggggggggggg.', 'GgGGGGGGGGGGGGGGGGGGgG'];

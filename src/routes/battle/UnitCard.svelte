@@ -88,7 +88,7 @@
   const roll = () => onchange(setPriority(game, unit.uid, 1 + Math.floor(Math.random() * 10)));
 </script>
 
-<article class="card" class:destroyed={st.destroyed} aria-label={name}>
+<article class="card px-plate" class:destroyed={st.destroyed} aria-label={name}>
   <header>
     {#if phase.stat}
       <span class="order" class:none={order === null} data-testid="order" title="Activation order">{order ?? '–'}</span>
@@ -191,9 +191,7 @@
     display: grid;
     gap: var(--space-3);
     margin: 0 var(--space-3);
-    padding: var(--space-3);
-    border: 1px solid var(--iron-line);
-    border-radius: var(--radius);
+    padding: var(--space-2);
     background: var(--iron-2);
     box-shadow: var(--shadow-plate);
   }

@@ -1,4 +1,5 @@
 import { Grid, inArch } from '../grid';
+import type { Animated } from './common';
 import { SKULL, SKULL_SMALL } from './small';
 
 export const W = 160;
@@ -8,13 +9,13 @@ const T = 8;
 const CX = W / 2;
 
 /** Candle positions (top-left of the sprite) in scene pixels; drawn as separate animated sprites. */
-export const CATHEDRAL_CANDLES = [
-  { x: 68, y: 24 },
-  { x: 87, y: 24 },
-  { x: 44, y: 29 },
-  { x: 112, y: 29 },
-  { x: 16, y: 29 },
-  { x: 140, y: 29 },
+export const CATHEDRAL_ANIMATED: Animated[] = [
+  { x: 68, y: 24, sprite: 'candle' },
+  { x: 87, y: 24, sprite: 'candle' },
+  { x: 44, y: 29, sprite: 'candle' },
+  { x: 112, y: 29, sprite: 'candle' },
+  { x: 16, y: 29, sprite: 'candle' },
+  { x: 140, y: 29, sprite: 'candle' },
 ];
 
 /** A gothic nave: rose window with a cog at its heart over a skull altar, arcades either side. */

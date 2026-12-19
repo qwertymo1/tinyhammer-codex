@@ -38,8 +38,8 @@
     margin: auto auto 0;
     padding: 0;
     border: 0;
-    border-top: 1px solid var(--gold-dim);
-    border-radius: 10px 10px 0 0;
+    border-top: 0;
+    border-radius: 0;
     background: var(--iron-2);
     color: var(--bone);
     box-shadow: var(--shadow-sheet);
@@ -60,6 +60,14 @@
     display: flex;
     flex-direction: column;
     max-height: 85dvh;
+  }
+  /* Battlements along the sheet's top edge. */
+  .sheet::before {
+    content: '';
+    flex: none;
+    height: 8px;
+    background: var(--px-crenel) 0 0 / 16px 8px repeat-x;
+    image-rendering: pixelated;
   }
   .head {
     display: flex;

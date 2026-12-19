@@ -3,7 +3,6 @@
   import { phaseById } from '../../lib/domain/phases';
   import { href } from '../../lib/router';
   import { deleteGame } from '../../lib/storage/stores.svelte';
-  import Badge from '../../lib/ui/Badge.svelte';
   import Header from '../../lib/ui/Header.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
@@ -71,7 +70,7 @@
     </div>
   {/if}
 
-  <div class="resources">
+  <div class="resources px-plate">
     <Stepper compact label="Strat. Pts" value={game.sp} onchange={(v) => change(adjustSp(game, v - game.sp))} />
     <Stepper compact label="Warp" value={game.warp} onchange={(v) => change(adjustWarp(game, v - game.warp))} />
     <button type="button" class="vp" onclick={() => (scoring = true)}>
@@ -83,7 +82,6 @@
 
   <p class="legend">
     Gold values are changed by markers or the GM. Broken and Suppressed make SR and CR worse (4+ becomes 5+).
-    <Badge />
   </p>
 
   <div class="units">
@@ -122,7 +120,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr 0.8fr;
     gap: var(--space-2);
-    padding: var(--space-3) var(--space-4) 0;
+    margin: var(--space-3) var(--space-3) 0;
+    padding: var(--space-2);
+    background-color: var(--iron-2);
   }
   .vp {
     display: grid;

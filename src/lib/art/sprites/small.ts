@@ -82,3 +82,50 @@ export const CANDLE_FRAMES = [
 export function sheet(frames: string[][]): string[] {
   return frames[0].map((_, y) => frames.map((f) => f[y]).join(''));
 }
+
+/** A fire in three flicker frames, 7 × 10 each. */
+export const FIRE_FRAMES = [
+  [
+    '...f...',
+    '..fF...',
+    '..FfF..',
+    '.FfbfF.',
+    '.FfbfF.',
+    'FffbffF',
+    'FRfffRF',
+    '.RFFFR.',
+    '..RRR..',
+    '.......',
+  ],
+  [
+    '....f..',
+    '...Ff..',
+    '..FfF..',
+    '.FfbF..',
+    '.FfbfF.',
+    'FffbffF',
+    'FRffFRF',
+    '.RFFFR.',
+    '..RRR..',
+    '.......',
+  ],
+  [
+    '..f....',
+    '..fF...',
+    '.FfF...',
+    '.FbfF..',
+    '.FfbfF.',
+    'FfbbffF',
+    'FRfffRF',
+    '.RFfFR.',
+    '..RRR..',
+    '.......',
+  ],
+];
+
+/** A short sword, point up. */
+export const SWORD = ['.b.', '.b.', '.b.', '.b.', '.B.', '.b.', '.B.', 'ggg', '.G.', '.G.', '.g.'];
+/** A rifle, standing on its stock. */
+export const RIFLE = ['.0.', '.4.', '.4.', '44.', '44G', '4G.', '44.', '.4.', '44.', '44.', '44.'];
+/** A brazier bowl on a stand (the fire sits on top). */
+export const BRAZIER = ['GgggggG', '.GgggG.', '..G5G..', '...5...', '...5...', '..555..'];

@@ -52,10 +52,11 @@
   a[aria-current='page']::before {
     content: '';
     position: absolute;
-    top: -1px;
-    left: 28%;
-    right: 28%;
-    height: 2px;
-    background: var(--gold);
+    top: -2px;
+    left: calc(50% - 22px);
+    width: 44px;
+    height: 4px;
+    background: var(--px-tab) center / 44px 4px no-repeat;
+    image-rendering: pixelated;
   }
 </style>

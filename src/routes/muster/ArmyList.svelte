@@ -4,7 +4,9 @@
   import { href } from '../../lib/router';
   import { importArmy } from '../../lib/storage/share';
   import { armies, saveArmy } from '../../lib/storage/stores.svelte';
+  import Frame from '../../lib/ui/Frame.svelte';
   import Header from '../../lib/ui/Header.svelte';
+  import Scene from '../../lib/ui/Scene.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
   import { loadCodex, loadFactions } from '../../lib/data/codex';
   import { go } from './edit.svelte';
@@ -42,19 +44,23 @@
   }
 </script>
 
+<Scene kind="armoury" />
 <Header title="Muster" />
 
 {#if list.length}
-  <ul class="rows">
-    {#each list as a (a.id)}
-      <li>
-        <a href={href('muster', a.id)}>
-          <span class="name">{a.name}<span class="sub">{a.units.length} {a.units.length === 1 ? 'unit' : 'units'}</span></span>
-          <span class="pts">{armyPoints(a, loadCodex(a.faction))} pts</span>
-        </a>
-      </li>
-    {/each}
-  </ul>
+  <Frame label="Your armies">
+    <h2 class="section-title">Your armies</h2>
+    <ul class="rows">
+      {#each list as a (a.id)}
+        <li>
+          <a href={href('muster', a.id)}>
+            <span class="name">{a.name}<span class="sub">{a.units.length} {a.units.length === 1 ? 'unit' : 'units'}</span></span>
+            <span class="pts">{armyPoints(a, loadCodex(a.faction))} pts</span>
+          </a>
+        </li>
+      {/each}
+    </ul>
+  </Frame>
 {:else}
   <div class="empty">
     <p>No armies yet.</p>

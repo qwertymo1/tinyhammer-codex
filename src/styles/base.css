@@ -190,12 +190,30 @@ select {
 }
 
 .section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: var(--space-5) var(--space-4) var(--space-2);
   color: var(--gold);
   font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+/* A pixel skull leads each section title; a hairline gold rule runs out from it. */
+.section-title::before {
+  content: '';
+  flex: none;
+  width: 15px;
+  height: 12px;
+  background: var(--px-skull) center / 15px 12px no-repeat;
+  image-rendering: pixelated;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold-dim);
 }
 
 /* Parchment leaf for rules text. */

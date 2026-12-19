@@ -3,7 +3,9 @@
   import { settings } from '../../lib/storage/stores.svelte';
   import { href } from '../../lib/router';
   import { GLOSSARY_CHAPTERS, search, type HitKind } from '../../lib/domain/search';
+  import Frame from '../../lib/ui/Frame.svelte';
   import Header from '../../lib/ui/Header.svelte';
+  import Scene from '../../lib/ui/Scene.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import { chapters, codexUi, searchIndex } from './state.svelte';
 
@@ -30,6 +32,7 @@
   }
 </script>
 
+<Scene kind="cathedral" />
 <Header title="Codex" />
 
 <div class="search">
@@ -80,17 +83,19 @@
     <p class="empty">Nothing in the Codex matches “{codexUi.query.trim()}”. Try one word, such as a weapon or rule name.</p>
   {/if}
 {:else}
-  <h2 class="section-title">At the table</h2>
-  <ul class="rows quick">
-    <li><a href={href('codex', 'wound-chart')}>Wound Chart<span class="row-meta">S × T</span></a></li>
-    <li>
-      <a href={href('codex', 'units')}>Units by role<span class="row-meta">{Object.keys(codex.units).length}</span></a>
-    </li>
-    <li><a href={href('codex', 'weapons')}>Weapons<span class="row-meta">{codex.weapons.length}</span></a></li>
-    <li>
-      <a href={href('codex', 'stratagems')}>Stratagems<span class="row-meta">{codex.stratagems.length}</span></a>
-    </li>
-  </ul>
+  <Frame label="At the table">
+    <h2 class="section-title">At the table</h2>
+    <ul class="rows quick">
+      <li><a href={href('codex', 'wound-chart')}>Wound Chart<span class="row-meta">S × T</span></a></li>
+      <li>
+        <a href={href('codex', 'units')}>Units by role<span class="row-meta">{Object.keys(codex.units).length}</span></a>
+      </li>
+      <li><a href={href('codex', 'weapons')}>Weapons<span class="row-meta">{codex.weapons.length}</span></a></li>
+      <li>
+        <a href={href('codex', 'stratagems')}>Stratagems<span class="row-meta">{codex.stratagems.length}</span></a>
+      </li>
+    </ul>
+  </Frame>
 
   <h2 class="section-title">Rules</h2>
   <ul class="rows">
@@ -139,8 +144,10 @@
   }
   /* The table-side lookups sit between hairline parchment rules. */
   .quick {
-    border-top: 1px solid var(--parchment-line);
-    border-bottom: 1px solid var(--parchment-line);
+    border-top: 1px solid var(--iron-line);
+  }
+  :global(.frame) > .section-title {
+    padding-top: var(--space-3);
   }
   .quick > li:last-child > a {
     border-bottom: 0;

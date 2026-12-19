@@ -35,8 +35,8 @@ Everything the app shows comes from the files in `data/`. To change a rule:
 1. On GitHub, open the file in `data/` (see the table below), click the pencil icon.
 2. Make the change, then click **Commit changes** (straight to `main`).
 3. Wait about two minutes: the **Actions** tab shows the build and tests running.
-4. On each phone, close the app and open it again while online. The new rules load in the
-   background; open it once more if the change is not showing yet.
+4. On each phone, open the app while online. The new rules download in the background and a
+   **New rules available** bar appears: tap **Reload** (or **Later** to finish your turn first).
 
 If an edit breaks a file, the build fails, the live app stays as it was, and the failed run on the
 **Actions** tab names the file and the field that is wrong. Fix the file the same way and commit
@@ -61,6 +61,35 @@ safe: saved armies keep the version they were built with and show "No longer in 
 
 Rule pages are Markdown: `# ` is the chapter title and each `## ` heading becomes its own
 searchable section.
+
+### Points rules the app applies
+
+- **x2 options.** An option line on a datasheet with `"costNote": "x2"` doubles the cost of
+  wargear taken through it (picked from a list that line names), unless it is the model's original
+  equipment. The pick shows an **x2** tag; swapping back to the original gear costs nothing extra.
+- **Twin-Linked X** costs the weapon's `tlCost`, or 1.5× its cost rounded down, and re-rolls
+  failed hits. **Twin X** costs double and doubles the attacks of a ranged weapon. Neither needs
+  its own entry in `weapons.json`: the app finds X.
+
+### Adding a new army
+
+Each army has its own folder in `data/factions/`; everything in `data/core/` is shared by all of
+them.
+
+1. Make a copy of `data/factions/_template/` named after the army, for example
+   `data/factions/orks/`. On GitHub's website, folders are made by naming files: use **Add file →
+   Create new file**, type `data/factions/orks/faction.json` as the name, paste in the template's
+   `faction.json`, commit, and repeat for each file you need.
+2. In the copy's `faction.json`, set `"id"` to the folder name (`"orks"`) and `"name"` to how it
+   should read in the app (`"Orks"`).
+3. Add one file per datasheet in `units/`, the army's weapons in `weapons.json`, any army-only
+   stratagems in `stratagems.json` and army rules as Markdown in `rules/`. Delete the example unit
+   and weapon. The Astartes folder is the worked example to copy from.
+4. Commit. The build checks every file; a mistake fails the build with the file and field named.
+
+Once there is more than one army, the Codex shows a switcher, **New army** asks which army to
+build, and each army's units, weapons and rules show only alongside its own codex. Armies saved
+before a second army existed stay Astartes.
 
 ## Development
 

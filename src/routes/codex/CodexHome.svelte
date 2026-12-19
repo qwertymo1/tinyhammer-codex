@@ -113,12 +113,14 @@
     {/each}
   </ul>
 
-  <h2 class="section-title">Open questions</h2>
-  <ul class="rows">
-    <li>
-      <a href={href('codex', 'questions')}>Questions for the GM<span class="row-meta">{questionCount} open</span></a>
-    </li>
-  </ul>
+  {#if questionCount > 0}
+    <h2 class="section-title">Open questions</h2>
+    <ul class="rows">
+      <li>
+        <a href={href('codex', 'questions')}>Questions for the GM<span class="row-meta">{questionCount} open</span></a>
+      </li>
+    </ul>
+  {/if}
 {/if}
 
 <style>

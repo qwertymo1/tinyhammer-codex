@@ -613,6 +613,15 @@
     ]
   },
   {
+    "id": "splash",
+    "name": "Splash",
+    "kind": "weapon-rule",
+    "text": "Excess damage dealt to a model in a unit by a weapon with Splash is not lost, and instead spills over into other models in the unit.",
+    "match": [
+      "splash"
+    ]
+  },
+  {
     "id": "ammo",
     "name": "Ammo X",
     "kind": "weapon-rule",

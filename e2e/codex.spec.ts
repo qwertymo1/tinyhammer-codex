@@ -32,9 +32,17 @@ test('a weapon ability opens its rule', async ({ page }) => {
   await expect(page.getByRole('dialog').getByText(/Alternate profile/)).toBeVisible();
 });
 
-test('the questions still open for the GM are one tap from the Codex', async ({ page }) => {
+test('Splash opens its rule from a weapon', async ({ page }) => {
+  await page.goto('#/codex/unit/tactical-astartes');
+  await page.getByRole('button', { name: 'Heavy Bolter', exact: true }).first().click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Splash' }).click();
+  await expect(page.getByRole('dialog').getByText(/spills over into other models in the unit/)).toBeVisible();
+});
+
+test('with every GM question answered, the Codex home shows no open questions', async ({ page }) => {
   await page.goto('#/codex');
-  await page.getByRole('link', { name: /Questions for the GM/ }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Questions for the GM' })).toBeVisible();
-  await expect(page.getByText(/What does Splash do/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Codex' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Questions for the GM/ })).toHaveCount(0);
+  await page.goto('#/codex/questions');
+  await expect(page.getByText('No open questions right now.')).toBeVisible();
 });

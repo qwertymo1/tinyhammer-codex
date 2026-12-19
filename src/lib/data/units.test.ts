@@ -74,9 +74,16 @@ describe('GM answers (December 2026)', () => {
     expect(codex.units['astartes-librarian'].unclear ?? []).toEqual([]);
   });
 
-  it('keeps only unanswered questions for the GM', () => {
-    expect(codex.questions).toMatch(/Splash/);
-    expect(codex.questions).not.toMatch(/Attack Sequence|AV column|x2|Twin-linked costs|Missing profiles/);
+  it('has no open questions for the GM once Splash is answered', () => {
+    expect(codex.questions.match(/^\d+\.\s/gm) ?? []).toEqual([]);
+  });
+
+  it('defines Splash in the GM wording', () => {
+    const splash = codex.glossary.find((g) => g.name === 'Splash');
+    expect(splash?.kind).toBe('weapon-rule');
+    expect(splash?.text).toBe(
+      'Excess damage dealt to a model in a unit by a weapon with Splash is not lost, and instead spills over into other models in the unit.',
+    );
   });
 
   it('writes out the attack sequence in the combat rules', () => {

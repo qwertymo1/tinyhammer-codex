@@ -87,26 +87,34 @@ export function splitGroup(unit: ArmyUnit, groupIdx: number, n: number): ArmyUni
   return { ...unit, groups };
 }
 
-/** Replaces one item in a group's loadout (all of that item's count). */
+/** The original item of an item's wargear slot: what it replaced, or itself. */
+export const originOf = (item: Item): string => item.replaces ?? item.name;
+
 /**
- * Swaps one item for another. `doubled` marks a pick made through an x2 option (it costs double);
- * swapping back to an item from the model's original equipment is never doubled.
+ * Swaps one item (all of its count) for another. The new item remembers the slot's original item.
+ * `doubled` marks a pick made through an x2 option: it costs double, unless it is the slot's
+ * original item coming back.
  */
 export function swapItem(
   unit: ArmyUnit,
   groupIdx: number,
   from: string,
   to: string,
-  opts: { doubled?: boolean; sheet?: Datasheet } = {},
+  opts: { doubled?: boolean } = {},
 ): ArmyUnit {
   const groups = clone(unit.groups);
-  const group = groups[groupIdx];
-  const item = group?.loadout.find((i) => i.name === from);
+  const item = groups[groupIdx]?.loadout.find((i) => i.name === from);
   if (!item) return unit;
+  const origin = originOf(item);
   item.name = to;
-  const original = (opts.sheet ?? unit.sheetSnapshot).equipment[group.profile]?.some((i) => i.name === to);
-  if (opts.doubled && !original) item.doubled = true;
-  else delete item.doubled;
+  if (to === origin) {
+    delete item.replaces;
+    delete item.doubled;
+  } else {
+    item.replaces = origin;
+    if (opts.doubled) item.doubled = item.count;
+    else delete item.doubled;
+  }
   return { ...unit, groups };
 }
 

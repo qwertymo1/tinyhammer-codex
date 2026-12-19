@@ -43,6 +43,7 @@
 
 <div class="status-scrim" aria-hidden="true"></div>
 <div class="shell">
+  <UpdateBar />
   {#if storageError}<p class="banner" role="alert">{storageError}</p>{/if}
   {#if notices.length && !dismissed}
     <p class="banner" role="alert">
@@ -64,7 +65,6 @@
     </main>
   {/key}
 </div>
-<UpdateBar />
 <TabBar current={route.tab} />
 
 <style>

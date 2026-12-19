@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Datasheet } from '../../lib/data/types';
   import { resolveWeapon } from '../../lib/data/weapons';
-  import { addItem, doubledPick, removeItem, swapItem, type ArmyUnit } from '../../lib/domain/army';
-  import { weaponCost } from '../../lib/domain/points';
+  import { addItem, doubledPick, originOf, removeItem, swapItem, type ArmyUnit } from '../../lib/domain/army';
+  import { unitPoints, weaponCost } from '../../lib/domain/points';
   import Icon from '../../lib/ui/Icon.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
   import WeaponSheet from '../../lib/ui/WeaponSheet.svelte';
@@ -17,10 +17,15 @@
 
   let picker = $state<{ mode: 'swap' | 'add'; from?: string } | null>(null);
   const group = $derived(unit.groups[idx]);
+  /** The original item of the slot being swapped (option lines and x2 marks name that item). */
+  const origin = $derived.by(() => {
+    const it = picker?.from ? group.loadout.find((i) => i.name === picker?.from) : undefined;
+    return it ? originOf(it) : picker?.from;
+  });
   const options = $derived(sheet.options.filter((o) => !o.appliesTo?.length || o.appliesTo.includes(group.profile)));
   /** Option lines that mention the item being swapped come first; the rest fold away. */
   const relevant = $derived(
-    picker?.from ? options.filter((o) => o.text.toLowerCase().includes((picker?.from ?? "").toLowerCase())) : [],
+    origin ? options.filter((o) => o.text.toLowerCase().includes((origin ?? '').toLowerCase())) : [],
   );
   const others = $derived(options.filter((o) => !relevant.includes(o)));
   const allWeapons = [...codex.weapons].sort((a, b) => a.name.localeCompare(b.name));
@@ -34,14 +39,24 @@
   };
   /** A pick from `list` that the datasheet marks x2 (only swaps can be). */
   const isDoubled = (list?: string) =>
-    picker?.mode === 'swap' && !!picker.from && doubledPick(sheet, group.profile, picker.from, list);
-  const original = (name: string) => (sheet.equipment[group.profile] ?? []).some((i) => i.name === name);
+    picker?.mode === 'swap' && !!origin && doubledPick(sheet, group.profile, origin, list);
+  /** Whether the pick would carry the x2 mark (the slot's own original item never does). */
+  const marked = (entry: string, list?: string) => isDoubled(list) && entry.split(' & ')[0] !== origin;
+
+  /** The unit after picking `entry` (from sheet list `list`, if any). */
+  function apply(entry: string, list?: string): ArmyUnit {
+    const [first, ...rest] = entry.split(' & ');
+    let next =
+      picker?.mode === 'swap' && picker.from
+        ? swapItem(unit, idx, picker.from, first, { doubled: isDoubled(list) })
+        : addItem(unit, idx, first);
+    for (const r of rest) next = addItem(next, idx, r);
+    return next;
+  }
+  /** What the pick does to the unit's points, worked out exactly as the total is. */
   const delta = (entry: string, list?: string) => {
-    const c = cost(entry);
-    if (c === null) return '';
-    const fromItem = picker?.from ? group.loadout.find((i) => i.name === picker?.from) : undefined;
-    const from = fromItem ? (weaponCost(fromItem.name, codex) ?? 0) * (fromItem.doubled ? 2 : 1) : 0;
-    const d = c * (isDoubled(list) && !original(entry) ? 2 : 1) - from;
+    if (cost(entry) === null) return '';
+    const d = unitPoints(apply(entry, list), codex).computed - unitPoints(unit, codex).computed;
     return d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '±0';
   };
   const filtered = $derived(
@@ -50,13 +65,7 @@
 
   function choose(entry: string, list?: string) {
     if (!picker) return;
-    const [first, ...rest] = entry.split(' & ');
-    let next =
-      picker.mode === 'swap' && picker.from
-        ? swapItem(unit, idx, picker.from, first, { doubled: isDoubled(list), sheet })
-        : addItem(unit, idx, first);
-    for (const r of rest) next = addItem(next, idx, r);
-    onchange(next);
+    onchange(apply(entry, list));
     picker = null;
   }
 
@@ -119,7 +128,7 @@
         {#each names as n (n)}
           <li>
             <button type="button" onclick={() => choose(n, list)}
-              ><span>{n}{#if isDoubled(list) && !original(n)}<span class="x2">x2</span>{/if}</span><span class="delta"
+              ><span>{n}{#if marked(n, list)}<span class="x2">x2</span>{/if}</span><span class="delta"
                 >{delta(n, list)}</span
               ></button
             >

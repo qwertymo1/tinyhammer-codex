@@ -30,7 +30,7 @@ const ArmyUnitSchema = z.object({
   sheetId: z.string(),
   sheetSnapshot: SnapshotSchema,
   label: z.string().optional(),
-  groups: z.array(z.object({ profile: z.string(), count: z.number(), loadout: z.array(ItemSchema.extend({ doubled: z.boolean().optional() })) })),
+  groups: z.array(z.object({ profile: z.string(), count: z.number(), loadout: z.array(ItemSchema.extend({ doubled: z.number().optional(), replaces: z.string().optional() })) })),
   upgrades: z.array(z.object({ upgradeId: z.string(), count: z.number() })),
   statOverrides: z.record(z.string(), z.object(StatsShape).partial()),
   weaponOverrides: z.record(z.string(), WeaponProfileSchema.partial()),

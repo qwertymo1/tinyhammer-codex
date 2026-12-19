@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
 import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
-import { addUnit, changeProfile, doubledPick, newArmy, resolveSheet, splitGroup, swapItem, type ArmyUnit } from './army';
+import { addItem, addUnit, changeProfile, doubledPick, newArmy, originOf, resolveSheet, splitGroup, swapItem, type ArmyUnit } from './army';
 import { armyPoints, unitPoints, weaponCost } from './points';
 
 const codex = buildCodex(readDataDir(FIXTURE_ROOT));
@@ -89,7 +89,7 @@ describe('x2 options and Twin weapons (GM answers)', () => {
 
   it('a swap through an x2 option costs double the new weapon, less the old one', () => {
     const u = swapItem(captain(), 0, 'Boltgun', 'Power Sword', { doubled: true });
-    expect(u.groups[0].loadout.find((i) => i.name === 'Power Sword')?.doubled).toBe(true);
+    expect(u.groups[0].loadout.find((i) => i.name === 'Power Sword')?.doubled).toBe(1);
     expect(unitPoints(u, codex).total).toBe(base() + 2 * 7 - 3);
   });
 
@@ -122,5 +122,33 @@ describe('doubledPick', () => {
     expect(doubledPick(sheet, 'Cataphractii Captain', 'Storm Bolter', 'Melee Weapons')).toBe(false);
     expect(doubledPick(sheet, 'Cataphractii Captain', 'Storm Bolter', 'Terminator Melee Weapons')).toBe(true);
     expect(doubledPick(sheet, 'Astartes Captain', 'Boltgun', undefined)).toBe(false);
+  });
+});
+
+describe('x2 picks after the first swap (final review)', () => {
+  const sheet = codex.units['astartes-captain'];
+  const captain = () => unitOf('astartes-captain');
+  const base = () => unitPoints(captain(), codex).total;
+  const cost = (n: string) => weaponCost(n, codex)!;
+
+  it('re-swapping within the x2 list keeps it doubled and remembers the original item', () => {
+    const first = swapItem(captain(), 0, 'Boltgun', 'Power Sword', { doubled: true });
+    const item = first.groups[0].loadout.find((i) => i.name === 'Power Sword')!;
+    expect(originOf(item)).toBe('Boltgun');
+    expect(doubledPick(sheet, 'Astartes Captain', originOf(item), 'Captain Weapons')).toBe(true);
+    const again = swapItem(first, 0, 'Power Sword', 'Chainaxe', { doubled: true });
+    expect(originOf(again.groups[0].loadout.find((i) => i.name === 'Chainaxe')!)).toBe('Boltgun');
+    expect(unitPoints(again, codex).total).toBe(base() + 2 * cost('Chainaxe') - cost('Boltgun'));
+  });
+
+  it('adding a plain copy of a doubled weapon costs single price', () => {
+    const x2 = swapItem(captain(), 0, 'Boltgun', 'Power Sword', { doubled: true });
+    const more = addItem(x2, 0, 'Power Sword');
+    expect(unitPoints(more, codex).total).toBe(base() + 2 * cost('Power Sword') - cost('Boltgun') + cost('Power Sword'));
+  });
+
+  it('a second copy of gear the model already carries, taken through x2, is doubled (by slot, not by name)', () => {
+    const u = swapItem(captain(), 0, 'Boltgun', 'Chainsword', { doubled: true });
+    expect(unitPoints(u, codex).total).toBe(base() + 2 * cost('Chainsword') - cost('Boltgun'));
   });
 });

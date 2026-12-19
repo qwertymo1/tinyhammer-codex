@@ -20,7 +20,7 @@ function loadoutCost(items: Item[], codex: Codex, unresolved: Set<string>): numb
     const c = weaponCost(i.name, codex);
     if (c === null) unresolved.add(i.name);
     // Gear taken through an x2 option (not the model's original equipment) costs double.
-    sum += i.count * (c ?? 0) * (i.doubled ? 2 : 1);
+    sum += (i.count + Math.min(i.doubled ?? 0, i.count)) * (c ?? 0);
   }
   return sum;
 }

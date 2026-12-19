@@ -21,23 +21,18 @@
 {/if}
 
 <style>
+  /* In the page flow at the very top, so it never covers a sticky total or the tab bar. */
   .update {
-    position: fixed;
-    inset-inline: var(--space-3);
-    bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--space-3));
-    z-index: 20;
     display: flex;
     align-items: center;
     gap: var(--space-3);
     max-width: 40rem;
     margin: 0 auto;
     padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-    border: 1px solid var(--gold);
-    border-radius: var(--radius);
+    border-bottom: 1px solid var(--gold);
     background: var(--iron-3);
     color: var(--bone);
     font-weight: 700;
-    box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
   }
   .update span {
     flex: 1;

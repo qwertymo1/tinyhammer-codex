@@ -76,6 +76,16 @@ describe('GM answers (December 2026)', () => {
     expect(text).toMatch(/Chainaxe \(A 3\) makes 5 attacks/);
   });
 
+  it('builds Unwieldy into every Grenade and keeps Unwieldy as its own rule (GM)', () => {
+    const grenade = codex.glossary.find((g) => g.id === 'grenade')!;
+    expect(grenade.text).toMatch(/Every Grenade is Unwieldy/);
+    expect(codex.glossary.some((g) => g.id === 'unwieldy')).toBe(true);
+    const grenades = codex.weapons.filter((w) => w.profiles.some((p) => p.type === 'Grenade'));
+    expect(grenades.map((w) => w.name).sort()).toEqual(['Frag Grenades', 'Krak Grenades', 'Meltabomb']);
+    for (const w of grenades) for (const p of w.profiles) expect(p.abilities.join()).not.toMatch(/Unwieldy/);
+    expect(codex.rules.find((r) => r.title === 'Melee Attacks')!.body).toMatch(/Unwieldy weapons, which include every Grenade, never add the model's A/);
+  });
+
   it('defines the weapon rules the GM supplied', () => {
     const names = codex.glossary.map((g) => g.name);
     for (const n of ['Melta X', 'Precision', 'Ammo X', 'Psychic', 'Unwieldy', 'Advantage', 'Twin']) expect(names).toContain(n);

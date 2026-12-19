@@ -21,7 +21,7 @@
     "id": "grenade",
     "name": "Grenade",
     "kind": "weapon-type",
-    "text": "A single grenade may be used by a unit in the Shooting Phase and/or Fight Phase. A model using a Grenade cannot use other weapons in the same phase.",
+    "text": "A single grenade may be used by a unit in the Shooting Phase and/or Fight Phase. A model using a Grenade cannot use other weapons in the same phase. Every Grenade is Unwieldy: it can never have the model's Attacks bonus applied to it, even in melee.",
     "match": [
       "grenade"
     ]

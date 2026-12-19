@@ -11,7 +11,7 @@ Resolve each attack in this order:
 
 ## Melee Attacks
 
-When a model is selected to make an attack with a Melee weapon, it chooses one of its equipped melee weapons, once per phase, and uses that weapon for the rest of the phase. Each time it activates it makes a number of attacks equal to the weapon's A plus the model's A: a model with A +2 swinging a Chainaxe (A 3) makes 5 attacks. This applies in both the Charge Phase and the Combat Phase.
+When a model is selected to make an attack with a Melee weapon, it chooses one of its equipped melee weapons, once per phase, and uses that weapon for the rest of the phase. Each time it activates it makes a number of attacks equal to the weapon's A plus the model's A: a model with A +2 swinging a Chainaxe (A 3) makes 5 attacks. Unwieldy weapons, which include every Grenade, never add the model's A. This applies in both the Charge Phase and the Combat Phase.
 
 ## Obscuring
 

@@ -26,6 +26,24 @@ test('a Hellfire Dreadnought can carry two missile launchers and still opens (GM
   expect(errors).toEqual([]);
 });
 
+test('wargear from a priced datasheet option costs its premium on top (GM: Hellfire Havoc Launcher 10 + 15)', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /Hellfire Dreadnought/);
+  const before = Number(await page.getByTestId('unit-points').textContent());
+  await page.getByRole('button', { name: 'Add wargear' }).click();
+  const offered = page.getByRole('dialog').locator('.priced');
+  await expect(offered.getByRole('button', { name: /^Havoc Launcher.*\+25$/ })).toBeVisible();
+  await offered.getByRole('button', { name: /^Havoc Launcher/ }).click();
+  await expect(page.getByTestId('unit-points')).toHaveText(String(before + 25));
+  await expect(page.getByRole('button', { name: /^Havoc Launcher/ })).toContainText('+15');
+  // The same weapon from the plain list costs only its own 10.
+  await page.getByRole('button', { name: 'Add wargear' }).click();
+  await page.getByRole('dialog').getByPlaceholder('Filter weapons').fill('Havoc');
+  await page.getByRole('dialog').locator('.choices').last().getByRole('button', { name: /^Havoc Launcher/ }).click();
+  await expect(page.getByTestId('unit-points')).toHaveText(String(before + 35));
+});
+
 test('GM changes open for a unit carrying a weapon and its twin-linked version', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

@@ -2,6 +2,7 @@
   import type { Datasheet } from '../../lib/data/types';
   import { resolveWeapon } from '../../lib/data/weapons';
   import { addItem, doubledPick, originOf, removeItem, swapItem, type ArmyUnit } from '../../lib/domain/army';
+  import { pricedOptions } from '../../lib/domain/options';
   import { unitPoints, weaponCost } from '../../lib/domain/points';
   import Icon from '../../lib/ui/Icon.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
@@ -9,8 +10,9 @@
   import { codex } from './edit.svelte';
 
   /**
-   * One model group's wargear. Swaps offer the sheet's named lists first, then every weapon; the
-   * sheet's option lines are shown as guidance, never enforced. "A & B" entries give both items.
+   * One model group's wargear. The sheet's priced option lines come first (each choice costs its
+   * premium on top, GM), then its named lists, then every weapon; option conditions are shown as
+   * guidance, never enforced. "A & B" entries give both items.
    */
   let { unit, idx, sheet, onchange }: { unit: ArmyUnit; idx: number; sheet: Datasheet; onchange: (u: ArmyUnit) => void } =
     $props();
@@ -23,7 +25,19 @@
     const it = picker?.at !== undefined ? group.loadout[picker.at] : undefined;
     return it ? originOf(it) : picker?.from;
   });
-  const options = $derived(sheet.options.filter((o) => !o.appliesTo?.length || o.appliesTo.includes(group.profile)));
+  /** Priced option lines for this pick: adds for "Add wargear", exchanges of this slot's item for a swap. */
+  const priced = $derived(
+    !picker
+      ? []
+      : pricedOptions(sheet, group.profile).filter((o) =>
+          picker?.mode === 'add' ? o.mode === 'add' : o.mode === 'swap' && o.from?.toLowerCase() === origin?.toLowerCase(),
+        ),
+  );
+  const options = $derived(
+    sheet.options.filter(
+      (o) => (!o.appliesTo?.length || o.appliesTo.includes(group.profile)) && !priced.some((p) => p.text === o.text),
+    ),
+  );
   /** Option lines that mention the item being swapped come first; the rest fold away. */
   const relevant = $derived(
     origin ? options.filter((o) => o.text.toLowerCase().includes((origin ?? '').toLowerCase())) : [],
@@ -45,28 +59,28 @@
   const marked = (entry: string, list?: string) => isDoubled(list) && entry.split(' & ')[0] !== origin;
 
   /** The unit after picking `entry` (from sheet list `list`, if any). */
-  function apply(entry: string, list?: string): ArmyUnit {
+  function apply(entry: string, list?: string, premium?: number): ArmyUnit {
     const [first, ...rest] = entry.split(' & ');
     let next =
       picker?.mode === 'swap' && picker.at !== undefined
-        ? swapItem(unit, idx, picker.at, first, { doubled: isDoubled(list) })
-        : addItem(unit, idx, first);
+        ? swapItem(unit, idx, picker.at, first, { doubled: isDoubled(list), premium })
+        : addItem(unit, idx, first, { premium });
     for (const r of rest) next = addItem(next, idx, r);
     return next;
   }
   /** What the pick does to the unit's points, worked out exactly as the total is. */
-  const delta = (entry: string, list?: string) => {
-    if (cost(entry) === null) return '';
-    const d = unitPoints(apply(entry, list), codex).computed - unitPoints(unit, codex).computed;
+  const delta = (entry: string, list?: string, premium?: number) => {
+    if (cost(entry) === null && !premium) return '';
+    const d = unitPoints(apply(entry, list, premium), codex).computed - unitPoints(unit, codex).computed;
     return d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '±0';
   };
   const filtered = $derived(
     filter.trim() ? allWeapons.filter((w) => w.name.toLowerCase().includes(filter.trim().toLowerCase())) : allWeapons,
   );
 
-  function choose(entry: string, list?: string) {
+  function choose(entry: string, list?: string, premium?: number) {
     if (!picker) return;
-    onchange(apply(entry, list));
+    onchange(apply(entry, list, premium));
     picker = null;
   }
 
@@ -82,6 +96,7 @@
       <button type="button" class="name" onclick={() => (viewing = it.name)}>
         {it.count > 1 ? `${it.count}× ` : ''}{it.name}
         {#if it.doubled}<span class="x2" title="Taken through an x2 option: costs double">x2</span>{/if}
+        {#if it.premium}<span class="x2" title="Taken through a datasheet option: +{it.premium} pts each on top of its cost">+{it.premium}</span>{/if}
         {#if !resolveWeapon(it.name, codex.weapons)}<span class="nocost">no profile</span>{/if}
       </button>
       <button type="button" class="btn btn-quiet small" aria-label="Swap {it.name}" onclick={() => open('swap', it.name, i)}>Swap</button>
@@ -121,6 +136,22 @@
       {/if}
     </div>
   {/if}
+
+  {#each priced as o, oi (oi)}
+    <div class="priced">
+      <h3>Datasheet option · +{o.premium} pts each</h3>
+      <p class="opt-text">{o.text}</p>
+      <ul class="choices">
+        {#each o.items as n (n)}
+          <li>
+            <button type="button" onclick={() => choose(n, undefined, o.premium)}
+              ><span>{n}<span class="x2">+{o.premium}</span></span><span class="delta">{delta(n, undefined, o.premium)}</span></button
+            >
+          </li>
+        {/each}
+      </ul>
+    </div>
+  {/each}
 
   {#each Object.entries(sheet.lists) as [list, names] (list)}
     {#if names.length}
@@ -242,6 +273,11 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .opt-text {
+    margin: 0 0 var(--space-2);
+    color: var(--bone-faint);
+    font-size: var(--text-sm);
   }
   .choices {
     margin: 0;

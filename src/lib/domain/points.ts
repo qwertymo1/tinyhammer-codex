@@ -18,9 +18,11 @@ function loadoutCost(items: Item[], codex: Codex, unresolved: Set<string>): numb
   let sum = 0;
   for (const i of items) {
     const c = weaponCost(i.name, codex);
-    if (c === null) unresolved.add(i.name);
+    if (c === null && !i.premium) unresolved.add(i.name);
     // Gear taken through an x2 option (not the model's original equipment) costs double.
     sum += (i.count + Math.min(i.doubled ?? 0, i.count)) * (c ?? 0);
+    // Gear taken through a priced option costs its premium on top (Targeter has no profile: premium only).
+    sum += i.count * (i.premium ?? 0);
   }
   return sum;
 }

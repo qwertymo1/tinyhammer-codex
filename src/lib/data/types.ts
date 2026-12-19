@@ -34,6 +34,8 @@ export interface Item {
   doubled?: number;
   /** The model's original item this one was swapped in for (its wargear slot). */
   replaces?: string;
+  /** Points added to each one, taken through a datasheet option with a premium ("15/ea") (GM: item cost + premium). */
+  premium?: number;
 }
 
 export interface Upgrade {

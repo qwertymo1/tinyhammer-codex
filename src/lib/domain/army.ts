@@ -100,17 +100,19 @@ export function swapItem(
   groupIdx: number,
   from: string | number,
   to: string,
-  opts: { doubled?: boolean } = {},
+  opts: { doubled?: boolean; premium?: number } = {},
 ): ArmyUnit {
   const groups = clone(unit.groups);
   const item = itemAt(groups[groupIdx]?.loadout, from);
   if (!item) return unit;
   const origin = originOf(item);
   item.name = to;
+  delete item.premium;
   if (to === origin) {
     delete item.replaces;
     delete item.doubled;
   } else {
+    if (opts.premium) item.premium = opts.premium;
     item.replaces = origin;
     if (opts.doubled) item.doubled = item.count;
     else delete item.doubled;
@@ -192,13 +194,15 @@ export function addGroup(unit: ArmyUnit, sheet: Datasheet, profile: string): Arm
 }
 
 /** Gives every model in a group one more of an item (stacks with an existing entry). */
-export function addItem(unit: ArmyUnit, groupIdx: number, name: string): ArmyUnit {
+/** Adds one item; one taken through a priced datasheet option carries its premium (kept apart from plain copies). */
+export function addItem(unit: ArmyUnit, groupIdx: number, name: string, opts: { premium?: number } = {}): ArmyUnit {
   const groups = clone(unit.groups);
   const g = groups[groupIdx];
   if (!g) return unit;
-  const existing = g.loadout.find((i) => i.name === name);
+  const premium = opts.premium || undefined;
+  const existing = g.loadout.find((i) => i.name === name && !i.replaces && i.premium === premium);
   if (existing) existing.count += 1;
-  else g.loadout.push({ name, count: 1 });
+  else g.loadout.push({ name, count: 1, ...(premium ? { premium } : {}) });
   return { ...unit, groups };
 }
 

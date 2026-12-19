@@ -152,3 +152,33 @@ describe('x2 picks after the first swap (final review)', () => {
     expect(unitPoints(u, codex).total).toBe(base() + 2 * cost('Chainsword') - cost('Boltgun'));
   });
 });
+
+describe('wargear taken through a priced datasheet option (GM: item cost + premium)', () => {
+  const cost = (n: string) => weaponCost(n, codex)!;
+
+  it('adds the premium on top of the item cost: a Havoc Launcher for a Hellfire costs 10 + 15', () => {
+    const u = unitOf('hellfire-dreadnought');
+    const base = unitPoints(u, codex).total;
+    const withHavoc = addItem(u, 0, 'Havoc Launcher', { premium: 15 });
+    expect(unitPoints(withHavoc, codex).total).toBe(base + cost('Havoc Launcher') + 15);
+  });
+
+  it('charges the premium for gear with no weapon profile (Targeter)', () => {
+    const u = unitOf('hellfire-dreadnought');
+    expect(unitPoints(addItem(u, 0, 'Targeter', { premium: 10 }), codex).total).toBe(unitPoints(u, codex).total + 10);
+  });
+
+  it('keeps a plain copy separate from a priced one', () => {
+    const u = addItem(addItem(unitOf('hellfire-dreadnought'), 0, 'Havoc Launcher', { premium: 15 }), 0, 'Havoc Launcher');
+    expect(u.groups[0].loadout.filter((i) => i.name === 'Havoc Launcher').map((i) => i.premium ?? 0)).toEqual([15, 0]);
+  });
+
+  it('prices a swap through a priced exchange line, and clears the premium when the slot changes again', () => {
+    const u = unitOf('astartes-warsmith');
+    const base = unitPoints(u, codex).total;
+    const beamer = swapItem(u, 0, 'Twin-Linked Heavy Bolter', 'Conversion Beamer', { premium: 2 });
+    expect(unitPoints(beamer, codex).total).toBe(base + cost('Conversion Beamer') + 2 - cost('Twin-Linked Heavy Bolter'));
+    expect(swapItem(beamer, 0, 'Conversion Beamer', 'Twin-Linked Heavy Bolter').groups[0].loadout).toEqual(u.groups[0].loadout);
+    expect(swapItem(beamer, 0, 'Conversion Beamer', 'Servo Harness').groups[0].loadout.find((i) => i.name === 'Servo Harness')?.premium).toBeUndefined();
+  });
+});

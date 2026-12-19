@@ -5,14 +5,15 @@ import { upgradeCost } from './options';
 
 /**
  * Points for one weapon by name. Twin-linked uses the TL cost, else 1.5x base rounded down; Twin is
- * double. null if unpriced.
+ * double; Quad is double the twin-linked cost (GM). null if unpriced.
  */
 export function weaponCost(name: string, codex: Codex): number | null {
   const r = resolveWeapon(name, codex.weapons);
   if (!r || r.weapon.cost === null) return null;
   if (r.twin) return r.weapon.cost * 2;
-  if (!r.twinLinked) return r.weapon.cost;
-  return r.weapon.tlCost ?? Math.floor(r.weapon.cost * 1.5);
+  if (!r.twinLinked && !r.quad) return r.weapon.cost;
+  const tl = r.weapon.tlCost ?? Math.floor(r.weapon.cost * 1.5);
+  return r.quad ? tl * 2 : tl;
 }
 
 function loadoutCost(items: Item[], codex: Codex, unresolved: Set<string>): number {

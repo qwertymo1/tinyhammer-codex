@@ -111,7 +111,7 @@
     "id": "burst",
     "name": "Burst",
     "kind": "weapon-rule",
-    "text": "If the Hit roll exceeds the target number, make 1 additional Wound roll.",
+    "text": "If the Hit roll exceeds the target number, the target makes 1 additional Armor Save.",
     "match": [
       "burst"
     ]

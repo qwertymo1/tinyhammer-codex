@@ -59,3 +59,10 @@ test('every datasheet page opens without an error', async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
+
+test('weapon profiles read in attack-sequence order: Hit, AP, S (GM)', async ({ page }) => {
+  await page.goto('#/codex/unit/tactical-astartes');
+  await page.getByRole('button', { name: 'Heavy Bolter', exact: true }).first().click();
+  const labels = await page.getByRole('dialog').locator('dl.stats dt').allTextContents();
+  expect(labels).toEqual(['Range', 'A', 'Type', 'Hit', 'AP', 'S', 'D']);
+});

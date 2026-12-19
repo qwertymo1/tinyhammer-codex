@@ -16,8 +16,8 @@
     { key: 'range', label: 'Range', num: false },
     { key: 'attacks', label: 'A', num: false },
     { key: 'hit', label: 'Hit', num: true },
-    { key: 's', label: 'S', num: false },
     { key: 'ap', label: 'AP', num: true },
+    { key: 's', label: 'S', num: false },
     { key: 'd', label: 'D', num: false },
   ];
 

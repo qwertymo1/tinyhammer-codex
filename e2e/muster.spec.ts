@@ -57,6 +57,19 @@ test('sponsons come as a pair: Sicaran two Heavy Bolters cost 20 + 10 premium (G
   await expect(page.getByRole('button', { name: /^2× Heavy Bolter/ })).toContainText('pair');
 });
 
+test('a Land Raider swaps its lascannons for a pair of Quad Meltaguns: twin-linked cost doubled, double shots (GM)', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /Land Raider/);
+  const before = Number(await page.getByTestId('unit-points').textContent());
+  await page.getByRole('button', { name: 'Swap Twin-Linked Lascannon' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Quad Meltagun/ }).click();
+  // 2 x (2 x 15) in place of 2 x Twin-Linked Lascannon (TL 18 each).
+  await expect(page.getByTestId('unit-points')).toHaveText(String(before + 60 - 36));
+  await page.getByRole('button', { name: /^2× Quad Meltagun/ }).click();
+  await expect(page.getByRole('dialog').getByText('30 pts (quad: twin-linked, double shots)')).toBeVisible();
+});
+
 test('GM changes open for a unit carrying a weapon and its twin-linked version', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

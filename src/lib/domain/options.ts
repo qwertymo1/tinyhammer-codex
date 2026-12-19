@@ -1,4 +1,4 @@
-import type { Datasheet } from '../data/types';
+import type { Datasheet, Upgrade } from '../data/types';
 
 /** A datasheet option line with a points premium ("15/ea"): what it offers and what it adds. */
 export interface PricedOption {
@@ -10,7 +10,12 @@ export interface PricedOption {
   /** Points added to each item taken through the line, on top of the item's own cost (GM). */
   premium: number;
   items: string[];
+  /** Items from a sponsons list: each pick is a paired set, and the premium is charged once per pair (Armory, GM). */
+  paired?: boolean;
 }
+
+/** Sponson lists are always bought as a paired set (Armory). */
+export const isPairedList = (list: string): boolean => /\bsponsons\b/i.test(list);
 
 const PREMIUM = /^\s*\+?(\d+)\s*(?:\/\s*ea)?\s*$/i;
 
@@ -25,6 +30,7 @@ export function optionPremium(costNote: string | undefined): number | null {
  * named items after the colon (or after "with" / "take" when there is none), and every entry of
  * a list a line names ("1 option from the Heavy Weapons list"). Items the unit buys as upgrades
  * are left out (their own price applies), and a line that leaves nothing to pick is dropped.
+ * Entries of a sponsons list come back as a separate choice set marked paired.
  * Conditions in the text ("If this model ...", "take 1 of the following") stay guidance.
  */
 export function pricedOptions(sheet: Datasheet, profile: string): PricedOption[] {
@@ -40,13 +46,36 @@ export function pricedOptions(sheet: Datasheet, profile: string): PricedOption[]
       ? o.text.slice(o.text.lastIndexOf(':') + 1)
       : (o.text.split(swap ? /\bwith\b/i : /\btake\b/i).pop() ?? '');
     const items: string[] = [];
+    const pairs: string[] = [];
     for (const part of tail.split(/[;,]/)) {
       const p = part.trim().replace(/\.$/, '').replace(/^1\s+/, '');
       const ref = /option from (?:either )?the (.+?) list/i.exec(p);
-      if (ref) for (const list of ref[1].split(/\s+or\s+(?:the\s+)?/i)) items.push(...(sheet.lists[list.trim()] ?? []));
+      if (ref)
+        for (const list of ref[1].split(/\s+or\s+(?:the\s+)?/i).map((l) => l.trim()))
+          (isPairedList(list) ? pairs : items).push(...(sheet.lists[list] ?? []));
       else if (p && !upgrades.has(p.toLowerCase())) items.push(p);
     }
-    if (items.length) out.push({ text: o.text, mode: swap ? 'swap' : 'add', ...(from ? { from } : {}), premium, items: [...new Set(items)] });
+    const base = { text: o.text, mode: swap ? ('swap' as const) : ('add' as const), ...(from ? { from } : {}), premium };
+    if (items.length) out.push({ ...base, items: [...new Set(items)] });
+    if (pairs.length) out.push({ ...base, items: [...new Set(pairs)], paired: true });
   }
   return out;
+}
+
+/**
+ * An upgrade's price: its own cost plus the premium of a priced option line that names it (GM: the
+ * Sicaran's "Extra Armor; ... Light Vehicle Sponsons" line, 10, makes its 20 point Extra Armor cost 30).
+ */
+export function upgradeCost(sheet: Datasheet, up: Upgrade): number {
+  const name = up.name.toLowerCase();
+  for (const o of sheet.options) {
+    const premium = optionPremium(o.costNote);
+    if (premium === null) continue;
+    const named = o.text
+      .slice(o.text.lastIndexOf(':') + 1)
+      .split(/[;,]/)
+      .some((part) => part.trim().replace(/\.$/, '').replace(/^1\s+/, '').toLowerCase() === name);
+    if (named) return up.cost + premium;
+  }
+  return up.cost;
 }

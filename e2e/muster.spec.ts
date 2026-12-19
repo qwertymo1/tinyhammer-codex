@@ -44,6 +44,19 @@ test('wargear from a priced datasheet option costs its premium on top (GM: Hellf
   await expect(page.getByTestId('unit-points')).toHaveText(String(before + 35));
 });
 
+test('sponsons come as a pair: Sicaran two Heavy Bolters cost 20 + 10 premium (GM)', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /Sicaran Battle Tank/);
+  const before = Number(await page.getByTestId('unit-points').textContent());
+  await page.getByRole('button', { name: 'Add wargear' }).click();
+  const offered = page.getByRole('dialog').locator('.priced').filter({ hasText: 'per pair' });
+  await expect(offered.getByRole('button', { name: /^2× Heavy Bolter.*\+30$/ })).toBeVisible();
+  await offered.getByRole('button', { name: /^2× Heavy Bolter/ }).click();
+  await expect(page.getByTestId('unit-points')).toHaveText(String(before + 30));
+  await expect(page.getByRole('button', { name: /^2× Heavy Bolter/ })).toContainText('pair');
+});
+
 test('GM changes open for a unit carrying a weapon and its twin-linked version', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

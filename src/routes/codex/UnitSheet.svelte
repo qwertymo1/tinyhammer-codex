@@ -2,6 +2,7 @@
   import { codex } from '../../lib/data/active.svelte';
   import { resolveWeapon } from '../../lib/data/weapons';
   import { ROLE_NAMES } from '../../lib/domain/forceOrg';
+  import { upgradeCost } from '../../lib/domain/options';
   import { href } from '../../lib/router';
   import Badge from '../../lib/ui/Badge.svelte';
   import Header from '../../lib/ui/Header.svelte';
@@ -93,7 +94,9 @@
       <ul class="defs">
         {#each unit.upgrades as u (u.id)}
           <li>
-            <div class="def-head"><strong>{u.name}</strong><span class="def-cost">{u.cost} pts / {u.per}</span></div>
+            <div class="def-head"><strong>{u.name}</strong><span class="def-cost"
+                >{upgradeCost(unit, u)} pts / {u.per}{upgradeCost(unit, u) !== u.cost ? ` (${u.cost} + ${upgradeCost(unit, u) - u.cost} option)` : ''}</span
+              ></div>
             {#if u.text}<RichText md={u.text} />{/if}
             {#if u.appliesTo?.length}<span class="applies">{u.appliesTo.join(', ')}</span>{/if}
           </li>

@@ -80,6 +80,22 @@
       "Conversion Beamer",
       "Magnamelta",
       "Plasma Destructor"
+    ],
+    "Light Vehicle Sponsons": [
+      "Assault Cannon",
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Hurricane Bolter",
+      "Lascannon",
+      "Multimelta",
+      "Plasma Cannon",
+      "Twin Flamer",
+      "TL Grav-gun",
+      "TL Meltagun",
+      "TL Plasma Gun",
+      "Volkite Caliver"
     ]
   }
 }

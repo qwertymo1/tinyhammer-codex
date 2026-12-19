@@ -36,6 +36,8 @@ export interface Item {
   replaces?: string;
   /** Points added to each one, taken through a datasheet option with a premium ("15/ea") (GM: item cost + premium). */
   premium?: number;
+  /** Taken as a paired set from a sponsons list (Armory): `count` counts weapons, a premium is charged per pair. */
+  paired?: boolean;
 }
 
 export interface Upgrade {

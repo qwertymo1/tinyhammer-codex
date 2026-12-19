@@ -13,6 +13,7 @@
     type ArmyUnit,
   } from '../../lib/domain/army';
   import { effectiveRole, ROLE_NAMES } from '../../lib/domain/forceOrg';
+  import { upgradeCost } from '../../lib/domain/options';
   import { armyPoints, unitPoints } from '../../lib/domain/points';
   import { href } from '../../lib/router';
   import { saveArmy } from '../../lib/storage/stores.svelte';
@@ -173,7 +174,11 @@
           <li>
             <div class="up-head">
               <strong>{up.name}</strong>
-              <span class="up-cost">{up.cost} pts / {up.per}</span>
+              <span class="up-cost"
+                >{upgradeCost(sheet, up)} pts / {up.per}{upgradeCost(sheet, up) !== up.cost
+                  ? ` (${up.cost} + ${upgradeCost(sheet, up) - up.cost} option)`
+                  : ''}</span
+              >
             </div>
             {#if up.text}<p class="up-text">{up.text}</p>{/if}
             {#if up.per === 'model'}

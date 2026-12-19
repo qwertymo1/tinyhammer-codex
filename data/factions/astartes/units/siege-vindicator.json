@@ -42,8 +42,7 @@
       "text": "This unit may include up to 1 additional Siege Vindicator"
     },
     {
-      "text": "Any model may exchange their 1 Demolisher Cannon with: 1 Thunderfire Cannon",
-      "costNote": "Aany"
+      "text": "Any model may exchange their 1 Demolisher Cannon with: 1 Thunderfire Cannon"
     },
     {
       "text": "Any model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter"
@@ -83,5 +82,22 @@
     "Astartes",
     "Imperium"
   ],
-  "lists": {}
+  "lists": {
+    "Light Vehicle Sponsons": [
+      "Assault Cannon",
+      "Autocannon",
+      "Grav-cannon",
+      "Heavy Bolter",
+      "Heavy Flamer",
+      "Hurricane Bolter",
+      "Lascannon",
+      "Multimelta",
+      "Plasma Cannon",
+      "Twin Flamer",
+      "TL Grav-gun",
+      "TL Meltagun",
+      "TL Plasma Gun",
+      "Volkite Caliver"
+    ]
+  }
 }

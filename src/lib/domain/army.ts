@@ -108,6 +108,7 @@ export function swapItem(
   const origin = originOf(item);
   item.name = to;
   delete item.premium;
+  delete item.paired;
   if (to === origin) {
     delete item.replaces;
     delete item.doubled;
@@ -193,16 +194,21 @@ export function addGroup(unit: ArmyUnit, sheet: Datasheet, profile: string): Arm
   return { ...unit, groups: [...clone(unit.groups), { profile, count: 1, loadout: defaultLoadout(sheet, profile) }] };
 }
 
-/** Gives every model in a group one more of an item (stacks with an existing entry). */
-/** Adds one item; one taken through a priced datasheet option carries its premium (kept apart from plain copies). */
-export function addItem(unit: ArmyUnit, groupIdx: number, name: string, opts: { premium?: number } = {}): ArmyUnit {
+/**
+ * Gives every model in a group one more of an item (stacks with a matching entry). One taken through a
+ * priced datasheet option carries its premium; a sponson pick is a paired set and adds two. Priced and
+ * paired copies are kept apart from plain ones.
+ */
+export function addItem(unit: ArmyUnit, groupIdx: number, name: string, opts: { premium?: number; paired?: boolean } = {}): ArmyUnit {
   const groups = clone(unit.groups);
   const g = groups[groupIdx];
   if (!g) return unit;
   const premium = opts.premium || undefined;
-  const existing = g.loadout.find((i) => i.name === name && !i.replaces && i.premium === premium);
-  if (existing) existing.count += 1;
-  else g.loadout.push({ name, count: 1, ...(premium ? { premium } : {}) });
+  const paired = opts.paired || undefined;
+  const n = paired ? 2 : 1;
+  const existing = g.loadout.find((i) => i.name === name && !i.replaces && i.premium === premium && i.paired === paired);
+  if (existing) existing.count += n;
+  else g.loadout.push({ name, count: n, ...(premium ? { premium } : {}), ...(paired ? { paired } : {}) });
   return { ...unit, groups };
 }
 

@@ -110,6 +110,18 @@
       "Multi-Melta",
       "Plasma Cannon",
       "Volkite Caliver"
+    ],
+    "Heavy Vehicle Sponsons": [
+      "TL Assault Cannon",
+      "TL Autocannon",
+      "TL Heavy Bolter",
+      "Twin Heavy Flamer",
+      "Grav-cannon w/ Grav-Amp",
+      "Hurricane Bolter",
+      "TL Lascannon",
+      "TL Multimelta",
+      "TL Plasma Cannon",
+      "Volkite Culverin"
     ]
   }
 }

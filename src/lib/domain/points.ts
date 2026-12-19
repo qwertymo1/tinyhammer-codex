@@ -1,6 +1,7 @@
 import type { Codex, Item } from '../data/types';
 import { resolveWeapon } from '../data/weapons';
 import { defaultLoadout, resolveSheet, type Army, type ArmyUnit } from './army';
+import { upgradeCost } from './options';
 
 /**
  * Points for one weapon by name. Twin-linked uses the TL cost, else 1.5x base rounded down; Twin is
@@ -21,8 +22,9 @@ function loadoutCost(items: Item[], codex: Codex, unresolved: Set<string>): numb
     if (c === null && !i.premium) unresolved.add(i.name);
     // Gear taken through an x2 option (not the model's original equipment) costs double.
     sum += (i.count + Math.min(i.doubled ?? 0, i.count)) * (c ?? 0);
-    // Gear taken through a priced option costs its premium on top (Targeter has no profile: premium only).
-    sum += i.count * (i.premium ?? 0);
+    // Gear taken through a priced option costs its premium on top (Targeter has no profile: premium only);
+    // a paired set of sponsons pays it once per pair.
+    sum += (i.paired ? Math.ceil(i.count / 2) : i.count) * (i.premium ?? 0);
   }
   return sum;
 }
@@ -43,7 +45,7 @@ export function unitPoints(
   for (const u of unit.upgrades) {
     const up = sheet.upgrades.find((x) => x.id === u.upgradeId);
     if (!up || u.count <= 0) continue;
-    const pts = up.cost * (up.per === 'model' ? u.count : 1);
+    const pts = upgradeCost(sheet, up) * (up.per === 'model' ? u.count : 1);
     lines.push({ label: up.per === 'model' ? `${u.count} × ${up.name}` : up.name, pts });
   }
   const computed = lines.reduce((s, l) => s + l.pts, 0);

@@ -23,8 +23,10 @@ describe('priced datasheet options (GM: the premium is added to the item cost)',
   it('expands "1 option from the X list" and leaves out upgrades the unit buys separately', () => {
     const sicaran = opts('sicaran-battle-tank', 'Sicaran Battle Tank');
     expect(sicaran.find((o) => o.premium === 5)?.items).toEqual(codex.units['sicaran-battle-tank'].lists['Heavy Weapons']);
-    // "Extra Armor" is an upgrade with its own price, and the sponsons list is not on the sheet: nothing to pick.
-    expect(sicaran.find((o) => o.premium === 10)).toBeUndefined();
+    // "Extra Armor" is an upgrade (priced on its own, plus the premium); the sponsons list comes back as pairs.
+    expect(sicaran.filter((o) => o.premium === 10)).toEqual([
+      expect.objectContaining({ paired: true, items: codex.units['sicaran-battle-tank'].lists['Light Vehicle Sponsons'] }),
+    ]);
   });
 
   it('reads a line with no colon', () => {

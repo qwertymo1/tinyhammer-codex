@@ -2,7 +2,7 @@
   import type { Datasheet } from '../../lib/data/types';
   import { resolveWeapon } from '../../lib/data/weapons';
   import { addItem, doubledPick, originOf, removeItem, swapItem, type ArmyUnit } from '../../lib/domain/army';
-  import { pricedOptions } from '../../lib/domain/options';
+  import { isPairedList, pricedOptions } from '../../lib/domain/options';
   import { unitPoints, weaponCost } from '../../lib/domain/points';
   import Icon from '../../lib/ui/Icon.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
@@ -12,7 +12,7 @@
   /**
    * One model group's wargear. The sheet's priced option lines come first (each choice costs its
    * premium on top, GM), then its named lists, then every weapon; option conditions are shown as
-   * guidance, never enforced. "A & B" entries give both items.
+   * guidance, never enforced. "A & B" entries give both items. Sponson lists add a paired set.
    */
   let { unit, idx, sheet, onchange }: { unit: ArmyUnit; idx: number; sheet: Datasheet; onchange: (u: ArmyUnit) => void } =
     $props();
@@ -58,29 +58,32 @@
   /** Whether the pick would carry the x2 mark (the slot's own original item never does). */
   const marked = (entry: string, list?: string) => isDoubled(list) && entry.split(' & ')[0] !== origin;
 
+  /** An added pick from a sponsons list is a paired set (Armory); a swap keeps the slot's count. */
+  const pairs = (list?: string, paired?: boolean) => picker?.mode === 'add' && (!!paired || (!!list && isPairedList(list)));
+
   /** The unit after picking `entry` (from sheet list `list`, if any). */
-  function apply(entry: string, list?: string, premium?: number): ArmyUnit {
+  function apply(entry: string, list?: string, premium?: number, paired?: boolean): ArmyUnit {
     const [first, ...rest] = entry.split(' & ');
     let next =
       picker?.mode === 'swap' && picker.at !== undefined
         ? swapItem(unit, idx, picker.at, first, { doubled: isDoubled(list), premium })
-        : addItem(unit, idx, first, { premium });
+        : addItem(unit, idx, first, { premium, paired: pairs(list, paired) });
     for (const r of rest) next = addItem(next, idx, r);
     return next;
   }
   /** What the pick does to the unit's points, worked out exactly as the total is. */
-  const delta = (entry: string, list?: string, premium?: number) => {
+  const delta = (entry: string, list?: string, premium?: number, paired?: boolean) => {
     if (cost(entry) === null && !premium) return '';
-    const d = unitPoints(apply(entry, list, premium), codex).computed - unitPoints(unit, codex).computed;
+    const d = unitPoints(apply(entry, list, premium, paired), codex).computed - unitPoints(unit, codex).computed;
     return d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '±0';
   };
   const filtered = $derived(
     filter.trim() ? allWeapons.filter((w) => w.name.toLowerCase().includes(filter.trim().toLowerCase())) : allWeapons,
   );
 
-  function choose(entry: string, list?: string, premium?: number) {
+  function choose(entry: string, list?: string, premium?: number, paired?: boolean) {
     if (!picker) return;
-    onchange(apply(entry, list, premium));
+    onchange(apply(entry, list, premium, paired));
     picker = null;
   }
 
@@ -96,7 +99,8 @@
       <button type="button" class="name" onclick={() => (viewing = it.name)}>
         {it.count > 1 ? `${it.count}× ` : ''}{it.name}
         {#if it.doubled}<span class="x2" title="Taken through an x2 option: costs double">x2</span>{/if}
-        {#if it.premium}<span class="x2" title="Taken through a datasheet option: +{it.premium} pts each on top of its cost">+{it.premium}</span>{/if}
+        {#if it.paired}<span class="x2" title="A paired set of sponsons">pair</span>{/if}
+        {#if it.premium}<span class="x2" title="Taken through a datasheet option: +{it.premium} pts {it.paired ? 'per pair' : 'each'} on top of its cost">+{it.premium}</span>{/if}
         {#if !resolveWeapon(it.name, codex.weapons)}<span class="nocost">no profile</span>{/if}
       </button>
       <button type="button" class="btn btn-quiet small" aria-label="Swap {it.name}" onclick={() => open('swap', it.name, i)}>Swap</button>
@@ -139,13 +143,16 @@
 
   {#each priced as o, oi (oi)}
     <div class="priced">
-      <h3>Datasheet option · +{o.premium} pts each</h3>
+      <h3>Datasheet option · +{o.premium} pts {o.paired && picker?.mode === 'add' ? 'per pair' : 'each'}</h3>
       <p class="opt-text">{o.text}</p>
+      {#if o.paired && picker?.mode === 'add'}<p class="opt-text">Sponsons come as a pair: each choice adds two.</p>{/if}
       <ul class="choices">
         {#each o.items as n (n)}
           <li>
-            <button type="button" onclick={() => choose(n, undefined, o.premium)}
-              ><span>{n}<span class="x2">+{o.premium}</span></span><span class="delta">{delta(n, undefined, o.premium)}</span></button
+            <button type="button" onclick={() => choose(n, undefined, o.premium, o.paired)}
+              ><span>{o.paired && picker?.mode === 'add' ? `2× ${n}` : n}<span class="x2">+{o.premium}</span></span><span class="delta"
+                >{delta(n, undefined, o.premium, o.paired)}</span
+              ></button
             >
           </li>
         {/each}
@@ -155,12 +162,12 @@
 
   {#each Object.entries(sheet.lists) as [list, names] (list)}
     {#if names.length}
-      <h3>{list}</h3>
+      <h3>{list}{pairs(list) ? ' · pairs' : ''}</h3>
       <ul class="choices">
         {#each names as n (n)}
           <li>
             <button type="button" onclick={() => choose(n, list)}
-              ><span>{n}{#if marked(n, list)}<span class="x2">x2</span>{/if}</span><span class="delta"
+              ><span>{pairs(list) ? `2× ${n}` : n}{#if marked(n, list)}<span class="x2">x2</span>{/if}</span><span class="delta"
                 >{delta(n, list)}</span
               ></button
             >

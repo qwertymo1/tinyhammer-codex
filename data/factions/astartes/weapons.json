@@ -2184,5 +2184,26 @@
       }
     ],
     "note": "When firing this weapon, choose one of the profiles below"
+  },
+  {
+    "id": "omega-twin-plasma-cannon",
+    "name": "Omega Twin Plasma Cannon",
+    "cost": 45,
+    "profiles": [
+      {
+        "name": "Omega Twin Plasma Cannon",
+        "range": "18”",
+        "attacks": "4",
+        "type": "Heavy",
+        "hit": 0,
+        "ap": -5,
+        "s": "9",
+        "d": "1",
+        "abilities": [
+          "Overcharge",
+          "Twin-Linked"
+        ]
+      }
+    ]
   }
 ]

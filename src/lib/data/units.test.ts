@@ -87,3 +87,33 @@ describe('resolveWeapon', () => {
     expect(resolveWeapon('Banana Cannon', codex.weapons)).toBeUndefined();
   });
 });
+
+describe('GM answers (December 2026)', () => {
+  it('prices the Close Combat Weapon (shared by every army) and the Omega Twin Plasma Cannon', () => {
+    expect(resolveWeapon('Close Combat Weapon', codex.weapons)?.weapon.cost).toBe(0);
+    const omega = resolveWeapon('Omega Twin Plasma Cannon', codex.weapons)?.weapon;
+    expect(omega?.cost).toBe(45);
+    expect(omega?.profiles[0]).toMatchObject({ range: '18”', attacks: '4', type: 'Heavy', ap: -5, s: '9', d: '1' });
+    const core = JSON.parse(readDataDir()['data/core/weapons.json']) as { name: string }[];
+    expect(core.map((w) => w.name)).toContain('Close Combat Weapon');
+  });
+
+  it('defines the weapon rules the GM supplied', () => {
+    const names = codex.glossary.map((g) => g.name);
+    for (const n of ['Melta X', 'Precision', 'Ammo X', 'Psychic', 'Unwieldy', 'Advantage', 'Twin']) expect(names).toContain(n);
+  });
+
+  it('drops the AV column and the empty Librarian powers question', () => {
+    expect(JSON.stringify(codex.units['astartes-bikers'])).not.toMatch(/\bAV\b/);
+    expect(codex.units['astartes-librarian'].unclear ?? []).toEqual([]);
+  });
+
+  it('keeps only unanswered questions for the GM', () => {
+    expect(codex.questions).toMatch(/Splash/);
+    expect(codex.questions).not.toMatch(/Attack Sequence|AV column|x2|Twin-linked costs|Missing profiles/);
+  });
+
+  it('writes out the attack sequence in the combat rules', () => {
+    expect(codex.rules.some((r) => r.title === 'Attack Sequence')).toBe(true);
+  });
+});

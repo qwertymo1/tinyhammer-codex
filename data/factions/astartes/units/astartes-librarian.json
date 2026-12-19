@@ -330,6 +330,10 @@
         "Indomitus Librarian",
         "Tartaros Librarian"
       ]
+    },
+    {
+      "name": "Librarian Powers",
+      "text": "Librarian psychic powers are still in development: Smite is the only playable power for now. Mastery Level prices in the Terminator wargear options are for Librarians in Terminator Armour."
     }
   ],
   "keywords": [
@@ -357,8 +361,5 @@
       "Volkite Serpenta"
     ],
     "Librarian Powers": []
-  },
-  "unclear": [
-    "The \"Librarian Powers\" list is empty on the source sheet."
-  ]
+  }
 }

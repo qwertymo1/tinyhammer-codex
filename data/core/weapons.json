@@ -1,0 +1,20 @@
+[
+  {
+    "id": "close-combat-weapon",
+    "name": "Close Combat Weapon",
+    "cost": 0,
+    "profiles": [
+      {
+        "name": "Close Combat Weapon",
+        "range": "1”",
+        "attacks": "+0",
+        "type": "Melee",
+        "hit": 0,
+        "ap": 0,
+        "s": "+0",
+        "d": "1",
+        "abilities": []
+      }
+    ]
+  }
+]

@@ -44,15 +44,16 @@ again.
 
 | What | File |
 |---|---|
-| Core rules chapters (turn, combat, psychic, army construction, setup and missions) | `data/rules/01-…` to `05-….md` |
-| Astartes rules (ATSKNF, Chapter Tactics, Special Issue Equipment, ammo, armory) | `data/rules/10-astartes.md` |
-| Weapon types, weapon special rules, universal special rules | `data/glossary.json` |
-| Stratagems | `data/stratagems.json` |
-| Wound chart (row = Strength 1–20, column = Toughness 1–20, `null` = cannot wound) | `data/wound-chart.json` |
-| Mission and its scoring buttons | `data/missions/dawn-of-war.json` |
-| Unit datasheets (stats, gear, options, upgrades, abilities, lists) | `data/units/<unit>.json` |
-| Weapon profiles and costs (`aliases` = other spellings used on sheets) | `data/weapons.json` |
-| Questions for the GM | `data/questions.md` |
+| Core rules chapters (turn, combat, psychic, army construction, setup and missions) | `data/core/rules/01-…` to `05-….md` |
+| Astartes rules (ATSKNF, Chapter Tactics, Special Issue Equipment, ammo, armory) | `data/factions/astartes/rules/10-astartes.md` |
+| Weapon types, weapon special rules, universal special rules | `data/core/glossary.json` |
+| Stratagems | `data/core/stratagems.json` |
+| Wound chart (row = Strength 1–20, column = Toughness 1–20, `null` = cannot wound) | `data/core/wound-chart.json` |
+| Mission and its scoring buttons | `data/core/missions/dawn-of-war.json` |
+| Unit datasheets (stats, gear, options, upgrades, abilities, lists) | `data/factions/astartes/units/<unit>.json` |
+| Astartes weapon profiles and costs (`aliases` = other spellings used on sheets) | `data/factions/astartes/weapons.json` |
+| Weapons every army can use (Close Combat Weapon) | `data/core/weapons.json` |
+| Questions for the GM | `data/core/questions.md` |
 
 Renaming a weapon: keep the old name in its `aliases` list, so armies already saved on phones
 still find it and keep their points. Renaming or removing a unit (or one of its model types) is

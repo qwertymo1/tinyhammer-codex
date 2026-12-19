@@ -390,7 +390,7 @@
     "id": "twin-linked",
     "name": "Twin-Linked",
     "kind": "weapon-rule",
-    "text": "Failed Hit results must be re-rolled.",
+    "text": "Failed Hit results must be re-rolled. Taking a weapon as Twin-Linked costs 1.5x its points (rounded down).",
     "match": [
       "twin-linked",
       "twin linked"
@@ -592,6 +592,69 @@
     "text": "Units arriving from Strategic Reserves via Deep Strike may be placed anywhere on the table wholly within 12” of a friendly unit, and more than 4” away from any enemy models.",
     "match": [
       "deep strike"
+    ]
+  },
+  {
+    "id": "melta",
+    "name": "Melta X",
+    "kind": "weapon-rule",
+    "text": "When this weapon successfully Wounds a target that is at or within half range of the attacking model, it increases the Damage of these attacks by X.",
+    "match": [
+      "melta"
+    ]
+  },
+  {
+    "id": "precision",
+    "name": "Precision",
+    "kind": "weapon-rule",
+    "text": "Successful hits from this weapon that exceed the target hit number AND are a natural 10 are not allocated as normal; instead, the player who made these attacks may allocate the attack to whichever eligible model in the unit they wish.",
+    "match": [
+      "precision"
+    ]
+  },
+  {
+    "id": "ammo",
+    "name": "Ammo X",
+    "kind": "weapon-rule",
+    "text": "A weapon with Ammo may only be used X times during the battle, and cannot be selected again once fully depleted.",
+    "match": [
+      "ammo"
+    ]
+  },
+  {
+    "id": "psychic",
+    "name": "Psychic",
+    "kind": "weapon-rule",
+    "text": "Grants the wearer the Force Weapon psychic power: it can be cast after the model successfully hits a target with a Psychic weapon, Warp Charge 1; if passed, the weapon gains the listed abilities until the end of the phase.",
+    "match": [
+      "psychic"
+    ]
+  },
+  {
+    "id": "unwieldy",
+    "name": "Unwieldy",
+    "kind": "weapon-rule",
+    "text": "A weapon with Unwieldy can never have the model's Attacks bonus applied to it.",
+    "match": [
+      "unwieldy"
+    ]
+  },
+  {
+    "id": "twin",
+    "name": "Twin",
+    "kind": "weapon-rule",
+    "text": "A Twin weapon costs double the weapon's points and doubles the A of the ranged weapon.",
+    "match": [
+      "twin"
+    ]
+  },
+  {
+    "id": "advantage",
+    "name": "Advantage",
+    "kind": "term",
+    "text": "A * next to a value on a weapon profile (such as A or D) means that value has Advantage: an attack with Advantage rolls 1 additional die when determining that value or making that roll. Multiple * symbols mean that many additional dice.",
+    "match": [
+      "advantage"
     ]
   }
 ]

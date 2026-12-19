@@ -32,8 +32,9 @@ test('a weapon ability opens its rule', async ({ page }) => {
   await expect(page.getByRole('dialog').getByText(/Alternate profile/)).toBeVisible();
 });
 
-test('unclear source text links to the questions page', async ({ page }) => {
-  await page.goto('#/codex/unit/astartes-bikers');
-  await page.getByRole('link', { name: 'Unclear in source' }).first().click();
+test('the questions still open for the GM are one tap from the Codex', async ({ page }) => {
+  await page.goto('#/codex');
+  await page.getByRole('link', { name: /Questions for the GM/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Questions for the GM' })).toBeVisible();
+  await expect(page.getByText(/What does Splash do/)).toBeVisible();
 });

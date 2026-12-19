@@ -12,7 +12,7 @@
 
 <Sheet open={!!name} title={name ?? ''} {onclose}>
   {#if found}
-    <WeaponCard weapon={found.weapon} twinLinked={found.twinLinked} />
+    <WeaponCard weapon={found.weapon} twinLinked={found.twinLinked} twin={found.twin} />
   {:else if name}
     <p class="none">This item has no profile or cost in the rules. <Badge /></p>
   {/if}

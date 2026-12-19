@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readDataDir } from '../data/readFiles';
 import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
-import { addUnit, changeProfile, newArmy, resolveSheet, splitGroup, swapItem, type ArmyUnit } from './army';
+import { addUnit, changeProfile, doubledPick, newArmy, resolveSheet, splitGroup, swapItem, type ArmyUnit } from './army';
 import { armyPoints, unitPoints, weaponCost } from './points';
 
 const codex = buildCodex(readDataDir(FIXTURE_ROOT));
@@ -80,5 +80,47 @@ describe('unitPoints', () => {
     let army = addUnit(newArmy('Two'), codex.units['tactical-astartes']);
     army = addUnit(army, codex.units['astartes-captain']);
     expect(armyPoints(army, codex)).toBe(152);
+  });
+});
+
+describe('x2 options and Twin weapons (GM answers)', () => {
+  const captain = () => unitOf('astartes-captain');
+  const base = () => unitPoints(captain(), codex).total;
+
+  it('a swap through an x2 option costs double the new weapon, less the old one', () => {
+    const u = swapItem(captain(), 0, 'Boltgun', 'Power Sword', { doubled: true });
+    expect(u.groups[0].loadout.find((i) => i.name === 'Power Sword')?.doubled).toBe(true);
+    expect(unitPoints(u, codex).total).toBe(base() + 2 * 7 - 3);
+  });
+
+  it('swapping back to the original item costs nothing extra', () => {
+    const there = swapItem(captain(), 0, 'Boltgun', 'Power Sword', { doubled: true });
+    const back = swapItem(there, 0, 'Power Sword', 'Boltgun', { doubled: true });
+    expect(back.groups[0].loadout.find((i) => i.name === 'Boltgun')?.doubled).toBeUndefined();
+    expect(unitPoints(back, codex).total).toBe(base());
+  });
+
+  it('an ordinary swap is not doubled', () => {
+    const u = swapItem(captain(), 0, 'Boltgun', 'Power Sword');
+    expect(unitPoints(u, codex).total).toBe(base() + 7 - 3);
+  });
+
+  it('a Twin weapon costs double; Twin-Linked keeps its 1.5x price', () => {
+    expect(weaponCost('Twin Lascannon', codex)).toBe(24);
+    expect(weaponCost('Twin-Linked Heavy Bolter', codex)).toBe(15);
+  });
+});
+
+describe('doubledPick', () => {
+  const sheet = codex.units['astartes-captain'];
+  it('is true for a pick from the list an x2 option names for the item being swapped', () => {
+    expect(doubledPick(sheet, 'Astartes Captain', 'Boltgun', 'Captain Weapons')).toBe(true);
+  });
+  it('is false for other lists, other items and similarly named lists', () => {
+    expect(doubledPick(sheet, 'Astartes Captain', 'Boltgun', 'Melee Weapons')).toBe(false);
+    expect(doubledPick(sheet, 'Astartes Captain', 'Bolt Pistol', 'Captain Weapons')).toBe(false);
+    expect(doubledPick(sheet, 'Cataphractii Captain', 'Storm Bolter', 'Melee Weapons')).toBe(false);
+    expect(doubledPick(sheet, 'Cataphractii Captain', 'Storm Bolter', 'Terminator Melee Weapons')).toBe(true);
+    expect(doubledPick(sheet, 'Astartes Captain', 'Boltgun', undefined)).toBe(false);
   });
 });

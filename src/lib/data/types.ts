@@ -30,6 +30,8 @@ export interface ModelProfile extends Stats {
 export interface Item {
   name: string;
   count: number;
+  /** Taken through an option marked x2 on the datasheet: costs double. */
+  doubled?: boolean;
 }
 
 export interface Upgrade {

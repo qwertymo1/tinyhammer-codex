@@ -26,3 +26,10 @@ export const TACTICAL_LEADER_ORDER_P7 = String(Math.max(...profiles.map((p) => b
 export const TACTICAL_SR_BROKEN_1 = `SR ${target(baseStats(tactical, firstProfile, codex).sr + 1)}`;
 const s5t4 = woundTarget(codex.woundChart, 5, 4);
 export const WOUND_S5_T4 = s5t4 === null ? '–' : `${s5t4}+`;
+
+const captain = newUnit(codex.units['astartes-captain']);
+export const CAPTAIN_PTS = String(unitPoints(captain, codex).total);
+/** Captain swapping the Boltgun for a Power Sword through the x2 Captain Weapons option. */
+export const CAPTAIN_X2_SWORD = String(
+  unitPoints(captain, codex).total + 2 * weaponCost('Power Sword', codex)! - weaponCost('Boltgun', codex)!,
+);

@@ -2,10 +2,14 @@ import type { Codex, Item } from '../data/types';
 import { resolveWeapon } from '../data/weapons';
 import { defaultLoadout, resolveSheet, type Army, type ArmyUnit } from './army';
 
-/** Points for one weapon by name. Twin-linked uses the TL cost, else 1.5x base rounded down. null if unpriced. */
+/**
+ * Points for one weapon by name. Twin-linked uses the TL cost, else 1.5x base rounded down; Twin is
+ * double. null if unpriced.
+ */
 export function weaponCost(name: string, codex: Codex): number | null {
   const r = resolveWeapon(name, codex.weapons);
   if (!r || r.weapon.cost === null) return null;
+  if (r.twin) return r.weapon.cost * 2;
   if (!r.twinLinked) return r.weapon.cost;
   return r.weapon.tlCost ?? Math.floor(r.weapon.cost * 1.5);
 }
@@ -15,7 +19,8 @@ function loadoutCost(items: Item[], codex: Codex, unresolved: Set<string>): numb
   for (const i of items) {
     const c = weaponCost(i.name, codex);
     if (c === null) unresolved.add(i.name);
-    sum += i.count * (c ?? 0);
+    // Gear taken through an x2 option (not the model's original equipment) costs double.
+    sum += i.count * (c ?? 0) * (i.doubled ? 2 : 1);
   }
   return sum;
 }

@@ -88,12 +88,50 @@ export function splitGroup(unit: ArmyUnit, groupIdx: number, n: number): ArmyUni
 }
 
 /** Replaces one item in a group's loadout (all of that item's count). */
-export function swapItem(unit: ArmyUnit, groupIdx: number, from: string, to: string): ArmyUnit {
+/**
+ * Swaps one item for another. `doubled` marks a pick made through an x2 option (it costs double);
+ * swapping back to an item from the model's original equipment is never doubled.
+ */
+export function swapItem(
+  unit: ArmyUnit,
+  groupIdx: number,
+  from: string,
+  to: string,
+  opts: { doubled?: boolean; sheet?: Datasheet } = {},
+): ArmyUnit {
   const groups = clone(unit.groups);
-  const item = groups[groupIdx]?.loadout.find((i) => i.name === from);
+  const group = groups[groupIdx];
+  const item = group?.loadout.find((i) => i.name === from);
   if (!item) return unit;
   item.name = to;
+  const original = (opts.sheet ?? unit.sheetSnapshot).equipment[group.profile]?.some((i) => i.name === to);
+  if (opts.doubled && !original) item.doubled = true;
+  else delete item.doubled;
   return { ...unit, groups };
+}
+
+/**
+ * Whether picking from sheet list `list` to replace `from` goes through a datasheet option marked
+ * x2 ("exchange their 1 Boltgun with 1 option from the Captain Weapons list ... x2").
+ */
+export function doubledPick(sheet: Datasheet, profile: string, from: string, list: string | undefined): boolean {
+  if (!list) return false;
+  // Longest names first, so "Terminator Melee Weapons" is not also read as "Melee Weapons".
+  const names = Object.keys(sheet.lists).sort((a, b) => b.length - a.length);
+  return sheet.options.some((o) => {
+    if (o.costNote?.toLowerCase() !== 'x2') return false;
+    if (o.appliesTo?.length && !o.appliesTo.includes(profile)) return false;
+    let text = o.text.toLowerCase();
+    if (!text.includes(from.toLowerCase())) return false;
+    const named: string[] = [];
+    for (const n of names) {
+      if (text.includes(n.toLowerCase())) {
+        named.push(n);
+        text = text.split(n.toLowerCase()).join(' ');
+      }
+    }
+    return named.includes(list);
+  });
 }
 
 /** Switches a group to another profile (e.g. a Terminator variant) and gives it that profile's default gear. */

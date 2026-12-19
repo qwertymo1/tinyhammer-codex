@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Datasheet } from '../../lib/data/types';
   import { resolveWeapon } from '../../lib/data/weapons';
-  import { addItem, removeItem, swapItem, type ArmyUnit } from '../../lib/domain/army';
+  import { addItem, doubledPick, removeItem, swapItem, type ArmyUnit } from '../../lib/domain/army';
   import { weaponCost } from '../../lib/domain/points';
   import Icon from '../../lib/ui/Icon.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
@@ -32,21 +32,29 @@
     const parts = entry.split(' & ').map((p) => weaponCost(p, codex));
     return parts.some((c) => c === null) ? null : parts.reduce((s: number, c) => s + (c as number), 0);
   };
-  const delta = (entry: string) => {
+  /** A pick from `list` that the datasheet marks x2 (only swaps can be). */
+  const isDoubled = (list?: string) =>
+    picker?.mode === 'swap' && !!picker.from && doubledPick(sheet, group.profile, picker.from, list);
+  const original = (name: string) => (sheet.equipment[group.profile] ?? []).some((i) => i.name === name);
+  const delta = (entry: string, list?: string) => {
     const c = cost(entry);
     if (c === null) return '';
-    const from = picker?.from ? (weaponCost(picker.from, codex) ?? 0) : 0;
-    const d = c - from;
+    const fromItem = picker?.from ? group.loadout.find((i) => i.name === picker?.from) : undefined;
+    const from = fromItem ? (weaponCost(fromItem.name, codex) ?? 0) * (fromItem.doubled ? 2 : 1) : 0;
+    const d = c * (isDoubled(list) && !original(entry) ? 2 : 1) - from;
     return d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '±0';
   };
   const filtered = $derived(
     filter.trim() ? allWeapons.filter((w) => w.name.toLowerCase().includes(filter.trim().toLowerCase())) : allWeapons,
   );
 
-  function choose(entry: string) {
+  function choose(entry: string, list?: string) {
     if (!picker) return;
     const [first, ...rest] = entry.split(' & ');
-    let next = picker.mode === 'swap' && picker.from ? swapItem(unit, idx, picker.from, first) : addItem(unit, idx, first);
+    let next =
+      picker.mode === 'swap' && picker.from
+        ? swapItem(unit, idx, picker.from, first, { doubled: isDoubled(list), sheet })
+        : addItem(unit, idx, first);
     for (const r of rest) next = addItem(next, idx, r);
     onchange(next);
     picker = null;
@@ -63,6 +71,7 @@
     <li>
       <button type="button" class="name" onclick={() => (viewing = it.name)}>
         {it.count > 1 ? `${it.count}× ` : ''}{it.name}
+        {#if it.doubled}<span class="x2" title="Taken through an x2 option: costs double">x2</span>{/if}
         {#if !resolveWeapon(it.name, codex.weapons)}<span class="nocost">no profile</span>{/if}
       </button>
       <button type="button" class="btn btn-quiet small" aria-label="Swap {it.name}" onclick={() => open('swap', it.name)}>Swap</button>
@@ -109,7 +118,11 @@
       <ul class="choices">
         {#each names as n (n)}
           <li>
-            <button type="button" onclick={() => choose(n)}><span>{n}</span><span class="delta">{delta(n)}</span></button>
+            <button type="button" onclick={() => choose(n, list)}
+              ><span>{n}{#if isDoubled(list) && !original(n)}<span class="x2">x2</span>{/if}</span><span class="delta"
+                >{delta(n, list)}</span
+              ></button
+            >
           </li>
         {/each}
       </ul>
@@ -150,6 +163,15 @@
     color: var(--bone);
     font-weight: 700;
     text-align: left;
+  }
+  .x2 {
+    margin-left: var(--space-2);
+    padding: 0 var(--space-1);
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    color: var(--gold);
+    font-size: var(--text-xs);
+    font-weight: 800;
   }
   .nocost {
     margin-left: var(--space-2);

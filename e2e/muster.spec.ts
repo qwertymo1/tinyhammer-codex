@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { TACTICAL_PTS, TACTICAL_WITH_PLASMA } from './expected';
+import { CAPTAIN_PTS, CAPTAIN_X2_SWORD, TACTICAL_PTS, TACTICAL_WITH_PLASMA } from './expected';
 
 async function addUnit(page: Page, name: RegExp) {
   await page.getByRole('link', { name: 'Add unit' }).click();
@@ -54,4 +54,17 @@ test('custom unit takes its own points', async ({ page }) => {
   await page.getByRole('spinbutton', { name: 'Pts / model' }).fill('40');
   await page.getByRole('spinbutton', { name: 'Pts / model' }).blur();
   await expect(page.getByTestId('army-total')).toHaveText('40');
+});
+
+test('wargear from an x2 option costs double and stays marked after a reload', async ({ page }) => {
+  await page.goto('#/muster');
+  await page.getByRole('button', { name: 'New army' }).click();
+  await addUnit(page, /^Astartes Captain/);
+  await expect(page.getByTestId('army-total')).toHaveText(CAPTAIN_PTS);
+  await page.getByRole('button', { name: 'Swap Boltgun' }).first().click();
+  await page.getByRole('dialog', { name: 'Swap Boltgun' }).getByRole('button', { name: /^Power Sword\s*x2/ }).click();
+  await expect(page.getByTestId('army-total')).toHaveText(CAPTAIN_X2_SWORD);
+  await page.reload();
+  await expect(page.getByTestId('army-total')).toHaveText(CAPTAIN_X2_SWORD);
+  await expect(page.getByRole('button', { name: /^Power Sword\s*x2/ })).toBeVisible();
 });

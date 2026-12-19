@@ -170,3 +170,14 @@ describe('armies from before faction codexes', () => {
     expect(newArmy('Default').faction).toBe('astartes');
   });
 });
+
+describe('x2 picks', () => {
+  it('survive saving and loading', () => {
+    const a = addUnit(newArmy('X2'), codex.units['astartes-captain']);
+    const u = a.units[0];
+    a.units[0] = { ...u, groups: [{ ...u.groups[0], loadout: [{ name: 'Power Sword', count: 1, doubled: true }] }] };
+    const back = readArmies(JSON.parse(JSON.stringify([a])))!;
+    expect(back.rejected ?? []).toEqual([]);
+    expect(back.value[0].units[0].groups[0].loadout[0].doubled).toBe(true);
+  });
+});

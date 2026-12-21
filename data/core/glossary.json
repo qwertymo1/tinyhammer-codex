@@ -21,7 +21,7 @@
     "id": "grenade",
     "name": "Grenade",
     "kind": "weapon-type",
-    "text": "A single grenade may be used by a unit in the Shooting Phase and/or Fight Phase. A model using a Grenade cannot use other weapons in the same phase. Every Grenade is Unwieldy: it can never have the model's Attacks bonus applied to it, even in melee.",
+    "text": "A single grenade may be used by a unit in the Charge, Shooting or Combat Phase. Once a model uses a Grenade in a phase, it can use only Grenade weapons, and no other weapon type, for the rest of that phase. Every Grenade is Unwieldy: it can never have the model's Attacks bonus applied to it, even in melee.",
     "match": [
       "grenade"
     ]
@@ -228,7 +228,7 @@
     "id": "holdout",
     "name": "Holdout",
     "kind": "weapon-rule",
-    "text": "If chosen for melee attacks, no other weapon may be chosen for that action.",
+    "text": "If a model uses this weapon for melee attacks in a phase, it is the only melee weapon that model can use for the rest of that phase: it cannot be combined with another weapon.",
     "match": [
       "holdout"
     ]

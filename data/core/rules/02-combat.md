@@ -11,7 +11,7 @@ Resolve each attack in this order:
 
 ## Melee Attacks
 
-When a model makes melee attacks, it attacks with every melee weapon it is equipped with. Only one of those weapons receives the model's A bonus: once per phase the model chooses that weapon, and the choice lasts for the rest of the phase. The chosen weapon makes attacks equal to its A plus the model's A; every other melee weapon makes attacks equal to its own A. A model with A +2 carrying a Chainaxe (A 3) and a Close Combat Weapon (A 1) gives the bonus to the Chainaxe and makes 5 + 1 = 6 attacks. Unwieldy weapons, which include every Grenade, can never receive the model's A. This applies in both the Charge Phase and the Combat Phase.
+When a model makes melee attacks, it attacks with every melee weapon it is equipped with. Only one of those weapons receives the model's A bonus: once per phase the model chooses that weapon, and the choice lasts for the rest of the phase. The chosen weapon makes attacks equal to its A plus the model's A; every other melee weapon makes attacks equal to its own A. A model with A +2 carrying a Chainaxe (A 3) and a Close Combat Weapon (A 1) gives the bonus to the Chainaxe and makes 5 + 1 = 6 attacks. Unwieldy weapons, which include every Grenade, can never receive the model's A. Two exceptions stop a model attacking with all its weapons: once it uses a Holdout weapon, that is its only melee weapon for the rest of the phase, and once it uses a Grenade, it can use only Grenades for the rest of the phase. This applies in both the Charge Phase and the Combat Phase.
 
 ## Obscuring
 

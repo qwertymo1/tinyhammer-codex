@@ -77,6 +77,16 @@ describe('GM answers (December 2026)', () => {
     expect(text).toMatch(/its A plus the model's A; every other melee weapon makes attacks equal to its own A/);
     expect(text).toMatch(/makes 5 \+ 1 = 6 attacks/);
     expect(text).not.toMatch(/uses that weapon for the rest of the phase/);
+    expect(text).toMatch(/Holdout weapon, that is its only melee weapon for the rest of the phase/);
+    expect(text).toMatch(/Grenade, it can use only Grenades for the rest of the phase/);
+  });
+
+  it('limits Holdout and Grenade users to that weapon for the phase (GM)', () => {
+    const holdout = codex.glossary.find((g) => g.id === 'holdout')!;
+    expect(holdout.text).toMatch(/only melee weapon that model can use for the rest of that phase/);
+    const grenade = codex.glossary.find((g) => g.id === 'grenade')!;
+    expect(grenade.text).toMatch(/Charge, Shooting or Combat Phase/);
+    expect(grenade.text).toMatch(/only Grenade weapons, and no other weapon type, for the rest of that phase/);
   });
 
   it('builds Unwieldy into every Grenade and keeps Unwieldy as its own rule (GM)', () => {

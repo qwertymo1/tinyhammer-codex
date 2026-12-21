@@ -68,12 +68,15 @@ describe('GM answers (December 2026)', () => {
     expect(resolveWeapon('Close Combat Weapon', codex.weapons)?.weapon.profiles[0].attacks).toBe('1');
   });
 
-  it('adds the weapon A to the model A in the Melee Attacks rule, with the GM example', () => {
+  it('attacks with every melee weapon, one of which gets the model A (GM)', () => {
     const titles = codex.rules.map((s) => s.title);
     expect(titles.indexOf('Melee Attacks')).toBe(titles.indexOf('Attack Sequence') + 1);
     const text = codex.rules.find((s) => s.title === 'Melee Attacks')!.body;
-    expect(text).toMatch(/weapon's A plus the model's A/);
-    expect(text).toMatch(/Chainaxe \(A 3\) makes 5 attacks/);
+    expect(text).toMatch(/attacks with every melee weapon it is equipped with/);
+    expect(text).toMatch(/Only one of those weapons receives the model's A bonus/);
+    expect(text).toMatch(/its A plus the model's A; every other melee weapon makes attacks equal to its own A/);
+    expect(text).toMatch(/makes 5 \+ 1 = 6 attacks/);
+    expect(text).not.toMatch(/uses that weapon for the rest of the phase/);
   });
 
   it('builds Unwieldy into every Grenade and keeps Unwieldy as its own rule (GM)', () => {
@@ -83,7 +86,7 @@ describe('GM answers (December 2026)', () => {
     const grenades = codex.weapons.filter((w) => w.profiles.some((p) => p.type === 'Grenade'));
     expect(grenades.map((w) => w.name).sort()).toEqual(['Frag Grenades', 'Krak Grenades', 'Meltabomb']);
     for (const w of grenades) for (const p of w.profiles) expect(p.abilities.join()).not.toMatch(/Unwieldy/);
-    expect(codex.rules.find((r) => r.title === 'Melee Attacks')!.body).toMatch(/Unwieldy weapons, which include every Grenade, never add the model's A/);
+    expect(codex.rules.find((r) => r.title === 'Melee Attacks')!.body).toMatch(/Unwieldy weapons, which include every Grenade, can never receive the model's A/);
   });
 
   it('says a dedicated transport keeps its own role for force organisation (GM)', () => {

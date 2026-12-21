@@ -20,7 +20,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 37,
+      "pts": 35,
       "base": "30mm"
     },
     {
@@ -39,7 +39,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 39,
+      "pts": 37,
       "base": "30mm"
     }
   ],
@@ -133,7 +133,7 @@
     },
     {
       "name": "Teleport Homer",
-      "text": "During the Reinforcement Phase, if this unit is still in reserves then it may send down it's Teleport Homer anywhere on the battlefield more than 12” away from any enemy models; during any following Reinforcement Phase, if this unit arrives via Deep Strike, improve it’s Reinforce Value roll by 2, and it may choose to set up wholly within 6” of the Teleport Homer, as long as they are more than 1” away from any enemy units"
+      "text": "During the Reinforcement Phase, if this unit is still in reserves then it may send down it's Teleport Homer anywhere on the battlefield more than 6” away from any enemy models; during any following Reinforcement Phase, if this unit arrives via Deep Strike, improve it’s Reinforce Value roll by 2, and it may choose to set up wholly within 6” of the Teleport Homer, as long as they are more than 1” away from any enemy units"
     },
     {
       "name": "Targeter",

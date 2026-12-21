@@ -39,7 +39,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 63,
+      "pts": 75,
       "base": "30mm",
       "variantOf": "Astartes Lieutenant"
     },
@@ -59,7 +59,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 56,
+      "pts": 60,
       "base": "30mm",
       "variantOf": "Astartes Lieutenant"
     },
@@ -79,7 +79,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 63,
+      "pts": 71,
       "base": "30mm",
       "variantOf": "Astartes Lieutenant"
     }

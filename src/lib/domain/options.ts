@@ -64,7 +64,7 @@ export function pricedOptions(sheet: Datasheet, profile: string): PricedOption[]
 
 /**
  * An upgrade's price: its own cost plus the premium of a priced option line that names it (GM: the
- * Sicaran's "Extra Armor; ... Light Vehicle Sponsons" line, 10, makes its 20 point Extra Armor cost 30).
+ * Sicaran's "Extra Armor; ... Light Vehicle Sponsons" line, 15, makes its 20 point Extra Armor cost 35).
  */
 export function upgradeCost(sheet: Datasheet, up: Upgrade): number {
   const name = up.name.toLowerCase();

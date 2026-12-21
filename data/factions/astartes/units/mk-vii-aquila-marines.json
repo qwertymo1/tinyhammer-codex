@@ -92,19 +92,10 @@
   },
   "options": [
     {
-      "text": "For every 5 models in the unit, up to 1 Tactical Astartes may be upgraded in any combination to one of the following:"
-    },
-    {
-      "text": "This model exchanges it's 1 Boltgun with 1 option from the Heavy Weapons list"
-    },
-    {
-      "text": "This model exchanges it's 1 Boltgun with 1 option from the Special Weapons list"
+      "text": "For every 5 models in the unit, up to 1 Mk VII Aquila Marine may exchange their 1 Boltgun with 1 option from either the Heavy Weapons or Special Weapons list"
     },
     {
       "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list"
-    },
-    {
-      "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list"
     },
     {
       "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"

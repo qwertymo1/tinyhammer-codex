@@ -36,20 +36,20 @@ describe('sponson lists (Armory: always a paired set)', () => {
     expect(pts(u)).toBe(pts(unitOf('predator-destructor')) + 20);
   });
 
-  it('Sicaran: the 10 point option premium is charged once per pair (two Heavy Bolters = 20 + 10)', () => {
-    const o = pricedOptions(codex.units['sicaran-battle-tank'], 'Sicaran Battle Tank').find((p) => p.premium === 10);
+  it('Sicaran: the 15 point option premium is charged once per pair (two Heavy Bolters = 20 + 15)', () => {
+    const o = pricedOptions(codex.units['sicaran-battle-tank'], 'Sicaran Battle Tank').find((p) => p.premium === 15);
     expect(o).toMatchObject({ mode: 'add', paired: true });
     expect(o?.items).toContain('Heavy Bolter');
     const u = unitOf('sicaran-battle-tank');
-    expect(pts(addItem(u, 0, 'Heavy Bolter', { premium: 10, paired: true }))).toBe(pts(u) + 30);
+    expect(pts(addItem(u, 0, 'Heavy Bolter', { premium: 15, paired: true }))).toBe(pts(u) + 35);
   });
 
-  it('Sicaran: Extra Armor taken through the same option costs 20 + 10', () => {
+  it('Sicaran: Extra Armor taken through the same option costs 20 + 15', () => {
     const sheet = codex.units['sicaran-battle-tank'];
     const armor = sheet.upgrades.find((x) => x.id === 'extra-armor')!;
-    expect(upgradeCost(sheet, armor)).toBe(30);
+    expect(upgradeCost(sheet, armor)).toBe(35);
     const u = unitOf('sicaran-battle-tank');
-    expect(pts(setUpgrade(u, 'extra-armor', 1))).toBe(pts(u) + 30);
+    expect(pts(setUpgrade(u, 'extra-armor', 1))).toBe(pts(u) + 35);
   });
 
   it('other tanks keep their Extra Armor price (their line has no premium)', () => {

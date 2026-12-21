@@ -39,7 +39,7 @@
       "ld": 8,
       "cmd": 7,
       "int": 7,
-      "pts": 70,
+      "pts": 82,
       "base": "30mm",
       "variantOf": "Astartes Chaplain"
     },
@@ -59,7 +59,7 @@
       "ld": 8,
       "cmd": 7,
       "int": 7,
-      "pts": 63,
+      "pts": 68,
       "base": "30mm",
       "variantOf": "Astartes Chaplain"
     },
@@ -79,7 +79,7 @@
       "ld": 8,
       "cmd": 7,
       "int": 7,
-      "pts": 70,
+      "pts": 78,
       "base": "30mm",
       "variantOf": "Astartes Chaplain"
     }

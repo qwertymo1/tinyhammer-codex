@@ -39,7 +39,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 68,
+      "pts": 80,
       "base": "30mm",
       "variantOf": "Astartes Champion"
     },
@@ -59,7 +59,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 61,
+      "pts": 65,
       "base": "30mm",
       "variantOf": "Astartes Champion"
     },
@@ -79,7 +79,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 68,
+      "pts": 76,
       "base": "30mm",
       "variantOf": "Astartes Champion"
     }

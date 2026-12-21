@@ -39,7 +39,7 @@
       "ld": 8,
       "cmd": 8,
       "int": 8,
-      "pts": 100,
+      "pts": 105,
       "base": "30mm",
       "variantOf": "Astartes Warsmith"
     },
@@ -79,7 +79,7 @@
       "ld": 8,
       "cmd": 8,
       "int": 8,
-      "pts": 100,
+      "pts": 101,
       "base": "30mm",
       "variantOf": "Astartes Warsmith"
     },

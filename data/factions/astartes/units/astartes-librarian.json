@@ -20,7 +20,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 45,
+      "pts": 40,
       "base": "25mm"
     },
     {
@@ -39,7 +39,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 73,
+      "pts": 80,
       "base": "30mm",
       "variantOf": "Astartes Librarian"
     },
@@ -59,7 +59,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 66,
+      "pts": 65,
       "base": "30mm",
       "variantOf": "Astartes Librarian"
     },
@@ -79,7 +79,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 73,
+      "pts": 76,
       "base": "30mm",
       "variantOf": "Astartes Librarian"
     }

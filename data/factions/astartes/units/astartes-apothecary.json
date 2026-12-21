@@ -20,7 +20,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 36,
+      "pts": 35,
       "base": "25mm"
     },
     {
@@ -39,7 +39,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 65,
+      "pts": 75,
       "base": "30mm",
       "variantOf": "Astartes Apothecary"
     },
@@ -59,7 +59,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 57,
+      "pts": 60,
       "base": "30mm",
       "variantOf": "Astartes Apothecary"
     },
@@ -79,7 +79,7 @@
       "ld": 7,
       "cmd": 7,
       "int": 7,
-      "pts": 64,
+      "pts": 71,
       "base": "30mm",
       "variantOf": "Astartes Apothecary"
     },

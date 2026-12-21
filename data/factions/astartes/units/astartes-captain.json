@@ -39,7 +39,7 @@
       "ld": 8,
       "cmd": 8,
       "int": 8,
-      "pts": 95,
+      "pts": 100,
       "base": "30mm",
       "variantOf": "Astartes Captain"
     },
@@ -79,7 +79,7 @@
       "ld": 8,
       "cmd": 8,
       "int": 8,
-      "pts": 95,
+      "pts": 96,
       "base": "30mm",
       "variantOf": "Astartes Captain"
     }

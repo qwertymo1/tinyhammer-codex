@@ -59,7 +59,7 @@
       "id": "extra-armor",
       "name": "Extra Armor",
       "text": "This model gains Resilient",
-      "cost": 35,
+      "cost": 45,
       "per": "unit"
     }
   ],

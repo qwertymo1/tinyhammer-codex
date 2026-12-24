@@ -20,8 +20,8 @@
       "ld": 6,
       "cmd": 6,
       "int": 6,
-      "pts": 155,
-      "base": "80x60"
+      "pts": 160,
+      "base": "100x80"
     }
   ],
   "composition": "1 Sicaran Battle Tank",
@@ -50,7 +50,7 @@
       "costNote": "2"
     },
     {
-      "text": "Any model may take 1 of the following: Extra Armor; 1 option from the Light Vehicle Sponsons list",
+      "text": "Any model may take 1 of the following: Extra Armor; 1 matched pair from the Light Vehicle Sponsons list",
       "costNote": "15"
     }
   ],
@@ -85,12 +85,12 @@
       "Punisher Rotary Cannon"
     ],
     "Heavy Weapons": [
+      "Assault Cannon",
       "Autocannon",
       "Grav-cannon",
       "Heavy Bolter",
       "Heavy Flamer",
       "Lascannon",
-      "Missile Launcher",
       "Multi-Melta",
       "Plasma Cannon",
       "Volkite Caliver"

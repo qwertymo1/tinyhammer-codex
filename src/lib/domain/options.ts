@@ -28,7 +28,7 @@ export function optionPremium(costNote: string | undefined): number | null {
 /**
  * The option lines with a numeric cost note that apply to `profile`, read into their choices:
  * named items after the colon (or after "with" / "take" when there is none), and every entry of
- * a list a line names ("1 option from the Heavy Weapons list"). Items the unit buys as upgrades
+ * a list a line names ("1 option from the Heavy Weapons list", "1 matched pair from the ... list"). Items the unit buys as upgrades
  * are left out (their own price applies), and a line that leaves nothing to pick is dropped.
  * Entries of a sponsons list come back as a separate choice set marked paired.
  * Conditions in the text ("If this model ...", "take 1 of the following") stay guidance.
@@ -49,7 +49,7 @@ export function pricedOptions(sheet: Datasheet, profile: string): PricedOption[]
     const pairs: string[] = [];
     for (const part of tail.split(/[;,]/)) {
       const p = part.trim().replace(/\.$/, '').replace(/^1\s+/, '');
-      const ref = /option from (?:either )?the (.+?) list/i.exec(p);
+      const ref = /(?:option|matched pair) from (?:either )?the (.+?) list/i.exec(p);
       if (ref)
         for (const list of ref[1].split(/\s+or\s+(?:the\s+)?/i).map((l) => l.trim()))
           (isPairedList(list) ? pairs : items).push(...(sheet.lists[list] ?? []));

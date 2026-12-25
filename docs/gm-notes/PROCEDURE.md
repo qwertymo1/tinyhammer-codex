@@ -88,3 +88,7 @@ After a push that changes rules, wait for the "Test and deploy" run for that com
 
 End with a short plain summary: notes handled, what went live, what is waiting in a pull request,
 and anything that failed.
+
+If a pull request is waiting for a decision, or anything failed, also send the owner a push
+notification if a tool for that is available: one sentence saying what needs them. Do not notify for
+routine updates or when there was nothing to do.

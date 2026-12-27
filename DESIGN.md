@@ -182,7 +182,7 @@ Don't:
 - Don't round plates or controls beyond 4px; pills are only for chips, flags, jump links and badges.
 Do:
 - Do keep every tappable element at least 44px in both dimensions; list rows are 52px.
-- Do use Grenze Gotisch only for screen titles and chapter heads (header, leaf and sheet heads, phase name).
+- Do use Grenze Gotisch only for screen titles and chapter heads (header, leaf and sheet heads, turn number).
 - (+5 more)
 Map: src/lib/art/palette.ts
 Map: src/lib/art/pixel.ts

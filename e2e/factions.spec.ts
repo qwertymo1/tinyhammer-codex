@@ -22,6 +22,6 @@ test('an army saved before faction codexes opens as Astartes and plays', async (
   await page.getByRole('link', { name: 'Battle', exact: true }).click();
   await page.getByRole('link', { name: 'New game' }).click();
   await page.getByRole('button', { name: 'Start game' }).click();
-  await expect(page.getByRole('article', { name: 'Tactical Astartes' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Tactical Astartes/ })).toBeVisible();
   expect(errors).toEqual([]);
 });

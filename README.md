@@ -23,10 +23,12 @@ paste it into **Settings > Import an army**.
   term to read its rule without leaving the page. The wound chart is under **Wound chart**.
 - **Muster:** build an army. Points and force-organization warnings update as you go. Each unit has
   **GM changes** for on-the-fly stat, weapon or points changes; changed values show in gold.
-- **Battle:** start a game from an army. Set each unit's Priority, then **Next phase** walks the
-  turn: units are listed in activation order for the phase, Stratagem Points and Warp Charges are
-  added for you, and the end-of-turn clean-up is applied and reported. Tap a wound pip to remove a
-  wound; press and hold to put one back. Tap **VP** to score the mission.
+- **Battle:** start a game from an army. The list shows every unit's wounds, wargear and markers;
+  tap a unit for its own page, with **−** and **+** for each model's wounds, its weapons, abilities
+  and markers. Set **Target Toughness** there and each weapon shows the roll it needs to hit and to
+  wound (cover, range and weapon rules are yours to add). **Undo**, the **wound chart** and the
+  **phases** are always at the bottom. **New turn** does the end-of-turn clean-up, adds Stratagem
+  Points and Warp Charges and says what changed. Tap **VP** to score the mission.
 
 ## Editing the rules
 

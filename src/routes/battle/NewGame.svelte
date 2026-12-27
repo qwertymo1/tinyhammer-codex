@@ -7,6 +7,7 @@
   import Header from '../../lib/ui/Header.svelte';
   import { loadCodex } from '../../lib/data/codex';
   import { codex, go, save } from './game.svelte';
+  import PhaseGuide from './PhaseGuide.svelte';
 
   const list = $derived([...armies.value].sort((a, b) => b.updatedAt - a.updatedAt));
   let armyId = $state(settings.value.lastArmyId ?? '');
@@ -52,6 +53,12 @@
       </label>
     </fieldset>
 
+    <section>
+      <h2>How a turn goes</h2>
+      <PhaseGuide />
+      <p class="note">You can open this again during the game with the Phases button.</p>
+    </section>
+
     <p class="note">The game keeps a copy of the army as it is now. Later changes in Muster do not affect this game.</p>
     <button type="button" class="btn btn-primary" onclick={start}>Start game</button>
   </div>
@@ -75,7 +82,12 @@
     padding: 0;
     border: 0;
   }
-  legend {
+  section {
+    display: grid;
+    gap: var(--space-2);
+  }
+  legend,
+  h2 {
     margin-bottom: var(--space-2);
     color: var(--gold);
     font-size: var(--text-xs);

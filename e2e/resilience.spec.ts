@@ -32,7 +32,11 @@ test('armies with a custom unit or a removed datasheet still open everywhere', a
   await page.getByRole('link', { name: 'Battle', exact: true }).click();
   await page.getByRole('link', { name: 'New game' }).click();
   await page.getByRole('button', { name: 'Start game' }).click();
+  await page.getByRole('link', { name: /^Honour Guard/ }).click();
   await expect(page.getByRole('article', { name: 'Honour Guard' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back' }).click();
+  await page.getByRole('link', { name: /^Tactical Astartes/ }).click();
+  await expect(page.getByRole('heading', { name: 'Shooting' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

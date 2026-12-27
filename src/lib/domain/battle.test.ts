@@ -5,18 +5,26 @@ import { buildCodex } from '../data/validate';
 import { addUnit, customSheet, newArmy, type Army } from './army';
 import {
   adjust,
-  advancePhase,
+  adjustSp,
   applyResolution,
   effectiveOS,
   effectiveStats,
   mastery,
   newGame,
+  newTurn,
   orderValue,
+  record,
+  score,
+  setPriority,
   setWound,
   toggle,
+  turnOrder,
+  undoLast,
+  unitsInPlay,
   type GameState,
 } from './battle';
 import { PHASES } from './phases';
+import { readGames } from '../storage/schemas';
 
 const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const armyOf = (...ids: string[]): Army => ids.reduce((a, id) => addUnit(a, codex.units[id]), newArmy('T'));
@@ -35,10 +43,10 @@ describe('PHASES', () => {
 });
 
 describe('newGame', () => {
-  it('starts every model at full wounds on turn 1, priority phase', () => {
+  it('starts every model at full wounds on turn 1, with nothing to undo', () => {
     const g = gameOf('tactical-astartes');
     expect(g.turn).toBe(1);
-    expect(g.phase).toBe('priority');
+    expect(g.history).toEqual([]);
     expect(st(g).wounds).toEqual([2, 2, 2, 2, 2]);
   });
 
@@ -172,25 +180,119 @@ describe('mastery', () => {
   });
 });
 
-describe('advancePhase', () => {
-  it('adds 1 Stratagem Point and Warp Charges per Mastery Level on entering the Leader phase', () => {
+describe('a turn', () => {
+  it('gives turn 1 its Stratagem Point and Warp Charges at the start', () => {
     const army = armyOf('tactical-astartes', 'astartes-librarian');
     army.units[1].upgrades = [{ upgradeId: 'psyker-mastery-level-2', count: 1 }];
-    const { game, notes } = advancePhase(newGame(army, codex, null), codex);
-    expect(game.phase).toBe('leader');
-    expect(game.sp).toBe(1);
-    expect(game.warp).toBe(2);
-    expect(notes.join(' ')).toMatch(/Stratagem Point/);
+    const g = newGame(army, codex, null);
+    expect([g.sp, g.warp]).toEqual([1, 2]);
   });
 
-  it('starts a new turn after Resolution and clears per-turn state', () => {
+  it('New turn cleans up markers, clears per-turn state, gains points and says so', () => {
+    const army = armyOf('tactical-astartes', 'astartes-librarian');
+    let g = newGame(army, codex, null);
+    const uid = first(g).uid;
+    g = adjust(g, uid, 'broken', 2, codex);
+    g = adjust(g, uid, 'rattled', 3, codex);
+    g = { ...g, units: { ...g.units, [uid]: { ...st(g), priority: 4, advanced: true } } };
+    const { game, notes } = newTurn(g, codex);
+    expect([game.turn, game.sp, game.warp]).toEqual([2, 2, 2]);
+    expect(st(game)).toMatchObject({ priority: null, advanced: false, regrouping: false, broken: 1, rattled: 3 });
+    const text = notes.join(' ');
+    expect(text).toMatch(/Turn 2/);
+    expect(text).toMatch(/\+1 Stratagem Point/);
+    expect(text).toMatch(/\+1 Warp Charge/);
+    expect(text).toMatch(/Broken 2→1/);
+    expect(text).toMatch(/3 Rattled/);
+  });
+
+  it('gives no Warp Charges for a destroyed psyker', () => {
+    let g = gameOf('tactical-astartes', 'astartes-librarian');
+    const lib = g.army.units[1].uid;
+    st(g, 1).wounds.forEach((_, i) => (g = setWound(g, lib, i, 0, codex)));
+    expect(newTurn(g, codex).game.warp).toBe(g.warp);
+  });
+});
+
+describe('Warp Charges', () => {
+  it('come only from psykers on the table, so not from one in Reserve', () => {
+    let g = gameOf('tactical-astartes', 'astartes-librarian');
+    g = toggle(g, g.army.units[1].uid, 'reserve');
+    expect(newTurn(g, codex).game.warp).toBe(g.warp);
+  });
+});
+
+describe('undo', () => {
+  const change = (g: GameState, next: GameState, label: string) => record(g, next, label);
+
+  it('goes back one step at a time, naming each', () => {
+    let g = gameOf('tactical-astartes');
+    const start = g;
+    const uid = first(g).uid;
+    g = change(g, setWound(g, uid, 0, 1, codex), 'wound');
+    g = change(g, adjust(g, uid, 'broken', 1, codex), 'Broken');
+    g = change(g, adjustSp(g, -1), 'Stratagem Point');
+    let r = undoLast(g)!;
+    expect(r.label).toBe('Stratagem Point');
+    expect([r.game.sp, r.game.spSpent]).toEqual([1, 0]);
+    r = undoLast(r.game)!;
+    expect(st(r.game).broken).toBe(0);
+    r = undoLast(r.game)!;
+    expect(r.game).toEqual(start);
+    expect(undoLast(r.game)).toBeNull();
+  });
+
+  it('takes back New turn for every unit', () => {
+    let g = gameOf('tactical-astartes', 'astartes-librarian');
+    g = setPriority(adjust(g, g.army.units[0].uid, 'suppressed', 2, codex), g.army.units[1].uid, 9);
+    const next = change(g, newTurn(g, codex).game, 'New turn');
+    expect(undoLast(next)!.game).toEqual(g);
+  });
+
+  it('takes back VP, and brings a destroyed unit back', () => {
     let g = gameOf('tactical-astartes');
     const uid = first(g).uid;
-    g = { ...g, phase: 'resolution', units: { [uid]: { ...st(g), priority: 4, advanced: true, regrouping: true } } };
-    const { game } = advancePhase(g, codex);
-    expect(game.turn).toBe(2);
-    expect(game.phase).toBe('priority');
-    expect(game.units[uid]).toMatchObject({ priority: null, advanced: false, regrouping: false });
+    for (let i = 1; i < 5; i++) g = setWound(g, uid, i, 0, codex);
+    const almost = setWound(g, uid, 0, 1, codex);
+    const dead = change(almost, setWound(almost, uid, 0, 0, codex), 'last wound');
+    expect(st(dead).destroyed).toBe(true);
+    expect(st(undoLast(dead)!.game)).toMatchObject({ destroyed: false, wounds: [1, 0, 0, 0, 0] });
+    const scored = change(g, score(g, { id: 'x', label: 'Other VP', kind: 'fixed', value: 1 }), 'VP');
+    expect(undoLast(scored)!.game).toMatchObject({ vp: 0, vpLog: [] });
+  });
+
+  it('records nothing when nothing changed, and keeps the last 50 steps', () => {
+    let g = gameOf('tactical-astartes');
+    expect(change(g, setWound(g, first(g).uid, 0, 9, codex), 'full already').history).toHaveLength(0);
+    for (let i = 0; i < 60; i++) g = change(g, adjustSp(g, 1), `sp ${i}`);
+    expect(g.history).toHaveLength(50);
+    expect(undoLast(g)!.label).toBe('sp 59');
+  });
+
+  it('opens a game saved before undo existed', () => {
+    const { history: _h, ...old } = gameOf('tactical-astartes');
+    const read = readGames([JSON.parse(JSON.stringify({ ...old, phase: 'shooting' }))])!;
+    expect(read.rejected).toEqual([]);
+    expect(read.value[0].history).toEqual([]);
+    expect(undoLast(read.value[0])).toBeNull();
+  });
+});
+
+describe('turnOrder', () => {
+  it('gives every phase number from one Priority roll, or null before it', () => {
+    let g = gameOf('tactical-astartes');
+    expect(turnOrder(first(g), st(g), codex)).toBeNull();
+    g = setPriority(g, first(g).uid, 7);
+    expect(turnOrder(first(g), st(g), codex)).toEqual({ move: 13, charge: 13, shoot: 13 });
+  });
+});
+
+describe('unitsInPlay', () => {
+  it('keeps army order with destroyed units last', () => {
+    let g = gameOf('astartes-librarian', 'tactical-astartes');
+    const [lib, tac] = g.army.units.map((u) => u.uid);
+    st(g).wounds.forEach((_, i) => (g = setWound(g, lib, i, 0, codex)));
+    expect(unitsInPlay(g).map((u) => u.uid)).toEqual([tac, lib]);
   });
 });
 

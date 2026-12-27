@@ -40,8 +40,8 @@ the GM's on-the-fly changes be entered as visible overrides.
 ## Capabilities and Constraints
 
 - Four areas: Codex (rules reference + search + wound chart), Muster (army builder with points and
-  force-organization warnings, GM overrides, custom units), Battle (per-unit tracker), Settings
-  (import/export).
+  force-organization warnings, GM overrides, custom units), Battle (unit list, a page per unit
+  with its weapons and the rolls they need, saved Undo, no phase stepping), Settings (import/export).
 - Installable PWA, fully offline after first load, iOS Safari and Android Chrome.
 - Public GitHub repo, deployed with GitHub Pages.
 - Rules never invented: unclear source text is shown with an "Unclear in source" mark linked to a

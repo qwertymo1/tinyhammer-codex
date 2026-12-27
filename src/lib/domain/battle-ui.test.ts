@@ -3,7 +3,7 @@ import { readDataDir } from '../data/readFiles';
 import { FIXTURE_ROOT } from '../data/fixture';
 import { buildCodex } from '../data/validate';
 import { addUnit, newArmy } from './army';
-import { adjustSp, adjustWarp, battleOrder, newGame, score, setPriority, setWound, undoScore, type GameState } from './battle';
+import { adjustSp, adjustWarp, newGame, score, setPriority, undoScore, type GameState } from './battle';
 
 const codex = buildCodex(readDataDir(FIXTURE_ROOT));
 const gameOf = (...ids: string[]) =>
@@ -54,29 +54,5 @@ describe('scoring', () => {
     expect(g.vp).toBe(2);
     expect(g.vpLog).toHaveLength(1);
     expect(undoScore(undoScore(g)).vp).toBe(0);
-  });
-});
-
-describe('battleOrder', () => {
-  it('orders by the phase stat plus priority in the phase direction, unrolled then destroyed last', () => {
-    let g = gameOf('tactical-astartes', 'astartes-captain', 'assault-astartes', 'scout-neophytes');
-    const [tac, cap, , scouts] = [0, 1, 2, 3].map((i) => uid(g, i));
-    g = setPriority(setPriority(g, tac, 7), cap, 2);
-    g = setPriority(g, scouts, 9);
-    for (let i = 0; i < g.units[scouts].wounds.length; i++) g = setWound(g, scouts, i, 0, codex);
-    const leader = { ...g, phase: 'leader' as const };
-    const order = battleOrder(leader, codex).map((r) => r.uid);
-    // Leader is ascending: the unit with the lower Ld + priority goes first.
-    const values = battleOrder(leader, codex).map((r) => r.order);
-    expect(order.at(-1)).toBe(scouts);
-    expect(order.at(-2)).toBe(uid(g, 2));
-    expect(values.slice(0, 2)).toEqual([...values.slice(0, 2)].sort((a, b) => a! - b!));
-    const shooting = battleOrder({ ...g, phase: 'shooting' }, codex);
-    expect(shooting[0].order).toBeGreaterThanOrEqual(shooting[1].order!);
-  });
-
-  it('keeps army order in phases without a stat, destroyed last', () => {
-    const g = gameOf('tactical-astartes', 'astartes-captain');
-    expect(battleOrder(g, codex).map((r) => r.uid)).toEqual([uid(g, 0), uid(g, 1)]);
   });
 });

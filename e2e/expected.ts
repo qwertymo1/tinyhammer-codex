@@ -4,8 +4,9 @@
  */
 import { readDataDir } from '../src/lib/data/readFiles';
 import { buildCodex } from '../src/lib/data/validate';
-import { newUnit } from '../src/lib/domain/army';
-import { baseStats, modelProfiles } from '../src/lib/domain/battle';
+import { newArmy, newUnit } from '../src/lib/domain/army';
+import { attackLines } from '../src/lib/domain/attacks';
+import { baseStats, modelProfiles, newGame, setPriority, turnOrder } from '../src/lib/domain/battle';
 import { unitPoints, weaponCost } from '../src/lib/domain/points';
 import { woundTarget } from '../src/lib/domain/rules';
 import { target } from '../src/lib/ui/format';
@@ -20,8 +21,17 @@ export const TACTICAL_WITH_PLASMA = String(
   unitPoints(tactical, codex).total + weaponCost('Plasma Gun', codex)! - weaponCost('Boltgun', codex)!,
 );
 export const TACTICAL_MODELS = profiles.length;
-/** Leader phase order with Priority 7: highest Ld among the unit's models + 7. */
-export const TACTICAL_LEADER_ORDER_P7 = String(Math.max(...profiles.map((p) => baseStats(tactical, p, codex).ld)) + 7);
+export const TACTICAL_W = baseStats(tactical, firstProfile, codex).w;
+const gameOf = (u: typeof tactical) => newGame({ ...newArmy('T'), units: [u] }, codex, null);
+const rolled = setPriority(gameOf(tactical), tactical.uid, 7);
+const order = turnOrder(tactical, rolled.units[tactical.uid], codex)!;
+export const TACTICAL_ORDER_P7 = `Move ${order.move} · Shoot ${order.shoot} · Fight ${order.charge}`;
+export const TACTICAL_BOLTGUN_HIT = attackLines(tactical, rolled.units[tactical.uid], codex, 4).ranged.find((l) => l.name === 'Boltgun')!.hit!;
+const contemptor = newUnit(codex.units['contemptor-dreadnought']);
+const fist = (t: number) =>
+  `${attackLines(contemptor, gameOf(contemptor).units[contemptor.uid], codex, t).melee.find((l) => l.name === 'Dreadnought Power Fist')!.wound}+`;
+export const CONTEMPTOR_FIST_T4 = fist(4);
+export const CONTEMPTOR_FIST_T9 = fist(9);
 /** Shooting roll needed by the first model after one Broken marker. */
 export const TACTICAL_SR_BROKEN_1 = `SR ${target(baseStats(tactical, firstProfile, codex).sr + 1)}`;
 const s5t4 = woundTarget(codex.woundChart, 5, 4);

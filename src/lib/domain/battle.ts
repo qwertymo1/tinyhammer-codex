@@ -1,7 +1,7 @@
 import type { Codex, ScoringButton, Stats } from '../data/types';
 import { scoreButton } from './rules';
 import { resolveSheet, uuid, type Army, type ArmyUnit } from './army';
-import { PHASES, phaseById, type PhaseId } from './phases';
+import { phaseById, type PhaseId } from './phases';
 
 export interface UnitState {
   priority: number | null;
@@ -20,19 +20,27 @@ export interface UnitState {
   destroyed: boolean;
 }
 
+/** What Undo puts back: the parts of the game one action changed, as they were before it. */
+export interface UndoStep {
+  label: string;
+  before: Partial<Pick<GameState, 'turn' | 'sp' | 'spSpent' | 'warp' | 'vp' | 'vpLog'>>;
+  units: Record<string, UnitState>;
+}
+
 export interface GameState {
   schema: 1;
   id: string;
   army: Army;
   missionId: string | null;
   turn: number;
-  phase: PhaseId;
   sp: number;
   spSpent: number;
   warp: number;
   vp: number;
   vpLog: { turn: number; label: string; pts: number }[];
   units: Record<string, UnitState>;
+  /** Oldest first; saved with the game so Undo survives closing the app. */
+  history: UndoStep[];
 }
 
 export type Counter = 'rattled' | 'broken' | 'suppressionTokens' | 'suppressed';
@@ -103,7 +111,27 @@ export function newGame(army: Army, codex: Codex, missionId: string | null): Gam
       destroyed: false,
     };
   }
-  return { schema: 1, id: uuid(), army: copy, missionId, turn: 1, phase: 'priority', sp: 0, spSpent: 0, warp: 0, vp: 0, vpLog: [], units };
+  const game: GameState = { schema: 1, id: uuid(), army: copy, missionId, turn: 1, sp: 0, spSpent: 0, warp: 0, vp: 0, vpLog: [], units, history: [] };
+  return leaderGains(game, codex).game;
+}
+
+const HISTORY = 50;
+const TRACKED = ['turn', 'sp', 'spSpent', 'warp', 'vp', 'vpLog'] as const;
+const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
+
+/** `next` with one more undo step back to `prev`. An action that changed nothing adds no step. */
+export function record(prev: GameState, next: GameState, label: string): GameState {
+  const before = Object.fromEntries(TRACKED.filter((k) => !same(prev[k], next[k])).map((k) => [k, prev[k]]));
+  const units = Object.fromEntries(Object.entries(prev.units).filter(([uid, st]) => !same(st, next.units[uid])));
+  if (!Object.keys(before).length && !Object.keys(units).length) return next;
+  return { ...next, history: [...prev.history, { label, before, units }].slice(-HISTORY) };
+}
+
+/** The game before its last recorded action, with that action's label; null when there is none. */
+export function undoLast(g: GameState): { game: GameState; label: string } | null {
+  const step = g.history.at(-1);
+  if (!step) return null;
+  return { game: { ...g, ...step.before, units: { ...g.units, ...step.units }, history: g.history.slice(0, -1) }, label: step.label };
 }
 
 const unitByUid = (g: GameState, uid: string) => g.army.units.find((u) => u.uid === uid);
@@ -171,24 +199,33 @@ export function applyResolution(g: GameState, codex: Codex): { game: GameState; 
   return { game: { ...g, units }, notes };
 }
 
-export function advancePhase(g: GameState, codex: Codex): { game: GameState; notes: string[] } {
-  const idx = PHASES.findIndex((p) => p.id === g.phase);
-  if (g.phase === 'resolution') {
-    const { game, notes } = applyResolution(g, codex);
-    const units: Record<string, UnitState> = {};
-    for (const [uid, st] of Object.entries(game.units)) units[uid] = { ...st, priority: null, advanced: false, regrouping: false };
-    return { game: { ...game, units, turn: g.turn + 1, phase: 'priority' }, notes: [...notes, `Turn ${g.turn + 1} begins.`] };
+/** The Leader Phase income: 1 Stratagem Point, and 1 Warp Charge per Mastery Level of each psyker on the table. */
+function leaderGains(g: GameState, codex: Codex): { game: GameState; notes: string[] } {
+  const onTable = (u: ArmyUnit) => !g.units[u.uid]?.destroyed && !g.units[u.uid]?.reserve;
+  const warp = g.army.units.filter(onTable).reduce((s, u) => s + mastery(u, codex), 0);
+  const notes = ['+1 Stratagem Point.'];
+  if (warp) notes.push(`+${warp} Warp Charge${warp === 1 ? '' : 's'}.`);
+  return { game: { ...g, sp: g.sp + 1, warp: g.warp + warp }, notes };
+}
+
+/**
+ * Ends this turn and starts the next: Resolution clean-up, Priority, Advanced and Regrouping reset,
+ * then the Leader Phase income. The notes say what changed and which units have tokens left to test.
+ */
+export function newTurn(g: GameState, codex: Codex): { game: GameState; notes: string[] } {
+  const resolved = applyResolution(g, codex);
+  const units: Record<string, UnitState> = {};
+  const tests: string[] = [];
+  for (const unit of g.army.units) {
+    const st = resolved.game.units[unit.uid];
+    if (!st) continue;
+    units[unit.uid] = { ...st, priority: null, advanced: false, regrouping: false };
+    const tokens = [st.suppressionTokens && `${st.suppressionTokens} Suppression`, st.rattled && `${st.rattled} Rattled`].filter(Boolean);
+    if (tokens.length && !st.destroyed)
+      tests.push(`${unit.label || resolveSheet(unit, codex).sheet.name}: ${tokens.join(' and ')} still to test.`);
   }
-  const next = PHASES[idx + 1].id;
-  if (next === 'leader') {
-    const warp = g.army.units
-      .filter((u) => !g.units[u.uid]?.destroyed)
-      .reduce((s, u) => s + mastery(u, codex), 0);
-    const notes = ['+1 Stratagem Point.'];
-    if (warp) notes.push(`+${warp} Warp Charge${warp === 1 ? '' : 's'}.`);
-    return { game: { ...g, phase: next, sp: g.sp + 1, warp: g.warp + warp }, notes };
-  }
-  return { game: { ...g, phase: next }, notes: [] };
+  const gained = leaderGains({ ...resolved.game, units, turn: g.turn + 1 }, codex);
+  return { game: gained.game, notes: [`Turn ${g.turn + 1} begins.`, ...gained.notes, ...resolved.notes, ...tests] };
 }
 
 /** A unit's Priority die result (1-10), or null to clear it. */
@@ -219,17 +256,15 @@ export function undoScore(g: GameState): GameState {
   return last ? { ...g, vp: g.vp - last.pts, vpLog: g.vpLog.slice(0, -1) } : g;
 }
 
-/**
- * Units in activation order for the current phase: by stat + Priority in the phase's direction,
- * then living units without a Priority, then destroyed units. Phases without a stat keep army order.
- */
-export function battleOrder(g: GameState, codex: Codex): { uid: string; order: number | null }[] {
-  const phase = phaseById(g.phase);
-  const rows = g.army.units
-    .filter((u) => g.units[u.uid])
-    .map((u, i) => ({ uid: u.uid, i, st: g.units[u.uid], order: orderValue(u, g.units[u.uid], g.phase, codex) }));
-  const dir = phase.order === 'desc' ? -1 : 1;
-  const rank = (r: (typeof rows)[number]) => (r.st.destroyed ? 2 : r.order === null ? 1 : 0);
-  rows.sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? dir * (a.order! - b.order!) : 0) || a.i - b.i);
-  return rows.map(({ uid, order }) => ({ uid, order }));
+/** A unit's order numbers for the turn from its one Priority roll, or null before it is rolled. */
+export function turnOrder(unit: ArmyUnit, st: UnitState, codex: Codex): { move: number; charge: number; shoot: number } | null {
+  if (st.priority === null) return null;
+  const of = (phase: PhaseId) => orderValue(unit, st, phase, codex)!;
+  return { move: of('movement'), charge: of('charge'), shoot: of('shooting') };
+}
+
+/** The army's units in army order, destroyed ones last. */
+export function unitsInPlay(g: GameState): ArmyUnit[] {
+  const here = g.army.units.filter((u) => g.units[u.uid]);
+  return [...here.filter((u) => !g.units[u.uid].destroyed), ...here.filter((u) => g.units[u.uid].destroyed)];
 }

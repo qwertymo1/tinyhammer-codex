@@ -65,19 +65,26 @@ const UnitStateSchema = z.object({
   destroyed: z.boolean(),
 });
 
+const ProgressShape = {
+  sp: z.number(),
+  spSpent: z.number(),
+  warp: z.number(),
+  vp: z.number(),
+  vpLog: z.array(z.object({ turn: z.number(), label: z.string(), pts: z.number() })),
+};
+
 export const GameSchema = z.object({
   schema: z.literal(1),
   id: z.string(),
   army: ArmySchema,
   missionId: z.string().nullable(),
   turn: z.number(),
-  phase: z.enum(['priority', 'leader', 'movement', 'charge', 'command', 'shooting', 'combat', 'reinforcement', 'resolution']),
-  sp: z.number(),
-  spSpent: z.number(),
-  warp: z.number(),
-  vp: z.number(),
-  vpLog: z.array(z.object({ turn: z.number(), label: z.string(), pts: z.number() })),
+  ...ProgressShape,
   units: z.record(z.string(), UnitStateSchema),
+  // Games saved before Undo existed have no history.
+  history: z
+    .array(z.object({ label: z.string(), before: z.object({ turn: z.number(), ...ProgressShape }).partial(), units: z.record(z.string(), UnitStateSchema) }))
+    .default([]),
 });
 
 /** Keeps every item that passes the schema; the rest are returned as rejected, with a note for the user. */

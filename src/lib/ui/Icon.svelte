@@ -14,7 +14,10 @@
     | 'trash'
     | 'share'
     | 'more'
-    | 'dice';
+    | 'dice'
+    | 'undo'
+    | 'chart'
+    | 'list';
 
   let { name, size = 24, label }: { name: IconName; size?: number; label?: string } = $props();
 </script>
@@ -80,5 +83,13 @@
   {:else if name === 'dice'}
     <path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z" />
     <path d="M4 7.4l8 4.6 8-4.6M12 12v9.2" />
+  {:else if name === 'undo'}
+    <path d="M8.5 5L4 9.5 8.5 14" />
+    <path d="M4 9.5h10a5.5 5.5 0 0 1 0 11h-3" />
+  {:else if name === 'chart'}
+    <path d="M4 4h16v16H4z" />
+    <path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16" />
+  {:else if name === 'list'}
+    <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
   {/if}
 </svg>

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { phaseById } from '../../lib/domain/phases';
   import { href } from '../../lib/router';
   import { games } from '../../lib/storage/stores.svelte';
   import Frame from '../../lib/ui/Frame.svelte';
@@ -23,7 +22,7 @@
           <span class="game">
             <span class="name">{g.army.name}</span>
             <span class="sub">
-              Turn {g.turn} · {phaseById(g.phase).name}{g.missionId ? ` · ${codex.missions[g.missionId]?.name ?? ''}` : ''}
+              Turn {g.turn}{g.missionId ? ` · ${codex.missions[g.missionId]?.name ?? ''}` : ''}
             </span>
           </span>
           <span class="vp">{g.vp} VP</span>
@@ -35,7 +34,7 @@
 {:else}
   <div class="empty">
     <p>No games in progress.</p>
-    <p class="muted">Start a game from one of your armies to track wounds, markers, Stratagem Points and victory points.</p>
+    <p class="muted">Start a game from one of your armies to track wounds, read each unit's weapons and rules, and keep score.</p>
   </div>
 {/if}
 

@@ -1,41 +1,37 @@
 <script lang="ts">
-  import { adjustSp, adjustWarp, advancePhase, battleOrder, type GameState } from '../../lib/domain/battle';
-  import { phaseById } from '../../lib/domain/phases';
+  import { adjustSp, adjustWarp, newTurn, unitsInPlay, type GameState } from '../../lib/domain/battle';
   import { href } from '../../lib/router';
   import { deleteGame } from '../../lib/storage/stores.svelte';
+  import { signed } from '../../lib/ui/format';
   import Header from '../../lib/ui/Header.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Sheet from '../../lib/ui/Sheet.svelte';
   import Stepper from '../../lib/ui/Stepper.svelte';
-  import { codex, findGame, go, save } from './game.svelte';
-  import PhaseBar from './PhaseBar.svelte';
+  import BattleTools from './BattleTools.svelte';
+  import { codex, commit, findGame, go } from './game.svelte';
   import ScorePanel from './ScorePanel.svelte';
-  import UnitCard from './UnitCard.svelte';
+  import UnitRow from './UnitRow.svelte';
 
+  /** The whole army at a glance: the turn, the points, and one row per unit. */
   let { gameId }: { gameId: string } = $props();
   const game = $derived(findGame(gameId));
-  const order = $derived(game ? battleOrder(game, codex) : []);
-  const unitOf = (uid: string) => game?.army.units.find((u) => u.uid === uid);
 
   let scoring = $state(false);
   let confirmEnd = $state(false);
+  /** What New turn just did, until dismissed or undone. */
   let notes: string[] = $state([]);
 
-  /** The game as it was before the last Next phase, until anything else changes. */
-  let undo: GameState | null = $state(null);
-
-  const change = (g: GameState) => {
-    undo = null;
-    save(g);
-  };
-
-  function next() {
+  function startTurn() {
     if (!game) return;
-    const r = advancePhase(game, codex);
-    undo = game;
-    save(r.game);
-    notes = r.notes.length ? r.notes : [`${phaseById(r.game.phase).name} Phase.`];
+    const r = newTurn(game, codex);
+    commit(game, r.game, `Turn ${r.game.turn} started`);
+    notes = r.notes;
     window.scrollTo({ top: 0 });
+  }
+
+  function scored(g: GameState) {
+    if (!game) return;
+    commit(game, g, g.vpLog.length > game.vpLog.length ? `${signed(g.vp - game.vp)} VP` : 'VP taken back');
   }
 </script>
 
@@ -48,31 +44,21 @@
 <Header title={game?.army.name ?? 'Game not found'} back={href('battle')} actions={game ? actions : undefined} />
 
 {#if game}
-  <PhaseBar turn={game.turn} phase={game.phase} onnext={next} />
+  <div class="turn">
+    <h2>Turn {game.turn}</h2>
+    <button type="button" class="btn btn-primary" onclick={startTurn}>New turn</button>
+  </div>
 
   {#if notes.length}
-    <div class="notes" role="status" aria-live="polite" data-testid="phase-notes">
-      <div>{#each notes as n, i (i)}<p>{n}</p>{/each}</div>
-      <div class="note-actions">
-        {#if undo}
-          <button
-            type="button"
-            class="btn btn-quiet"
-            onclick={() => {
-              if (undo) save(undo);
-              undo = null;
-              notes = [];
-            }}>Undo</button
-          >
-        {/if}
-        <button type="button" class="btn btn-quiet" aria-label="Dismiss" onclick={() => ((notes = []), (undo = null))}><Icon name="close" size={20} /></button>
-      </div>
+    <div class="notes" role="status" data-testid="turn-notes">
+      <ul>{#each notes as n, i (i)}<li>{n}</li>{/each}</ul>
+      <button type="button" class="btn btn-quiet" aria-label="Dismiss" onclick={() => (notes = [])}><Icon name="close" size={20} /></button>
     </div>
   {/if}
 
   <div class="resources px-plate">
-    <Stepper compact label="Strat. Pts" value={game.sp} onchange={(v) => change(adjustSp(game, v - game.sp))} />
-    <Stepper compact label="Warp" value={game.warp} onchange={(v) => change(adjustWarp(game, v - game.warp))} />
+    <Stepper compact label="Strat. Pts" value={game.sp} onchange={(v) => commit(game, adjustSp(game, v - game.sp), `${signed(v - game.sp)} Stratagem Point`)} />
+    <Stepper compact label="Warp" value={game.warp} onchange={(v) => commit(game, adjustWarp(game, v - game.warp), `${signed(v - game.warp)} Warp Charge`)} />
     <button type="button" class="vp" onclick={() => (scoring = true)}>
       <span class="vp-label">VP</span>
       <span class="vp-value" data-testid="vp">{game.vp}</span>
@@ -80,20 +66,14 @@
   </div>
   {#if game.spSpent}<p class="spent">{game.spSpent} Stratagem {game.spSpent === 1 ? 'Point' : 'Points'} spent</p>{/if}
 
-  <p class="legend">
-    Gold values are changed by markers or the GM. Broken and Suppressed make SR and CR worse (4+ becomes 5+).
-  </p>
+  <ul class="units" aria-label="Units">
+    {#each unitsInPlay(game) as u (u.uid)}<li><UnitRow {game} unit={u} /></li>{/each}
+  </ul>
 
-  <div class="units">
-    {#each order as r (r.uid)}
-      {@const u = unitOf(r.uid)}
-      {#if u}<UnitCard {game} unit={u} order={r.order} onchange={change} />{/if}
-    {/each}
-  </div>
-
+  <BattleTools {game} onundo={() => (notes = [])} />
 
   <Sheet open={scoring} title="Victory points" onclose={() => (scoring = false)}>
-    <ScorePanel {game} onchange={change} />
+    <ScorePanel {game} onchange={scored} />
   </Sheet>
 
   <Sheet open={confirmEnd} title="End game" onclose={() => (confirmEnd = false)}>
@@ -116,9 +96,21 @@
 {/if}
 
 <style>
+  .turn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4) 0;
+  }
+  .turn h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1;
+  }
   .resources {
     display: grid;
-    grid-template-columns: 1fr 1fr 0.8fr;
+    grid-template-columns: 1fr 1fr minmax(var(--tap), 0.8fr);
     gap: var(--space-2);
     margin: var(--space-3) var(--space-3) 0;
     padding: var(--space-2);
@@ -148,15 +140,12 @@
     color: var(--bone-faint);
     font-size: var(--text-xs);
   }
-  .legend {
-    padding: var(--space-3) var(--space-4);
-    color: var(--bone-faint);
-    font-size: var(--text-xs);
-    line-height: 1.5;
-  }
   .units {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
   }
   .notes {
     display: flex;
@@ -172,12 +161,12 @@
     font-weight: 700;
     line-height: 1.5;
   }
-  .notes > div:first-child {
-    padding-top: var(--space-2);
-  }
-  .note-actions {
-    display: flex;
-    flex: none;
+  .notes ul {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: var(--space-2) 0;
+    list-style: none;
   }
   .confirm {
     margin-bottom: var(--space-4);

@@ -77,7 +77,12 @@
 {#if game && unit && st && resolved}
   <article class="page" aria-label={name}>
     {#if st.destroyed}<p class="destroyed">Destroyed. Give a wound back, or use Undo, to return it to the fight.</p>{/if}
-    {#if st.shattered}<p class="destroyed">Shattered</p>{/if}
+    {#if st.shattered}
+      <div class="destroyed shattered">
+        <p>Shattered. It can only Regroup, and counts one extra Broken marker for the rest of the game.</p>
+        <button type="button" class="btn" onclick={() => change(toggle(game, uid, 'shattered'), 'Not Shattered')}>Not Shattered</button>
+      </div>
+    {/if}
 
     <StatTable {rows} />
     <p class="facts"><span>OS {effectiveOS(unit, st, codex)}</span><span class="hint">Gold values are changed by markers or the GM.</span></p>
@@ -108,7 +113,7 @@
     {#if attacks.ranged.length || attacks.melee.length}
       <section class="target">
         <Stepper label="Target Toughness" value={codexUi.t} min={1} max={20} onchange={(v) => (codexUi.t = v)} />
-        <p class="hint">Hit and Wound include this unit's markers. Add cover, range and weapon rules yourself.</p>
+        <p class="hint">Hit counts this unit's Broken and Suppressed markers. Add cover, range, Advancing and weapon rules yourself.</p>
       </section>
       {#if attacks.ranged.length}<AttackList title="Shooting" lines={attacks.ranged} />{/if}
       {#if attacks.melee.length}<AttackList title="Melee" lines={attacks.melee} note={bonusNote} />{/if}
@@ -186,6 +191,15 @@
     background: var(--iron-2);
     color: var(--crimson-text);
     font-weight: 700;
+  }
+  .shattered {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .shattered .btn {
+    flex: none;
   }
   .facts {
     display: flex;

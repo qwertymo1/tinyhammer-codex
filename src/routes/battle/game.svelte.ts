@@ -24,8 +24,8 @@ export const commit = (prev: GameState, next: GameState, label: string) => saveG
 
 /** Sheets the bottom bar opens, and any weapon's Wound number. */
 export const battleUi = $state({ chart: false, phases: false });
-export function openChart(strength?: number) {
-  if (strength !== undefined) codexUi.s = Math.min(20, Math.max(1, strength));
+export function openChart(strength: number | null = null) {
+  if (strength !== null) codexUi.s = Math.min(20, Math.max(1, strength));
   battleUi.chart = true;
 }
 

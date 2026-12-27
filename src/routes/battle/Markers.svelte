@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { Counter, Flag, UnitState } from '../../lib/domain/battle';
   import Stepper from '../../lib/ui/Stepper.svelte';
   import { COUNTER_NAMES, FLAG_NAMES } from './game.svelte';
@@ -13,6 +14,8 @@
     ...TOKENS.filter((k) => st[k] > 0).map((k) => `${COUNTER_NAMES[k]} ${st[k]}`),
     ...FLAGS.filter((k) => st[k]).map((k) => FLAG_NAMES[k]),
   ]);
+  /** Starts open when it holds something, such as tokens New turn asked to have tested. */
+  let more = $state(untrack(() => set.length > 0));
 </script>
 
 {#snippet counter(k: Counter)}
@@ -22,7 +25,7 @@
 <div class="markers">
   <div class="pair">{#each MAIN as k (k)}{@render counter(k)}{/each}</div>
   <p>Each Broken makes SR, CR and OS 1 worse. Each Suppressed makes M, SR and CR 1 worse.</p>
-  <details>
+  <details bind:open={more}>
     <summary>More{#if set.length}<span>{set.join(' · ')}</span>{/if}</summary>
     <div class="pair">{#each TOKENS as k (k)}{@render counter(k)}{/each}</div>
     <div class="flags">

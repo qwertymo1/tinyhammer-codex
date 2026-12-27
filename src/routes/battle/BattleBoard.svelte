@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { adjustSp, adjustWarp, mastery, newTurn, unitsInPlay, type GameState } from '../../lib/domain/battle';
+  import { adjustSp, adjustWarp, mastery, newTurn, unitsInPlay, untested, type GameState } from '../../lib/domain/battle';
   import { href } from '../../lib/router';
   import { deleteGame } from '../../lib/storage/stores.svelte';
   import { signed } from '../../lib/ui/format';
@@ -21,8 +21,13 @@
   /** What New turn just did, until dismissed or undone. */
   let notes: string[] = $state([]);
 
+  /** Tokens are tested before markers clear, so New turn asks about any that are left. */
+  let asking = $state(false);
+  const left = $derived(game ? untested(game, codex) : []);
+
   function startTurn() {
     if (!game) return;
+    asking = false;
     const r = newTurn(game, codex);
     commit(game, r.game, `Turn ${r.game.turn} started`);
     notes = r.notes;
@@ -46,7 +51,7 @@
 {#if game}
   <div class="turn">
     <h2>Turn {game.turn}</h2>
-    <button type="button" class="btn btn-primary" onclick={startTurn}>New turn</button>
+    <button type="button" class="btn btn-primary" onclick={() => (left.length ? (asking = true) : startTurn())}>New turn</button>
   </div>
 
   {#if notes.length}
@@ -74,6 +79,19 @@
   </ul>
 
   <BattleTools {game} onundo={() => (notes = [])} />
+
+  <Sheet open={asking} title="Test these tokens first" onclose={() => (asking = false)}>
+    <p class="confirm">Markers clear after these tests. Roll them, then take the tokens off on the unit's page.</p>
+    <ul class="rows">
+      {#each left as u (u.uid)}
+        <li><a href={href('battle', game.id, 'unit', u.uid)}>{u.name}<span class="row-meta">{u.tokens}</span></a></li>
+      {/each}
+    </ul>
+    <div class="confirm-actions asking">
+      <button type="button" class="btn btn-primary" onclick={startTurn}>Start turn {game.turn + 1} anyway</button>
+      <button type="button" class="btn btn-quiet" onclick={() => (asking = false)}>Go back</button>
+    </div>
+  </Sheet>
 
   <Sheet open={scoring} title="Victory points" onclose={() => (scoring = false)}>
     <ScorePanel {game} onchange={scored} />
@@ -174,6 +192,9 @@
   }
   .confirm {
     margin-bottom: var(--space-4);
+  }
+  .asking {
+    margin-top: var(--space-4);
   }
   .confirm-actions {
     display: grid;

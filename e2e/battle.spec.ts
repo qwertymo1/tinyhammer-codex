@@ -141,6 +141,40 @@ test('new turn does the bookkeeping, says so, and can be undone', async ({ page 
   await expect(page.getByTestId('turn-notes')).toHaveCount(0);
 });
 
+test('New turn asks for untested tokens first, because markers clear after the tests', async ({ page }) => {
+  await startGame(page, TAC);
+  await openUnit(page, TAC);
+  await page.getByText('More', { exact: true }).click();
+  await page.getByRole('button', { name: 'Increase Rattled' }).click();
+  await page.getByRole('link', { name: 'Back' }).click();
+
+  await page.getByRole('button', { name: 'New turn' }).click();
+  const ask = page.getByRole('dialog', { name: 'Test these tokens first' });
+  await expect(ask).toContainText('Tactical Astartes');
+  await expect(ask).toContainText('1 Rattled');
+  await ask.getByRole('button', { name: 'Go back' }).click();
+  await expect(page.getByRole('heading', { name: 'Turn 1' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'New turn' }).click();
+  await ask.getByRole('link', { name: /Tactical Astartes/ }).click();
+  // The page opens with its tokens in view.
+  await page.getByRole('button', { name: 'Decrease Rattled' }).click();
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(ask).toBeHidden();
+  await page.getByRole('button', { name: 'New turn' }).click();
+  await expect(page.getByRole('heading', { name: 'Turn 2' })).toBeVisible();
+});
+
+test('a unit marked Shattered by mistake can be set right', async ({ page }) => {
+  await startGame(page, DREAD);
+  await openUnit(page, DREAD);
+  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Increase Broken' }).click();
+  await expect(page.getByText(/^Shattered\./)).toBeVisible();
+  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Decrease Broken' }).click();
+  await page.getByRole('button', { name: 'Not Shattered' }).click();
+  await expect(page.getByText(/^Shattered\./)).toHaveCount(0);
+});
+
 test('turn 1 reminds an army with a psyker to roll its starting Warp Charges', async ({ page }) => {
   await startGame(page, /^Astartes Librarian/);
   await expect(page.getByText(/1D6 Warp Charges per Mastery Level/)).toBeVisible();

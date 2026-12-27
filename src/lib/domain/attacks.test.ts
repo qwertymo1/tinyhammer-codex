@@ -91,6 +91,16 @@ describe('attackLines', () => {
     expect(attackLines(...only(gameWith(u, live)), live, 4).melee[0].name).toBe('Dreadnought Power Fist');
   });
 
+  it('shows a GM Strength it cannot work out as written, without guessing a wound roll', () => {
+    const withS = (s: string) => {
+      const u = { ...newUnit(fixture.units['tactical-astartes']), weaponOverrides: { Boltgun: { s } } };
+      return attackLines(...only(gameWith(u)), fixture, 4).ranged.find((x) => x.name === 'Boltgun')!;
+    };
+    for (const odd of ['User', 'x2', '-', '']) expect(withS(odd), odd).toMatchObject({ s: null, printedS: odd, wound: null });
+    expect(withS('+ 2').s).toBe(baseStats(newUnit(fixture.units['tactical-astartes']), 'Tactical Astartes', fixture).s + 2);
+    expect(withS('User').changed).toContain('s');
+  });
+
   it('copes with a GM unit that has no wargear', () => {
     const g = gameWith(newUnit(customSheet('Militia', 'BTL')));
     expect(attackLines(...only(g), fixture, 4)).toEqual({ ranged: [], melee: [], other: [] });
@@ -123,6 +133,13 @@ describe('gearRule', () => {
 });
 
 describe('meleeBonus', () => {
+  it('leaves out models with no melee weapon to add it to', () => {
+    const u = newUnit(live.units['assault-astartes']);
+    const sgt = u.groups.find((g) => g.profile === 'Sergeant')!;
+    sgt.loadout = sgt.loadout.filter((i) => i.name === 'Bolt Pistol');
+    expect(meleeBonus(...only(gameWith(u, live)), live)).toEqual([{ profile: 'Assault Astartes', a: 1 }]);
+  });
+
   it('gives the A bonus of each living model type', () => {
     const u = newUnit(live.units['assault-astartes']);
     expect(meleeBonus(...only(gameWith(u, live)), live)).toEqual([

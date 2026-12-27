@@ -27,12 +27,12 @@
             {#if l.who}<span class="sub">{l.who}</span>{/if}
           </div>
           <span class="roll" class:changed={gold(l, 'hit')} aria-label="Hit on {l.hit === null ? 'nothing' : roll(l.hit)}">{roll(l.hit)}</span>
-          <button type="button" class="roll" aria-label="Wound on {l.wound === null ? 'nothing' : roll(l.wound)}: open the wound chart" onclick={() => openChart(l.s)}>{roll(l.wound)}</button>
+          <button type="button" class="roll" aria-label="Wound on {l.s === null ? 'an unknown roll' : l.wound === null ? 'nothing' : roll(l.wound)}: open the wound chart" onclick={() => openChart(l.s)}>{l.s === null ? '?' : roll(l.wound)}</button>
         </div>
         <dl>
           <div><dt>Range</dt><dd class:changed={gold(l, 'range')}>{l.range}</dd></div>
           <div><dt>A</dt><dd class:changed={gold(l, 'attacks')}>{l.attacks}</dd></div>
-          <div><dt>S</dt><dd class:changed={gold(l, 's')}>{l.s}</dd></div>
+          <div><dt>S</dt><dd class:changed={gold(l, 's')}>{l.s ?? l.printedS}</dd></div>
           <div><dt>AP</dt><dd class:changed={gold(l, 'ap')}>{signed(l.ap)}</dd></div>
           <div><dt>D</dt><dd class:changed={gold(l, 'd')}>{l.d}</dd></div>
           <div><dd class="type">{l.type}</dd></div>

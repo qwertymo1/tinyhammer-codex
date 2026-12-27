@@ -22,9 +22,12 @@ export interface AttackLine {
   /** D10 roll needed to hit after markers and GM changes; null when no roll can. */
   hit: number | null;
   ap: number;
-  s: number;
+  /** Strength with the model's own added for melee; null when a GM change is not a number. */
+  s: number | null;
+  /** Strength as written on the weapon, shown when `s` is null. */
+  printedS: string;
   d: string;
-  /** D10 roll needed to wound the chosen Toughness; null when it cannot. */
+  /** D10 roll needed to wound the chosen Toughness; null when it cannot, or `s` is null. */
   wound: number | null;
   abilities: string[];
   /** Values that differ from the printed codex. */
@@ -43,7 +46,11 @@ function livingGroups(unit: ArmyUnit, st: UnitState): { group: ModelGroup; alive
   return living.length ? living : unit.groups.map((group) => ({ group, alive: group.count }));
 }
 
-const strength = (s: string, model: number): number => (/^[+\-−]/.test(s.trim()) ? model + Number(s.replace('−', '-')) : Number(s));
+const strength = (s: string, model: number): number | null => {
+  const m = /^([+\-−]?)(\d+)$/.exec(s.replace(/\s+/g, ''));
+  if (!m) return null;
+  return m[1] ? model + (m[1] === '+' ? 1 : -1) * Number(m[2]) : Number(m[2]);
+};
 const reachable = (n: number): number | null => (n > 10 ? null : Math.max(1, n));
 
 /** What the unit's living models can attack with against `toughness`, and gear with no weapon profile. */
@@ -96,8 +103,9 @@ export function attackLines(
           hit: reachable(hit),
           ap: p.ap,
           s,
+          printedS: p.s,
           d: p.d,
-          wound: woundTarget(codex.woundChart, s, toughness),
+          wound: s === null ? null : woundTarget(codex.woundChart, s, toughness),
           abilities: rerolls ? ['Twin-Linked', ...p.abilities] : p.abilities,
           changed,
           by: new Set([group.profile]),
@@ -116,10 +124,12 @@ export function attackLines(
   };
 }
 
-/** The A bonus each living model type adds to one melee weapon. */
+/** The A bonus of each living model type that has a melee weapon able to take it (Unwieldy ones cannot). */
 export function meleeBonus(unit: ArmyUnit, st: UnitState, codex: Codex): { profile: string; a: number }[] {
-  const types = [...new Set(livingGroups(unit, st).map((g) => g.group.profile))];
-  return types.map((profile) => ({ profile, a: baseStats(unit, profile, codex).a })).filter((x) => x.a !== 0);
+  const takesA = (name: string) =>
+    resolveWeapon(name, codex.weapons)?.weapon.profiles.some((p) => p.type === 'Melee' && !p.abilities.some((a) => /^unwieldy/i.test(a)));
+  const types = new Set(livingGroups(unit, st).filter((g) => g.group.loadout.some((i) => takesA(i.name))).map((g) => g.group.profile));
+  return [...types].map((profile) => ({ profile, a: baseStats(unit, profile, codex).a })).filter((x) => x.a !== 0);
 }
 
 /** What living models carry ("2× Storm Bolter"), dearest first, so special gear is never cut off. */

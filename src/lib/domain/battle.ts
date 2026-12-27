@@ -44,7 +44,7 @@ export interface GameState {
 }
 
 export type Counter = 'rattled' | 'broken' | 'suppressionTokens' | 'suppressed';
-export type Flag = 'advanced' | 'engaged' | 'regrouping' | 'reserve' | 'embarked' | 'destroyed';
+export type Flag = 'advanced' | 'engaged' | 'regrouping' | 'reserve' | 'embarked' | 'destroyed' | 'shattered';
 
 export const ATSKNF = 'And They Shall Know No Fear';
 
@@ -142,7 +142,7 @@ export function adjust(g: GameState, uid: string, field: Counter, delta: number,
   const unit = unitByUid(g, uid);
   if (!st || !unit) return g;
   const next = { ...st, [field]: Math.max(0, st[field] + delta) };
-  if (field === 'broken' && next.broken >= highest(unit, st, 'ld', codex)) next.shattered = true;
+  if (field === 'broken' && delta > 0 && next.broken >= highest(unit, st, 'ld', codex)) next.shattered = true;
   return withUnit(g, uid, next);
 }
 
@@ -153,7 +153,11 @@ export function setWound(g: GameState, uid: string, modelIdx: number, value: num
   if (!st || !unit || !profile) return g;
   const wounds = [...st.wounds];
   wounds[modelIdx] = Math.min(baseStats(unit, profile, codex).w, Math.max(0, Math.round(value)));
-  return withUnit(g, uid, { ...st, wounds, destroyed: wounds.every((w) => w === 0) });
+  const next = { ...st, wounds, destroyed: wounds.every((w) => w === 0) };
+  // Losing the model with the best Ld can bring the unit's Ld down to its Broken markers.
+  const casualty = st.wounds[modelIdx] > 0 && wounds[modelIdx] === 0 && !next.destroyed;
+  if (casualty && st.broken > 0 && st.broken >= highest(unit, next, 'ld', codex)) next.shattered = true;
+  return withUnit(g, uid, next);
 }
 
 export function toggle(g: GameState, uid: string, flag: Flag): GameState {
@@ -178,7 +182,7 @@ export function applyResolution(g: GameState, codex: Codex): { game: GameState; 
   for (const unit of g.army.units) {
     const st = units[unit.uid];
     if (!st || st.destroyed) continue;
-    const name = unit.label || resolveSheet(unit, codex).sheet.name;
+    const name = nameOf(unit, codex);
     const next = { ...st };
     if (st.regrouping) {
       next.broken = 0;
@@ -208,24 +212,35 @@ function leaderGains(g: GameState, codex: Codex): { game: GameState; notes: stri
   return { game: { ...g, sp: g.sp + 1, warp: g.warp + warp }, notes };
 }
 
+const nameOf = (unit: ArmyUnit, codex: Codex) => unit.label || resolveSheet(unit, codex).sheet.name;
+
+/** Units with tokens left to test. The rules test them in Resolution, before markers clear. */
+export function untested(g: GameState, codex: Codex): { uid: string; name: string; tokens: string }[] {
+  return g.army.units.flatMap((unit) => {
+    const st = g.units[unit.uid];
+    if (!st || st.destroyed) return [];
+    const tokens = [st.suppressionTokens && `${st.suppressionTokens} Suppression`, st.rattled && `${st.rattled} Rattled`].filter(Boolean);
+    return tokens.length ? [{ uid: unit.uid, name: nameOf(unit, codex), tokens: tokens.join(', ') }] : [];
+  });
+}
+
 /**
  * Ends this turn and starts the next: Resolution clean-up, Priority, Advanced and Regrouping reset,
- * then the Leader Phase income. The notes say what changed and which units have tokens left to test.
+ * a Rattled token for each unit still Broken, then the Leader Phase income. The notes say what changed.
  */
 export function newTurn(g: GameState, codex: Codex): { game: GameState; notes: string[] } {
   const resolved = applyResolution(g, codex);
   const units: Record<string, UnitState> = {};
-  const tests: string[] = [];
+  const rattled: string[] = [];
   for (const unit of g.army.units) {
     const st = resolved.game.units[unit.uid];
     if (!st) continue;
-    units[unit.uid] = { ...st, priority: null, advanced: false, regrouping: false };
-    const tokens = [st.suppressionTokens && `${st.suppressionTokens} Suppression`, st.rattled && `${st.rattled} Rattled`].filter(Boolean);
-    if (tokens.length && !st.destroyed)
-      tests.push(`${unit.label || resolveSheet(unit, codex).sheet.name}: ${tokens.join(' and ')} still to test.`);
+    const broken = st.broken > 0 && !st.destroyed;
+    units[unit.uid] = { ...st, priority: null, advanced: false, regrouping: false, rattled: st.rattled + (broken ? 1 : 0) };
+    if (broken) rattled.push(`${nameOf(unit, codex)}: began the turn Broken, +1 Rattled token`);
   }
   const gained = leaderGains({ ...resolved.game, units, turn: g.turn + 1 }, codex);
-  return { game: gained.game, notes: [`Turn ${g.turn + 1} begins.`, ...gained.notes, ...resolved.notes, ...tests] };
+  return { game: gained.game, notes: [`Turn ${g.turn + 1} begins.`, ...gained.notes, ...resolved.notes, ...rattled] };
 }
 
 /** A unit's Priority die result (1-10), or null to clear it. */

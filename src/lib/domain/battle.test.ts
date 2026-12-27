@@ -21,6 +21,7 @@ import {
   turnOrder,
   undoLast,
   unitsInPlay,
+  untested,
   type GameState,
 } from './battle';
 import { PHASES } from './phases';
@@ -111,6 +112,21 @@ describe('adjust', () => {
     expect(effectiveStats(first(g), 'Tactical Astartes', st(g), codex).sr).toBe(5);
   });
 
+  it('Shatters when a casualty leaves Broken at the unit Ld, but never when a marker is removed', () => {
+    const army = armyOf('tactical-astartes');
+    army.units[0].statOverrides = { Sergeant: { ld: 9 } };
+    const uid = army.units[0].uid;
+    const start = newGame(army, codex, null);
+    expect(st(setWound(adjust(start, uid, 'broken', 5, codex), uid, 4, 0, codex)).shattered).toBe(false);
+    const g = adjust(start, uid, 'broken', 7, codex);
+    expect(st(g).shattered).toBe(false);
+    expect(st(setWound(g, uid, 4, 0, codex)).shattered).toBe(true);
+    expect(st(setWound(g, uid, 0, 1, codex)).shattered).toBe(false);
+    const cleared = toggle(setWound(g, uid, 4, 0, codex), uid, 'shattered');
+    expect(st(cleared).shattered).toBe(false);
+    expect(st(adjust(cleared, uid, 'broken', -1, codex)).shattered).toBe(false);
+  });
+
   it('never takes a counter below zero', () => {
     const g = gameOf('tactical-astartes');
     expect(st(adjust(g, first(g).uid, 'rattled', -3, codex)).rattled).toBe(0);
@@ -197,13 +213,30 @@ describe('a turn', () => {
     g = { ...g, units: { ...g.units, [uid]: { ...st(g), priority: 4, advanced: true } } };
     const { game, notes } = newTurn(g, codex);
     expect([game.turn, game.sp, game.warp]).toEqual([2, 2, 2]);
-    expect(st(game)).toMatchObject({ priority: null, advanced: false, regrouping: false, broken: 1, rattled: 3 });
+    expect(st(game)).toMatchObject({ priority: null, advanced: false, regrouping: false, broken: 1, rattled: 4 });
     const text = notes.join(' ');
     expect(text).toMatch(/Turn 2/);
     expect(text).toMatch(/\+1 Stratagem Point/);
     expect(text).toMatch(/\+1 Warp Charge/);
     expect(text).toMatch(/Broken 2→1/);
-    expect(text).toMatch(/3 Rattled/);
+    expect(text).toMatch(/Tactical Astartes: began the turn Broken, \+1 Rattled token/);
+  });
+
+  it('gives the Rattled token only to units still Broken after the clean-up', () => {
+    let g = gameOf('tactical-astartes');
+    g = adjust(g, first(g).uid, 'broken', 1, codex);
+    expect(st(newTurn(g, codex).game)).toMatchObject({ broken: 0, rattled: 0 });
+  });
+
+  it('names the units with tokens to test before the turn can end', () => {
+    let g = gameOf('tactical-astartes', 'astartes-librarian');
+    const [tac, lib] = g.army.units.map((u) => u.uid);
+    expect(untested(g, codex)).toEqual([]);
+    g = adjust(adjust(g, tac, 'suppressionTokens', 2, codex), tac, 'rattled', 1, codex);
+    expect(untested(g, codex)).toEqual([{ uid: tac, name: 'Tactical Astartes', tokens: '2 Suppression, 1 Rattled' }]);
+    g = adjust(g, lib, 'rattled', 1, codex);
+    st(g, 1).wounds.forEach((_, i) => (g = setWound(g, lib, i, 0, codex)));
+    expect(untested(g, codex)).toHaveLength(1);
   });
 
   it('gives no Warp Charges for a destroyed psyker', () => {

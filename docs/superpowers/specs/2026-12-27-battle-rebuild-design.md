@@ -37,8 +37,9 @@ applying cover, range or weapon special rules automatically, stratagem handling.
 - **Wound chart:** opens over the page from the bottom bar, or from any weapon's Wound number.
 - **Phases:** no stepping. A guide on the New game screen and behind a Phases button.
 - **New turn:** end-of-turn marker clean-up, reset Priority, Advanced and Regrouping, then +1
-  Stratagem Point and Warp Charges; lists what changed and which units still have tokens to test.
-  Turn 1 starts with its Stratagem Point and Warp Charges.
+  Stratagem Point and Warp Charges, and +1 Rattled for each unit still Broken; lists what changed.
+  If any tokens are untested it asks first, because the rules test them before markers clear.
+  Turn 1 starts with its Stratagem Point and Warp Charges, and reminds psykers to roll their 1D6s.
 - **Order:** one Priority roll gives Leader/Move (Ld), Charge/Combat (Int), Command/Shoot (Cmd).
 
 ## Constraints

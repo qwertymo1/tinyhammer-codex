@@ -92,7 +92,7 @@
   },
   "options": [
     {
-      "text": "Any model in the unit may exchange their 1 Chainsword with 1 of the following: 1 Boltgun; 1 Chainaxe"
+      "text": "Any model in the unit may exchange their 1 Chainsword with 1 of the following: 1 Boltgun; 1 Chainaxe; 1 Chainmaul"
     },
     {
       "text": "For every 5 models in the unit, 1 Assault Astartes may exchange their 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list"
@@ -113,7 +113,7 @@
       "text": "The Sergeant may choose to exchange their 1 Chainsword with 1 option from the Sergeant Weapons list"
     },
     {
-      "text": "The Sergeant may instead choose to exchange their 1 Chainsword and 1 Combat Knife with: 2 Lightning Claws"
+      "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list"
     },
     {
       "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
@@ -135,7 +135,7 @@
     },
     {
       "name": "Hammer of Wrath",
-      "text": "On a turn this unit Declares a charge, improve this model's A and S each by 2 and gains Blast on all melee attacks"
+      "text": "Usually paired with Jump Packs: on a turn the unit Declares a Charge, +1 A, +1 S, and Blast on melee attacks."
     }
   ],
   "keywords": [
@@ -165,6 +165,9 @@
       "Volkite Charger"
     ],
     "Sergeant Weapons": [
+      "Chainaxe",
+      "Chainmaul",
+      "Chainsword",
       "Lightning Claw",
       "Power Axe",
       "Power Fist",

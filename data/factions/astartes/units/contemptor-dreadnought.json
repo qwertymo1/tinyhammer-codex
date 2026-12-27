@@ -86,6 +86,9 @@
       "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Contemptor Weapons list"
     },
     {
+      "text": "Any model may exchange any of their 1 Dreadnought Power Fist with: 1 Dreadnought Lightning Claw"
+    },
+    {
       "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger"
     },
     {
@@ -115,12 +118,8 @@
       "text": "Reduce the AP of any enemy shooting attacks that target this model by 1"
     },
     {
-      "name": "Siege Dreadnought",
-      "text": "If a model is equipped with 2 Dreadnought Power Fists, those attacks become Twin-Linked"
-    },
-    {
       "name": "Standard of the Ancients",
-      "text": "Any friendly unit within 1” of this model, including itself, may roll 1 additional die and discard the lowest for their Priority"
+      "text": "Any friendly unit within 1” of this model, including itself, has Advantage when rolling for their Priority"
     },
     {
       "name": "Targeter",
@@ -137,7 +136,7 @@
     "Imperium"
   ],
   "lists": {
-    "Dreadnought Weapons": [
+    "Contemptor Weapons": [
       "Conversion Beamer",
       "Dreadnought Multimelta",
       "Dreadnought Plasma Cannon",

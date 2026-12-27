@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { adjustSp, adjustWarp, newTurn, unitsInPlay, type GameState } from '../../lib/domain/battle';
+  import { adjustSp, adjustWarp, mastery, newTurn, unitsInPlay, type GameState } from '../../lib/domain/battle';
   import { href } from '../../lib/router';
   import { deleteGame } from '../../lib/storage/stores.svelte';
   import { signed } from '../../lib/ui/format';
@@ -64,6 +64,9 @@
       <span class="vp-value" data-testid="vp">{game.vp}</span>
     </button>
   </div>
+  {#if game.turn === 1 && game.army.units.some((u) => mastery(u, codex) > 0)}
+    <p class="spent">Psykers also start with 1D6 Warp Charges per Mastery Level. Roll them and add them with Warp +.</p>
+  {/if}
   {#if game.spSpent}<p class="spent">{game.spSpent} Stratagem {game.spSpent === 1 ? 'Point' : 'Points'} spent</p>{/if}
 
   <ul class="units" aria-label="Units">
@@ -136,9 +139,10 @@
     line-height: 1.1;
   }
   .spent {
-    padding: var(--space-1) var(--space-4) 0;
-    color: var(--bone-faint);
-    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-4) 0;
+    color: var(--bone-muted);
+    font-size: var(--text-sm);
+    line-height: 1.4;
   }
   .units {
     display: grid;

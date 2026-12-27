@@ -82,6 +82,7 @@ test('the unit page shows its weapons, their rolls and their rules', async ({ pa
   await bolter.getByRole('button', { name: 'Explosive' }).click();
   await expect(bolter.getByText(/^Explosive\./)).toBeVisible();
   await expect(page.getByText('Atomantic Shielding', { exact: true })).toBeVisible();
+  await expect(page.getByText(/one melee weapon, never an Unwieldy one: \+1\./)).toBeVisible();
 });
 
 test('markers make the shown rolls harder', async ({ page }) => {
@@ -118,6 +119,8 @@ test('new turn does the bookkeeping, says so, and can be undone', async ({ page 
   await startGame(page, TAC);
   const sp = page.getByRole('group', { name: 'Strat. Pts' }).locator('output');
   await expect(sp).toHaveText('1');
+  // No psyker in this army, so no reminder about starting Warp Charges.
+  await expect(page.getByText(/1D6 Warp Charges per Mastery Level/)).toHaveCount(0);
   await openUnit(page, TAC);
   await page.getByText('Not rolled this turn').click();
   await page.getByRole('button', { name: 'Priority 7' }).click();
@@ -136,6 +139,13 @@ test('new turn does the bookkeeping, says so, and can be undone', async ({ page 
   await expect(sp).toHaveText('1');
   await expect(page.getByText('Priority 7', { exact: true })).toBeVisible();
   await expect(page.getByTestId('turn-notes')).toHaveCount(0);
+});
+
+test('turn 1 reminds an army with a psyker to roll its starting Warp Charges', async ({ page }) => {
+  await startGame(page, /^Astartes Librarian/);
+  await expect(page.getByText(/1D6 Warp Charges per Mastery Level/)).toBeVisible();
+  await page.getByRole('button', { name: 'New turn' }).click();
+  await expect(page.getByText(/1D6 Warp Charges per Mastery Level/)).toHaveCount(0);
 });
 
 test('the phases are explained before the game and during it, and nothing steps through them', async ({ page }) => {

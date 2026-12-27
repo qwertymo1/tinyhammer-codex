@@ -56,7 +56,7 @@
   const bonus = $derived(unit && st ? meleeBonus(unit, st, codex) : []);
   const bonusNote = $derived(
     bonus.length
-      ? `Each model adds its A bonus to one melee weapon: ${bonus.map((b) => (living.length > 1 ? `${b.profile} ${signed(b.a)}` : signed(b.a))).join(', ')}.`
+      ? `Each model adds its A bonus to one melee weapon, never an Unwieldy one: ${bonus.map((b) => (living.length > 1 ? `${b.profile} ${signed(b.a)}` : signed(b.a))).join(', ')}.`
       : undefined,
   );
   const abilities = $derived((resolved?.sheet.abilities ?? []).filter((a) => !a.appliesTo?.length || a.appliesTo.some((p) => living.includes(p))));

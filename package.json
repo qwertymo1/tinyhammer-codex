@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "check:log": "node scripts/check-log.mjs",
     "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "e2e": "playwright test",
     "icons": "node scripts/make-icons.mjs"

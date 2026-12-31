@@ -1,4 +1,5 @@
 import type { Codex, Datasheet, Item, Role, Stats, WeaponProfile } from '../data/types';
+import { withReviews, type Review } from './review';
 
 /** Models of one profile sharing one loadout. `loadout` is per model. */
 export interface ModelGroup {
@@ -20,6 +21,8 @@ export interface ArmyUnit {
   weaponOverrides: Record<string, Partial<WeaponProfile>>;
   pointsOverride: number | null;
   dedicatedTo: string | null;
+  /** Questions left by a rules update that clashed with how the unit was built. */
+  review?: Review[];
 }
 
 export interface Army {
@@ -277,10 +280,13 @@ export function removeUnit(army: Army, uid: string): Army {
   return { ...army, units: army.units.filter((u) => u.uid !== uid && u.dedicatedTo !== uid), updatedAt: Date.now() };
 }
 
-/** Saves an edited unit into the army, refreshing its snapshot when the codex still has the sheet. */
+/**
+ * Saves an edited unit into the army, refreshing its snapshot when the codex sheet still fits it, and
+ * dropping questions the edit settled.
+ */
 export function replaceUnit(army: Army, unit: ArmyUnit, codex: Codex): Army {
-  const current = codex.units[unit.sheetId];
-  const next = current ? { ...unit, sheetSnapshot: clone(current) } : unit;
+  const { sheet, missing } = resolveSheet(unit, codex);
+  const next = withReviews(missing ? unit : { ...unit, sheetSnapshot: clone(sheet) }, unit.review ?? []);
   return { ...army, units: army.units.map((u) => (u.uid === unit.uid ? next : u)), updatedAt: Date.now() };
 }
 

@@ -1,4 +1,4 @@
-import type { Codex, Faction, RawFiles } from './types';
+import type { Codex, Faction, RawFiles, UpdateEntry } from './types';
 import { buildCodex, listFactions } from './validate';
 
 let raw: RawFiles | null = null;
@@ -23,6 +23,11 @@ export function loadCodex(faction = 'astartes'): Codex {
     cache.set(faction, c);
   }
   return c;
+}
+
+/** Every published update, newest first. */
+export function loadUpdates(): UpdateEntry[] {
+  return JSON.parse(files()['data/updates.json'] ?? '[]') as UpdateEntry[];
 }
 
 /** Every army in data/factions (folders starting with `_` are templates and skipped). */

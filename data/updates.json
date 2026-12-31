@@ -1,0 +1,110 @@
+[
+  {
+    "id": "2026-12-30",
+    "date": "2026-12-30",
+    "title": "Update log, and armies that update themselves",
+    "app": [
+      "After every update, this screen shows what changed. Tap Got it to carry on. Old entries are in Settings, under Update log.",
+      "Saved armies now follow rules changes on their own: no more deleting a unit and adding it again.",
+      "If a change clashes with how you built a unit, the unit is marked Needs a decision. Open it to choose the fix."
+    ]
+  },
+  {
+    "id": "2026-12-27",
+    "date": "2026-12-27",
+    "title": "12.26.26 rules, and a new Battle page",
+    "rules": [
+      {
+        "name": "Sicaran Battle Tank",
+        "unit": "sicaran-battle-tank",
+        "changes": [
+          "Points 160 → 175",
+          "Wounds 8 → 9",
+          "Comes with a Heavy Bolter, which can be swapped for a Heavy Weapons option. The +5 option to add one is gone."
+        ]
+      },
+      {
+        "name": "Contemptor Dreadnought",
+        "unit": "contemptor-dreadnought",
+        "changes": [
+          "Siege Dreadnought ability removed",
+          "Dreadnought Power Fists can be swapped for Dreadnought Lightning Claws",
+          "Standard of the Ancients now gives Advantage on Priority rolls"
+        ]
+      },
+      {
+        "name": "Assault Astartes",
+        "unit": "assault-astartes",
+        "changes": [
+          "Hammer of Wrath: +2 A and +2 S → +1 A and +1 S (still Blast)",
+          "The Sergeant can take 1 extra Sergeant Weapon, in place of the swap for 2 Lightning Claws",
+          "Sergeant Weapons adds Chainaxe, Chainmaul and Chainsword",
+          "Any model can swap its Chainsword for a Chainmaul"
+        ]
+      }
+    ],
+    "app": [
+      "Battle rebuilt: a list of your units, and a page for each with its wounds, weapons, abilities and markers.",
+      "Set a Target Toughness and each weapon shows the rolls it needs to hit and to wound.",
+      "Undo works for everything, and is saved with the game.",
+      "New turn does the end-of-turn clean-up in one tap. No more stepping through phases."
+    ]
+  },
+  {
+    "id": "2026-12-23",
+    "date": "2026-12-23",
+    "title": "12.23.26 rules",
+    "rules": [
+      {
+        "name": "Sicaran Battle Tank",
+        "unit": "sicaran-battle-tank",
+        "changes": [
+          "Points 155 → 160",
+          "Base 80x60 → 100x80",
+          "Heavy Weapons: Assault Cannon added, Missile Launcher removed"
+        ]
+      },
+      {
+        "name": "Predator Annihilator",
+        "unit": "predator-annihilator",
+        "changes": ["Points 107 → 109", "Sponsons cost +5 a pair", "Extra Armor still costs 25"]
+      },
+      {
+        "name": "Predator Destructor",
+        "unit": "predator-destructor",
+        "changes": ["Points 104 → 106", "Sponsons cost +5 a pair", "Extra Armor still costs 25"]
+      },
+      { "name": "Siege Vindicator", "unit": "siege-vindicator", "changes": ["Points 112 → 114"] }
+    ]
+  },
+  {
+    "id": "2026-12-20",
+    "date": "2026-12-20",
+    "title": "12.20.26 rules",
+    "rules": [
+      { "name": "Melee", "changes": ["A model attacks with every melee weapon it carries. One of them gets the model's A."] },
+      {
+        "name": "Holdout and Grenade",
+        "changes": [
+          "Attack with a Holdout weapon in melee and it is the only melee weapon that model uses that phase",
+          "Use a Grenade and the model can use only Grenades for the rest of the phase"
+        ]
+      },
+      { "name": "Land Raider", "unit": "land-raider", "changes": ["Extra Armor 35 → 45"] },
+      { "name": "Sicaran Battle Tank", "unit": "sicaran-battle-tank", "changes": ["Extra Armor and sponsons option +10 → +15"] },
+      {
+        "name": "Mk VII Aquila Marines",
+        "unit": "mk-vii-aquila-marines",
+        "changes": ["1 model in 5 can swap its Boltgun for a Heavy or Special Weapon", "The Sergeant's extra Sergeant Weapon is gone"]
+      },
+      {
+        "name": "Indomitus Terminators",
+        "unit": "indomitus-terminators",
+        "changes": ["Points 37 → 35, Sergeant 39 → 37", "Teleport Homer goes down more than 6” from enemies, was 12”"]
+      },
+      { "name": "Tartaros Terminators", "unit": "tartaros-terminators", "changes": ["Points 43 → 42, Sergeant 45 → 44"] },
+      { "name": "Veteran Sergeant", "unit": "veteran-sergeant", "changes": ["Cataphractii version 53 → 55"] },
+      { "name": "HQ and command units", "changes": ["New prices for most. Open your unit in Muster to see its cost."] }
+    ]
+  }
+]

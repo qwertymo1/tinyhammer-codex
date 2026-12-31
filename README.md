@@ -55,6 +55,7 @@ again.
 | Unit datasheets (stats, gear, options, upgrades, abilities, lists) | `data/factions/astartes/units/<unit>.json` |
 | Astartes weapon profiles and costs (`aliases` = other spellings used on sheets) | `data/factions/astartes/weapons.json` |
 | Weapons every army can use (Close Combat Weapon) | `data/core/weapons.json` |
+| What changed screen and update log | `data/updates.json` |
 | Questions for the GM | `data/core/questions.md` |
 
 Renaming a weapon: keep the old name in its `aliases` list, so armies already saved on phones
@@ -63,6 +64,32 @@ safe: saved armies keep the version they were built with and show "No longer in 
 
 Rule pages are Markdown: `# ` is the chapter title and each `## ` heading becomes its own
 searchable section.
+
+### The update log
+
+After an update, every phone opens on **What changed** and waits for **Got it**. The text comes from
+`data/updates.json`, newest entry first. **Every rules change needs an entry**, or the build fails
+and nothing goes live. Editing on GitHub's website: commit the rule first (that build fails, which is
+fine), then add the entry to `data/updates.json` and commit it; both go live together.
+
+```json
+{
+  "id": "2026-12-31",
+  "date": "2026-12-31",
+  "title": "12.31.26 rules",
+  "rules": [{ "name": "Rhino APC", "unit": "rhino-apc", "changes": ["Points 40 → 45"] }],
+  "app": ["Only for changes to the app itself"]
+}
+```
+
+- `id` must be new; it is normally the date (add `-2` for a second update that day). Never change an old one.
+- `unit` (the datasheet's file name) or `weapon` (its name) lets the app tell players which of their
+  armies are touched. Leave both out for a general rule.
+- Write for a player: old value → new value, no code words.
+
+Saved armies follow datasheet changes on their own. Where a change clashes with a player's choices,
+the unit is marked **Needs a decision** and they pick the fix on its page. Keep a unit's `id` when
+changing its sheet, or saved armies cannot follow it.
 
 ### Points rules the app applies
 
@@ -101,6 +128,7 @@ npm install
 npm run dev      # local dev server
 npm test         # unit tests
 npm run check    # type check
+npm run check:log # fails if the rules changed without an update log entry
 npm run build    # production build
 npm run e2e      # browser tests (after a build)
 npm run icons    # redraw the app icons from src/lib/art/icon.ts

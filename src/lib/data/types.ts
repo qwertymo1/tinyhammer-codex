@@ -150,6 +150,16 @@ export interface RulesSection {
   body: string;
 }
 
+/** One published update, for the What changed screen and the update log (data/updates.json, newest first). */
+export interface UpdateEntry {
+  id: string;
+  date: string;
+  title: string;
+  /** `unit` (datasheet id) or `weapon` (name) links a change to the armies it touches. */
+  rules?: { name: string; unit?: string; weapon?: string; changes: string[] }[];
+  app?: string[];
+}
+
 export interface Faction {
   id: string;
   name: string;

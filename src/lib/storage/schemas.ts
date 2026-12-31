@@ -36,6 +36,20 @@ const ArmyUnitSchema = z.object({
   weaponOverrides: z.record(z.string(), WeaponProfileSchema.partial()),
   pointsOverride: z.number().nullable(),
   dedicatedTo: z.string().nullable(),
+  // Questions are worked out by the app: ones from another version that do not fit are dropped.
+  review: z
+    .array(
+      z
+        .object({
+          id: z.string(),
+          kind: z.enum(['item', 'profile', 'count', 'upgrade', 'stat', 'points', 'transport']),
+          text: z.string(),
+          choices: z.array(z.object({ label: z.string(), action: z.object({ do: z.string() }).loose() })),
+        })
+        .loose(),
+    )
+    .optional()
+    .catch(undefined),
 });
 
 export const ArmySchema = z.object({

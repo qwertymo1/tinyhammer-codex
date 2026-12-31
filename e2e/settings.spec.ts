@@ -16,6 +16,8 @@ test('backup export and restore round trip, and a share code import', async ({ p
 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  // The phone has had the app before but remembers no acknowledged update: What changed comes first.
+  await page.getByRole('button', { name: 'Got it' }).click();
   await expect(page.getByText('0 armies · 0 games on this phone')).toBeVisible();
   await page.getByLabel('Restore backup file').setInputFiles(file);
   await expect(page.getByRole('status')).toHaveText('Restored 1 army and 0 games.');

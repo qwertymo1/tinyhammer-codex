@@ -30,7 +30,7 @@ Look at the current value in `data/` before deciding.
 - It names a unit, model, weapon, option or rule that is in `data/`, and only one thing fits.
 - It gives the new value or wording outright.
 - If it also gives the old value ("from 155 to 160"), the app has that old value now.
-- It can be made by editing files in `data/` alone, plus tests that state the old value.
+- It can be made by editing files in `data/` alone (the update log entry included), plus tests that state the old value.
 - The app works it out correctly afterwards (see step 3).
 
 **Unclear**: anything else. For example: the old value does not match the app; two readings are
@@ -48,8 +48,11 @@ unclear.
   not, the line is unclear.
 - Search `src/**/*.test.ts` and `e2e/` for the old value and update tests that state it. Never
   delete, skip or loosen a test to get a pass.
+- Add an entry at the top of `data/updates.json` for the players: what changed, in plain words, with
+  old and new values, and the `unit` or `weapon` it touches. The README's "The update log" section has
+  the format. Only list what is going live, not what waits in a pull request.
 - Read the whole diff against the note, line by line, before committing.
-- Run `npm ci`, `npm run check`, `npm test` and `npm run build`. All must pass. If one fails and the
+- Run `npm ci`, `npm run check:log`, `npm run check`, `npm test` and `npm run build`. All must pass. If one fails and the
   cause is not a test stating an old value, treat the lines behind it as unclear.
 
 ## 4. Unclear lines go to a pull request
@@ -58,7 +61,7 @@ Do this before pushing to `main`.
 
 - Branch: `claude/gm-notes-<note title in lower case, dashes for spaces and dots>`. If that branch
   or a pull request for it exists already, add to it instead of opening another.
-- Put your best attempt on the branch, with tests if it touches `src/`. If there is no sensible
+- Put your best attempt on the branch, with its own `data/updates.json` entry if it changes rules, and with tests if it touches `src/`. If there is no sensible
   attempt, record the question in `data/core/questions.md` on the branch.
 - Title: `GM notes <date>: needs a decision`. Body: quote each line, say what is unclear in plain
   words, and what merging would do. The reader knows the game, not the code.
@@ -69,7 +72,7 @@ Do this before pushing to `main`.
 
 - In `log.json`, add or update the note's entry: `title`, `modified` (the file's modified time),
   `handled` (today's date), and `result` (one line: what went live, what is in a pull request).
-- Rules changed: put the log in the same commit. Message: `<date> rules update: <summary>`, then a
+- Rules changed: put `log.json` and `data/updates.json` in the same commit. Message: `<date> rules update: <summary>`, then a
   bullet per change with old and new values.
 - No rules changed: commit the log alone with `[skip ci]` in the message, so phones are not told
   about new rules when there are none.

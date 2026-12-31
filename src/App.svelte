@@ -4,11 +4,13 @@
   import { parseRoute, type Route } from './lib/router';
   import TabBar from './lib/ui/TabBar.svelte';
   import UpdateBar from './lib/ui/UpdateBar.svelte';
+  import UpdateGate from './lib/ui/UpdateGate.svelte';
   import Codex from './routes/codex/Codex.svelte';
   import Muster from './routes/muster/Muster.svelte';
   import Battle from './routes/battle/Battle.svelte';
   import Settings from './routes/settings/Settings.svelte';
   import { armies, games, settings } from './lib/storage/stores.svelte';
+  import { updates } from './lib/storage/updates.svelte';
   import { active } from './lib/data/active.svelte';
   import { factionFor } from './lib/domain/faction';
 
@@ -20,6 +22,9 @@
       codexFaction: settings.value.codexFaction ?? 'astartes',
     });
   }
+
+  /** After an update the app waits behind What changed until it is acknowledged. */
+  const locked = $derived(updates.unseen.length > 0);
 
   const storageError = $derived(armies.error ?? games.error ?? settings.error);
   const notices = $derived([armies.notice, games.notice].filter(Boolean));
@@ -51,6 +56,9 @@
       <button type="button" class="btn btn-quiet" onclick={() => (dismissed = true)}>OK</button>
     </p>
   {/if}
+  {#if locked}
+    <UpdateGate />
+  {:else}
   {#key route.tab}
     <main>
       {#if route.tab === 'codex'}
@@ -60,12 +68,13 @@
       {:else if route.tab === 'battle'}
         <Battle path={route.path} />
       {:else}
-        <Settings />
+        <Settings path={route.path} />
       {/if}
     </main>
   {/key}
+  {/if}
 </div>
-<TabBar current={route.tab} />
+{#if !locked}<TabBar current={route.tab} />{/if}
 
 <style>
   /* Behind the phone's status bar on an installed iPhone (viewport-fit=cover): scenes and

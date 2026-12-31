@@ -125,6 +125,22 @@ export const MissionSchema = z
 
 export const WoundChartSchema = z.array(z.array(num.nullable()).length(20)).length(20);
 
+export const UpdatesSchema = z
+  .array(
+    z
+      .strictObject({
+        id: str.min(1),
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'write the date as 2026-12-31'),
+        title: str.min(1),
+        rules: z
+          .array(z.strictObject({ name: str, unit: str.optional(), weapon: str.optional(), changes: z.array(str).min(1) }))
+          .optional(),
+        app: z.array(str).optional(),
+      })
+      .refine((e) => e.rules?.length || e.app?.length, 'needs at least one line under rules or app'),
+  )
+  .min(1);
+
 export const FactionSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/, 'use lower-case letters, digits and dashes'),
   name: z.string().min(1),

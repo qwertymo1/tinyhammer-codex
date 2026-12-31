@@ -1,0 +1,774 @@
+[
+ {
+  "assault-astartes": {
+   "equipment": {
+    "Assault Astartes": [
+     {
+      "name": "Bolt Pistol",
+      "count": 1
+     },
+     {
+      "name": "Chainsword",
+      "count": 1
+     },
+     {
+      "name": "Combat Knife",
+      "count": 1
+     },
+     {
+      "name": "Frag Grenades",
+      "count": 1
+     },
+     {
+      "name": "Krak Grenades",
+      "count": 1
+     }
+    ],
+    "Sergeant": [
+     {
+      "name": "Bolt Pistol",
+      "count": 1
+     },
+     {
+      "name": "Chainsword",
+      "count": 1
+     },
+     {
+      "name": "Combat Knife",
+      "count": 1
+     },
+     {
+      "name": "Frag Grenades",
+      "count": 1
+     },
+     {
+      "name": "Krak Grenades",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Any model in the unit may exchange their 1 Chainsword with 1 of the following: 1 Boltgun; 1 Chainaxe"
+    },
+    {
+     "text": "For every 5 models in the unit, 1 Assault Astartes may exchange their 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list"
+    },
+    {
+     "text": "For every 5 models in the unit, 1 Assault Astartes may be upgraded in any combination to one of the following:"
+    },
+    {
+     "text": "This model exchanges it's 1 Chainsword with 1 option from the Special Weapons list"
+    },
+    {
+     "text": "This model exchanges it's 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list"
+    },
+    {
+     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades"
+    },
+    {
+     "text": "The Sergeant may choose to exchange their 1 Chainsword with 1 option from the Sergeant Weapons list"
+    },
+    {
+     "text": "The Sergeant may instead choose to exchange their 1 Chainsword and 1 Combat Knife with: 2 Lightning Claws"
+    },
+    {
+     "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    }
+   ],
+   "lists": {
+    "Melee Weapons": [
+     "Elmininator Warhammer",
+     "Eviscerator Chainsword",
+     "Executioner Chainaxe"
+    ],
+    "Special Weapons": [
+     "Bolter Carbine",
+     "Boltgun",
+     "Flamer",
+     "Grav-gun",
+     "Meltagun",
+     "Plasma Blaster",
+     "Plasma Gun",
+     "Storm Bolter",
+     "Vengeance Launcher",
+     "Volkite Charger"
+    ],
+    "Sergeant Weapons": [
+     "Lightning Claw",
+     "Power Axe",
+     "Power Fist",
+     "Power Maul",
+     "Power Sword",
+     "Thunder Hammer"
+    ],
+    "Sergeants Pistols": [
+     "Grav-pistol",
+     "Hand Flamer",
+     "Inferno Pistol",
+     "Plasma Pistol",
+     "Volkite Serpenta"
+    ]
+   }
+  },
+  "contemptor-dreadnought": {
+   "equipment": {
+    "Contemptor Dreadnought": [
+     {
+      "name": "Armored Mass",
+      "count": 1
+     },
+     {
+      "name": "Dreadnought Power Fist",
+      "count": 2
+     },
+     {
+      "name": "Storm Bolter",
+      "count": 2
+     }
+    ],
+    "Venerable Dreadnought": [
+     {
+      "name": "Armored Mass",
+      "count": 1
+     },
+     {
+      "name": "Dreadnought Power Fist",
+      "count": 2
+     },
+     {
+      "name": "Storm Bolter",
+      "count": 2
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "This unit may include up to 1 additional Contemptor Dreadnought"
+    },
+    {
+     "text": "If this unit contains only 1 Contemptor Dreadnought, it may be upgraded to: 1 Venerable Dreadnought"
+    },
+    {
+     "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Contemptor Weapons list"
+    },
+    {
+     "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger"
+    },
+    {
+     "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+     "costNote": "10/ea"
+    },
+    {
+     "text": "A Venerable Dreadnought may choose to take: 1 Standard of the Ancients",
+     "costNote": "30"
+    },
+    {
+     "text": "Any model may choose to take: 1 Targeter",
+     "costNote": "20/ea"
+    },
+    {
+     "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod"
+    }
+   ],
+   "lists": {
+    "Dreadnought Weapons": [
+     "Conversion Beamer",
+     "Dreadnought Multimelta",
+     "Dreadnought Plasma Cannon",
+     "Flamestorm Cannon",
+     "Grav-cannon w/ Grav-Amp",
+     "Kheres Assault Cannon",
+     "Snub-Nose Battle Cannon",
+     "Twin-Linked Autocannon",
+     "Twin-Linked Heavy Bolter",
+     "Twin-Linked Lascannon",
+     "Twin-Linked Missile Launcher",
+     "Twin-Linked Volkite Culverin"
+    ]
+   }
+  },
+  "sicaran-battle-tank": {
+   "equipment": {
+    "Sicaran Battle Tank": [
+     {
+      "name": "Armored Hull",
+      "count": 1
+     },
+     {
+      "name": "Herakles Twin Autocannon",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "This model may exchange it’s 1 Herakles Twin Autocannon with 1 option from the Sicaran Turret list"
+    },
+    {
+     "text": "This model may take 1 option from the Heavy Weapons list",
+     "costNote": "5"
+    },
+    {
+     "text": "This model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+     "costNote": "2"
+    },
+    {
+     "text": "Any model may take 1 of the following: Extra Armor; 1 matched pair from the Light Vehicle Sponsons list",
+     "costNote": "15"
+    }
+   ],
+   "lists": {
+    "Sicaran Turret": [
+     "Arcus Twin Launcher",
+     "Omega Twin Plasma Cannon",
+     "Punisher Rotary Cannon"
+    ],
+    "Heavy Weapons": [
+     "Assault Cannon",
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Lascannon",
+     "Multi-Melta",
+     "Plasma Cannon",
+     "Volkite Caliver"
+    ],
+    "Light Vehicle Sponsons": [
+     "Assault Cannon",
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Hurricane Bolter",
+     "Lascannon",
+     "Multimelta",
+     "Plasma Cannon",
+     "Twin Flamer",
+     "TL Grav-gun",
+     "TL Meltagun",
+     "TL Plasma Gun",
+     "Volkite Caliver"
+    ]
+   }
+  }
+ },
+ {
+  "assault-astartes": {
+   "equipment": {
+    "Assault Astartes": [
+     {
+      "name": "Bolt Pistol",
+      "count": 1
+     },
+     {
+      "name": "Chainsword",
+      "count": 1
+     },
+     {
+      "name": "Combat Knife",
+      "count": 1
+     },
+     {
+      "name": "Frag Grenades",
+      "count": 1
+     },
+     {
+      "name": "Krak Grenades",
+      "count": 1
+     }
+    ],
+    "Sergeant": [
+     {
+      "name": "Bolt Pistol",
+      "count": 1
+     },
+     {
+      "name": "Chainsword",
+      "count": 1
+     },
+     {
+      "name": "Combat Knife",
+      "count": 1
+     },
+     {
+      "name": "Frag Grenades",
+      "count": 1
+     },
+     {
+      "name": "Krak Grenades",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "Any model in the unit may exchange their 1 Chainsword with 1 of the following: 1 Boltgun; 1 Chainaxe"
+    },
+    {
+     "text": "For every 5 models in the unit, 1 Assault Astartes may exchange their 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list"
+    },
+    {
+     "text": "For every 5 models in the unit, 1 Assault Astartes may be upgraded in any combination to one of the following:"
+    },
+    {
+     "text": "This model exchanges it's 1 Chainsword with 1 option from the Special Weapons list"
+    },
+    {
+     "text": "This model exchanges it's 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list"
+    },
+    {
+     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades"
+    },
+    {
+     "text": "The Sergeant may choose to exchange their 1 Chainsword with 1 option from the Sergeant Weapons list"
+    },
+    {
+     "text": "The Sergeant may instead choose to exchange their 1 Chainsword and 1 Combat Knife with: 2 Lightning Claws"
+    },
+    {
+     "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    }
+   ],
+   "lists": {
+    "Melee Weapons": [
+     "Elmininator Warhammer",
+     "Eviscerator Chainsword",
+     "Executioner Chainaxe"
+    ],
+    "Special Weapons": [
+     "Bolter Carbine",
+     "Boltgun",
+     "Flamer",
+     "Grav-gun",
+     "Meltagun",
+     "Plasma Blaster",
+     "Plasma Gun",
+     "Storm Bolter",
+     "Vengeance Launcher",
+     "Volkite Charger"
+    ],
+    "Sergeant Weapons": [
+     "Lightning Claw",
+     "Power Axe",
+     "Power Fist",
+     "Power Maul",
+     "Power Sword",
+     "Thunder Hammer"
+    ],
+    "Sergeants Pistols": [
+     "Grav-pistol",
+     "Hand Flamer",
+     "Inferno Pistol",
+     "Plasma Pistol",
+     "Volkite Serpenta"
+    ]
+   }
+  },
+  "contemptor-dreadnought": {
+   "equipment": {
+    "Contemptor Dreadnought": [
+     {
+      "name": "Armored Mass",
+      "count": 1
+     },
+     {
+      "name": "Dreadnought Power Fist",
+      "count": 2
+     },
+     {
+      "name": "Storm Bolter",
+      "count": 2
+     }
+    ],
+    "Venerable Dreadnought": [
+     {
+      "name": "Armored Mass",
+      "count": 1
+     },
+     {
+      "name": "Dreadnought Power Fist",
+      "count": 2
+     },
+     {
+      "name": "Storm Bolter",
+      "count": 2
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "This unit may include up to 1 additional Contemptor Dreadnought"
+    },
+    {
+     "text": "If this unit contains only 1 Contemptor Dreadnought, it may be upgraded to: 1 Venerable Dreadnought"
+    },
+    {
+     "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Contemptor Weapons list"
+    },
+    {
+     "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger"
+    },
+    {
+     "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+     "costNote": "10/ea"
+    },
+    {
+     "text": "A Venerable Dreadnought may choose to take: 1 Standard of the Ancients",
+     "costNote": "30"
+    },
+    {
+     "text": "Any model may choose to take: 1 Targeter",
+     "costNote": "20/ea"
+    },
+    {
+     "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod"
+    }
+   ],
+   "lists": {
+    "Dreadnought Weapons": [
+     "Conversion Beamer",
+     "Dreadnought Multimelta",
+     "Dreadnought Plasma Cannon",
+     "Flamestorm Cannon",
+     "Grav-cannon w/ Grav-Amp",
+     "Kheres Assault Cannon",
+     "Snub-Nose Battle Cannon",
+     "Twin-Linked Autocannon",
+     "Twin-Linked Heavy Bolter",
+     "Twin-Linked Lascannon",
+     "Twin-Linked Missile Launcher",
+     "Twin-Linked Volkite Culverin"
+    ]
+   }
+  },
+  "mk-vii-aquila-marines": {
+   "equipment": {
+    "Mk VII Aquila Marines": [
+     {
+      "name": "Boltgun",
+      "count": 1
+     },
+     {
+      "name": "Bolt Pistol",
+      "count": 1
+     },
+     {
+      "name": "Combat Knife",
+      "count": 1
+     },
+     {
+      "name": "Frag Grenades",
+      "count": 1
+     },
+     {
+      "name": "Krak Grenades",
+      "count": 1
+     }
+    ],
+    "Sergeant": [
+     {
+      "name": "Boltgun",
+      "count": 1
+     },
+     {
+      "name": "Bolt Pistol",
+      "count": 1
+     },
+     {
+      "name": "Combat Knife",
+      "count": 1
+     },
+     {
+      "name": "Frag Grenades",
+      "count": 1
+     },
+     {
+      "name": "Krak Grenades",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "For every 5 models in the unit, up to 1 Tactical Astartes may be upgraded in any combination to one of the following:"
+    },
+    {
+     "text": "This model exchanges it's 1 Boltgun with 1 option from the Heavy Weapons list"
+    },
+    {
+     "text": "This model exchanges it's 1 Boltgun with 1 option from the Special Weapons list"
+    },
+    {
+     "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list"
+    },
+    {
+     "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list"
+    },
+    {
+     "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list"
+    },
+    {
+     "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino"
+    }
+   ],
+   "lists": {
+    "Heavy Weapons": [
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Lascannon",
+     "Missile Launcher",
+     "Multi-Melta",
+     "Plasma Cannon",
+     "Volkite Caliver"
+    ],
+    "Special Weapons": [
+     "Disintegrator",
+     "Flamer",
+     "Grav-gun",
+     "Meltagun",
+     "Plasma Blaster",
+     "Plasma Gun",
+     "Storm Bolter",
+     "Vengeance Launcher",
+     "Volkite Charger"
+    ],
+    "Sergeant Weapons": [
+     "Chainaxe",
+     "Chainmaul",
+     "Chainsword",
+     "Lightning Claw",
+     "Power Axe",
+     "Power Fist",
+     "Power Maul",
+     "Power Sword",
+     "Storm Bolter",
+     "Thunder Hammer"
+    ],
+    "Sergeants Pistols": [
+     "Grav-pistol",
+     "Hand Flamer",
+     "Inferno Pistol",
+     "Plasma Pistol",
+     "Volkite Serpenta"
+    ]
+   }
+  },
+  "predator-annihilator": {
+   "equipment": {
+    "Predator Annihilator": [
+     {
+      "name": "Armored Hull",
+      "count": 1
+     },
+     {
+      "name": "Predator Twin Lascannon",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "This unit may include up to 1 additional Predator Annihilator"
+    },
+    {
+     "text": "Any model may take up to 2 of the following in any combination (including duplicates): 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter"
+    },
+    {
+     "text": "Any model may exchange their 1 Predator Twin Lascannon with 1 option from the Annihilator Turrets list"
+    },
+    {
+     "text": "Any model may take 1 of the following: Extra Armor; 1 option from the Light Vehicle Sponsons list"
+    }
+   ],
+   "lists": {
+    "Annihilator Turrets": [
+     "Conversion Beamer",
+     "Magnamelta",
+     "Plasma Destructor"
+    ],
+    "Light Vehicle Sponsons": [
+     "Assault Cannon",
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Hurricane Bolter",
+     "Lascannon",
+     "Multimelta",
+     "Plasma Cannon",
+     "Twin Flamer",
+     "TL Grav-gun",
+     "TL Meltagun",
+     "TL Plasma Gun",
+     "Volkite Caliver"
+    ]
+   }
+  },
+  "predator-destructor": {
+   "equipment": {
+    "Predator Destructor": [
+     {
+      "name": "Armored Hull",
+      "count": 1
+     },
+     {
+      "name": "Predator Autocannon",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "This unit may include up to 1 additional Predator Destructor"
+    },
+    {
+     "text": "Any model may take up to 2 of the following in any combination (including duplicates): 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter"
+    },
+    {
+     "text": "Any model may exchange their 1 Predator Autocannon with 1 option from the Destructor Turrets list"
+    },
+    {
+     "text": "Any model may take 1 of the following: Extra Armor; 1 option from the Light Vehicle Sponsons list"
+    }
+   ],
+   "lists": {
+    "Destructor Turrets": [
+     "Flamestorm Cannon",
+     "Twin Assault Cannon",
+     "Volkite Macro-Saker"
+    ],
+    "Light Vehicle Sponsons": [
+     "Assault Cannon",
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Hurricane Bolter",
+     "Lascannon",
+     "Multimelta",
+     "Plasma Cannon",
+     "Twin Flamer",
+     "TL Grav-gun",
+     "TL Meltagun",
+     "TL Plasma Gun",
+     "Volkite Caliver"
+    ]
+   }
+  },
+  "sicaran-battle-tank": {
+   "equipment": {
+    "Sicaran Battle Tank": [
+     {
+      "name": "Armored Hull",
+      "count": 1
+     },
+     {
+      "name": "Herakles Twin Autocannon",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "This model may exchange it’s 1 Herakles Twin Autocannon with 1 option from the Sicaran Turret list"
+    },
+    {
+     "text": "This model may take 1 option from the Heavy Weapons list",
+     "costNote": "5"
+    },
+    {
+     "text": "This model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+     "costNote": "2"
+    },
+    {
+     "text": "Any model may take 1 of the following: Extra Armor; 1 option from the Light Vehicle Sponsons list",
+     "costNote": "10"
+    }
+   ],
+   "lists": {
+    "Sicaran Turret": [
+     "Arcus Twin Launcher",
+     "Omega Twin Plasma Cannon",
+     "Punisher Rotary Cannon"
+    ],
+    "Heavy Weapons": [
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Lascannon",
+     "Missile Launcher",
+     "Multi-Melta",
+     "Plasma Cannon",
+     "Volkite Caliver"
+    ],
+    "Light Vehicle Sponsons": [
+     "Assault Cannon",
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Hurricane Bolter",
+     "Lascannon",
+     "Multimelta",
+     "Plasma Cannon",
+     "Twin Flamer",
+     "TL Grav-gun",
+     "TL Meltagun",
+     "TL Plasma Gun",
+     "Volkite Caliver"
+    ]
+   }
+  },
+  "siege-vindicator": {
+   "equipment": {
+    "Siege Vindicator": [
+     {
+      "name": "Armored Hull",
+      "count": 1
+     },
+     {
+      "name": "Demolisher Cannon",
+      "count": 1
+     }
+    ]
+   },
+   "options": [
+    {
+     "text": "This unit may include up to 1 additional Siege Vindicator"
+    },
+    {
+     "text": "Any model may exchange their 1 Demolisher Cannon with: 1 Thunderfire Cannon"
+    },
+    {
+     "text": "Any model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter"
+    },
+    {
+     "text": "Any model may take 1 of the following: Extra Armor; 1 Vindicator Shield; 1 option from the Light Vehicle Sponsons list"
+    }
+   ],
+   "lists": {
+    "Light Vehicle Sponsons": [
+     "Assault Cannon",
+     "Autocannon",
+     "Grav-cannon",
+     "Heavy Bolter",
+     "Heavy Flamer",
+     "Hurricane Bolter",
+     "Lascannon",
+     "Multimelta",
+     "Plasma Cannon",
+     "Twin Flamer",
+     "TL Grav-gun",
+     "TL Meltagun",
+     "TL Plasma Gun",
+     "Volkite Caliver"
+    ]
+   }
+  }
+ }
+]

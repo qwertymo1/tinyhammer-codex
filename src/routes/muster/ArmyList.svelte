@@ -5,6 +5,8 @@
   import { importArmy } from '../../lib/storage/share';
   import { armies, deleteArmy, saveArmy } from '../../lib/storage/stores.svelte';
   import type { Army } from '../../lib/domain/army';
+  import { refreshArmies } from '../../lib/storage/updates.svelte';
+  import Badge from '../../lib/ui/Badge.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Frame from '../../lib/ui/Frame.svelte';
   import Header from '../../lib/ui/Header.svelte';
@@ -43,6 +45,7 @@
       return;
     }
     saveArmy(r.army);
+    refreshArmies();
     importing = false;
     go(r.army.id);
   }
@@ -58,7 +61,7 @@
       {#each list as a (a.id)}
         <li class="army">
           <a href={href('muster', a.id)}>
-            <span class="name">{a.name}<span class="sub">{a.units.length} {a.units.length === 1 ? 'unit' : 'units'}</span></span>
+            <span class="name">{a.name}<span class="sub">{a.units.length} {a.units.length === 1 ? 'unit' : 'units'}</span>{#if a.units.some((u) => u.review?.length)}<span><Badge kind="warn" text="Needs a decision" /></span>{/if}</span>
             <span class="pts">{armyPoints(a, loadCodex(a.faction))} pts</span>
           </a>
           <button type="button" class="delete" aria-label="Delete {a.name}" onclick={() => (deleting = a)}>

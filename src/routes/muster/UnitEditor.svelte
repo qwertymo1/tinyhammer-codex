@@ -25,6 +25,7 @@
   import { codex, findArmy, go, isCustom, saveUnit, sheetOf, unitName } from './edit.svelte';
   import LoadoutEditor from './LoadoutEditor.svelte';
   import OverridesEditor from './OverridesEditor.svelte';
+  import ReviewPanel from './ReviewPanel.svelte';
 
   let { armyId, uid }: { armyId: string; uid: string } = $props();
   const army = $derived(findArmy(armyId));
@@ -91,6 +92,7 @@
       {#each pts.lines as l, i (i)}<li><span>{l.label}</span><span>{l.pts}</span></li>{/each}
       {#if unit.pointsOverride !== null}<li class="gmline"><span>GM points override</span><span>{unit.pointsOverride}</span></li>{/if}
     </ul>
+    <ReviewPanel {unit} onchange={update} />
     {#if pts.unresolved.length}
       <p class="note">No points cost found for {pts.unresolved.join(', ')} (missing from the rules, or renamed in the weapons list); counted as 0. <Badge /></p>
     {/if}

@@ -6,6 +6,7 @@ import {
   GlossarySchema,
   MissionSchema,
   StratagemsSchema,
+  UpdatesSchema,
   WeaponSchema,
   WoundChartSchema,
 } from './schemas.ts';
@@ -14,6 +15,7 @@ type Rule = { pattern: RegExp; schema: z.ZodType | null };
 
 const F = 'data\\/factions\\/[^/]+';
 const RULES: Rule[] = [
+  { pattern: /^data\/updates\.json$/, schema: UpdatesSchema },
   // Shared by every army.
   { pattern: /^data\/core\/weapons\.json$/, schema: WeaponSchema.array() },
   { pattern: /^data\/core\/glossary\.json$/, schema: GlossarySchema },

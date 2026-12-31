@@ -5,9 +5,13 @@
   import { makeBackup, mergeBackup, readBackup } from '../../lib/storage/backup';
   import { importArmy } from '../../lib/storage/share';
   import { armies, games, saveArmy } from '../../lib/storage/stores.svelte';
+  import { refreshArmies } from '../../lib/storage/updates.svelte';
   import Frame from '../../lib/ui/Frame.svelte';
   import Header from '../../lib/ui/Header.svelte';
   import Scene from '../../lib/ui/Scene.svelte';
+  import UpdateLog from './UpdateLog.svelte';
+
+  let { path = [] }: { path?: string[] } = $props();
 
   let code = $state('');
   let message = $state('');
@@ -26,6 +30,7 @@
     const r = importArmy(text);
     if (!r.ok) return fail(r.error);
     saveArmy(r.army);
+    refreshArmies();
     code = '';
     say(`Imported "${r.army.name}". Find it in Muster.`);
   }
@@ -57,10 +62,14 @@
     );
     armies.value = merged.armies;
     games.value = merged.games;
+    refreshArmies();
     say(`Restored ${r.armies.length} ${r.armies.length === 1 ? 'army' : 'armies'} and ${r.games.length} ${r.games.length === 1 ? 'game' : 'games'}.`);
   }
 </script>
 
+{#if path[0] === 'updates'}
+<UpdateLog />
+{:else}
 <Scene kind="shrine" />
 <Header title="Settings" />
 
@@ -113,12 +122,14 @@
   <section aria-labelledby="about-h">
     <h2 id="about-h" class="section-title">About</h2>
     <ul class="rows">
+      <li><a href={href('settings', 'updates')}><span>Update log</span></a></li>
       <li><a href={href('codex', 'questions')}><span>Questions for the GM</span></a></li>
     </ul>
     <p class="version">Version <span data-testid="version">{__APP_VERSION__}</span></p>
     <p class="fine">Unofficial fan reference for a homebrew ruleset. Not affiliated with any game publisher.</p>
   </section>
 </div>
+{/if}
 
 <style>
   .page {

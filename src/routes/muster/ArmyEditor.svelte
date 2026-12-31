@@ -81,8 +81,9 @@
               <span class="unit">
                 <span class="name">{unitName(u)}</span>
                 <span class="sub">{summary(u)}</span>
-                {#if missing || hasGmChange(u)}
+                {#if missing || hasGmChange(u) || u.review?.length}
                   <span class="badges">
+                    {#if u.review?.length}<Badge kind="warn" text="Needs a decision" />{/if}
                     {#if missing}<Badge kind="warn" text="No longer in the codex" />{/if}
                     {#if hasGmChange(u)}<Badge kind="gm" />{/if}
                   </span>
@@ -97,6 +98,7 @@
                 <span class="unit">
                   <span class="name">{unitName(t)}</span>
                   <span class="sub">Dedicated transport · {ROLE_NAMES[effectiveRole(sheetOf(t).sheet, army)]}</span>
+                  {#if t.review?.length}<span class="badges"><Badge kind="warn" text="Needs a decision" /></span>{/if}
                 </span>
                 <span class="pts">{unitPoints(t, codex).total}</span>
               </a>
